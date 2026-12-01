@@ -8,5 +8,10 @@ Project website: https://comic-xr.github.io/
 If you like this project, please give it a Star.
 
 # Contact
-Ruizhi Cheng by rcheng4@gmu.edu
-Bo Han (PI) by bohan@gmu.edu
+
+## Principal Investigator
+- **[Prof. Bo Han](https://people.cs.gmu.edu/~bohan/)** · [bohan@gmu.edu](mailto:bohan@gmu.edu)
+
+## Maintainers
+- **[Fahim Arsad Nafis](https://fahimarsad.vercel.app/)** · [fnafis2@gmu.edu](mailto:fnafis2@gmu.edu)
+- **[Ruizhi Cheng](https://rayshing.github.io/)** · [rcheng4@gmu.edu](mailto:rcheng4@gmu.edu)
