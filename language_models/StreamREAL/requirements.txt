@@ -1,0 +1,11 @@
+# Install PyTorch for your CUDA version first: https://pytorch.org/get-started/locally/
+torch>=2.3
+torchvision
+transformers>=4.49
+accelerate
+pillow
+numpy
+gradio>=5.0
+matplotlib
+opencv-python
+pandas
