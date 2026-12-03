@@ -1,0 +1,4 @@
+numpy>=1.26
+pyvista>=0.44      # reads/writes VTK files (installs vtk)
+onnx>=1.16         # exports the trained ranker
+onnxruntime>=1.18  # checks the exported model

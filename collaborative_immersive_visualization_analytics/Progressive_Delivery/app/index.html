@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VPCA Viewer</title>
+  <style>
+    :root { --bg: #121315; --panel: #1b1d21; --line: #2c3036; --text: #e8e9eb; --quiet: #9aa0a8; --accent: #4f8cff; --warn: #ffb347; --bad: #ff6b6b; --good: #5fd38d; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; overflow: hidden; }
+    #layout { display: flex; height: 100%; }
+    #panel { width: 340px; flex: none; height: 100%; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 10px 12px 40px; }
+    #stage { position: relative; flex: 1; min-width: 0; }
+    #view { position: absolute; inset: 0; }
+    #overlay { position: absolute; inset: 0; pointer-events: none; }
+    #statusbar { position: absolute; top: 8px; right: 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; pointer-events: none; }
+    .chip { background: rgba(20, 22, 26, 0.85); border: 1px solid var(--line); border-radius: 12px; padding: 2px 9px; font-size: 12px; color: var(--quiet); }
+    .chip b { color: var(--text); font-weight: 600; }
+    .chip.good b { color: var(--good); } .chip.warn b { color: var(--warn); } .chip.bad b { color: var(--bad); }
+    #dropHint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--quiet); font-size: 15px; pointer-events: none; text-align: center; }
+    h1 { font-size: 15px; margin: 2px 0 10px; }
+    details { border-top: 1px solid var(--line); padding: 6px 0; }
+    summary { cursor: pointer; font-weight: 600; padding: 3px 0; user-select: none; }
+    label { display: block; color: var(--quiet); margin: 7px 0 2px; font-size: 12px; }
+    select, input[type=number], input[type=text] { width: 100%; padding: 4px 6px; background: #111; color: var(--text); border: 1px solid var(--line); border-radius: 5px; font: inherit; }
+    button { padding: 5px 9px; background: #2a2e35; color: var(--text); border: 1px solid #3a3f47; border-radius: 6px; cursor: pointer; font: inherit; }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    button:disabled { opacity: 0.45; cursor: default; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.on { background: #24426e; border-color: var(--accent); }
+    .row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    .row > input[type=checkbox] { flex: none; }
+    .info { color: var(--quiet); font-size: 12px; margin-top: 6px; white-space: pre-line; word-break: break-word; }
+    .info b { color: var(--text); font-weight: 600; }
+    .err { color: var(--bad); }
+    progress { width: 100%; height: 6px; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 3px 4px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--quiet); font-weight: 600; }
+    .flagitem { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+    .flagitem span { flex: 1; }
+    .flagitem button { padding: 2px 6px; font-size: 11.5px; }
+    .check { display: flex; align-items: center; gap: 6px; color: var(--quiet); margin-top: 6px; }
+    .check input { margin: 0; }
+    .modes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 6px; }
+    .modes button { padding: 5px 2px; font-size: 12px; }
+  </style>
+</head>
+<body>
+<div id="layout">
+  <div id="panel">
+    <h1>VPCA Viewer</h1>
+
+    <details open id="secFile">
+      <summary>1 · Open a VTP file</summary>
+      <div class="row"><button id="openFile" class="primary">Open VTP…</button></div>
+      <div class="row"><select id="sampleList"><option value="">Samples…</option></select><button id="loadSample" style="flex:none">Load</button></div>
+      <input id="fileInput" type="file" accept=".vtp" hidden />
+      <div class="info" id="fileInfo">Or drag a .vtp file onto the view.</div>
+    </details>
+
+    <details open id="secZones">
+      <summary>2 · Equal zones</summary>
+      <div class="row">
+        <div><label>Zone size (points)</label><input id="zoneSize" type="number" min="64" step="256" /></div>
+        <div><label>Partition</label><select id="partition"><option value="kdtree">Equal (k-d tree)</option><option value="grid">Grid 8×8×8</option></select></div>
+      </div>
+      <div class="row"><button id="repartition" disabled>Divide again</button></div>
+      <label class="check"><input id="showBoxes" type="checkbox" /> Show zone boxes</label>
+      <div class="info" id="zoneInfo"></div>
+    </details>
+
+    <details open id="secLoad">
+      <summary>3 · Adaptive loading</summary>
+      <label>Method (the order of loading)</label><select id="method"></select>
+      <div class="row">
+        <div><label>Bandwidth (Mbit/s)</label><input id="bandwidth" type="number" min="1" step="5" /></div>
+        <div><label>Chunk (points)</label><input id="chunk" type="number" min="64" step="128" /></div>
+      </div>
+      <div class="row"><button id="start" class="primary" disabled>Start</button><button id="pause" disabled>Pause</button><button id="reset" disabled>Reset</button></div>
+      <progress id="loadBar" max="1" value="0"></progress>
+      <div class="info" id="loadInfo"></div>
+      <div class="row"><button id="measureQuality" disabled title="Compare the picture of the loaded points with the picture of all points (as in ViVo)">Measure image quality</button></div>
+      <div class="info" id="qualityInfo"></div>
+      <div class="row"><button id="saveLog" disabled>Save session log</button></div>
+    </details>
+
+    <details open id="secGoal">
+      <summary>4 · Goal (what the user wants)</summary>
+      <div class="row">
+        <div><label>Attribute</label><select id="goalAttr"></select></div>
+        <div><label>Where</label><select id="goalDir"><option value="above">above</option><option value="below">below</option></select></div>
+      </div>
+      <div class="row"><div><label>Percentile</label><input id="goalPct" type="number" min="50" max="99.9" step="0.5" value="95" /></div></div>
+      <div class="row"><button id="setGoal" disabled>Set goal</button><button id="clearGoal" disabled>Clear goal</button></div>
+      <div class="info" id="goalInfo">No goal: the AI ranks by view, selection and flags only.</div>
+    </details>
+
+    <details open id="secSelect">
+      <summary>5 · Select zones and points</summary>
+      <div class="modes">
+        <button data-mode="rotate" class="on">Rotate</button><button data-mode="point">Point</button><button data-mode="zone">Zone</button><button data-mode="box">Box</button><button data-mode="lasso">Lasso</button>
+      </div>
+      <label class="check"><input id="addSel" type="checkbox" /> Add to the current selection</label>
+      <label>Value range</label>
+      <div class="row"><select id="rangeAttr"></select></div>
+      <div class="row"><input id="rangeLo" type="number" placeholder="min" /><input id="rangeHi" type="number" placeholder="max" /></div>
+      <div class="row"><button id="selectRange" disabled>Select range</button><button id="clearSel" disabled>Clear selection</button></div>
+      <div class="info" id="selInfo"></div>
+    </details>
+
+    <details open id="secFlags">
+      <summary>6 · Flags</summary>
+      <div class="row"><input id="flagName" type="text" placeholder="Flag name, e.g. check pressure spike" /></div>
+      <div class="row"><button id="addFlag" disabled>Flag selected zones</button></div>
+      <div id="flagList"></div>
+      <div class="info" id="stateFlags"></div>
+      <div class="row"><button id="saveProject" disabled>Save project</button><button id="openProject" disabled>Open project</button></div>
+      <input id="projectInput" type="file" accept=".json" hidden />
+    </details>
+
+    <details open id="secView">
+      <summary>7 · View</summary>
+      <label>Color by</label><select id="colorBy"></select>
+      <label>Point size: <span id="psVal"></span> <span id="psNote" class="info"></span></label><input id="pointSize" type="range" min="1" max="10" />
+      <div class="row"><button id="resetView">Reset view</button></div>
+    </details>
+
+    <details open id="secVR">
+      <summary>VR · Meta Quest</summary>
+      <div class="row"><button id="enterVR" class="primary">Enter VR</button><button id="exitVR" disabled>Exit VR</button></div>
+      <label>Size in VR</label>
+      <select id="vrSize"><option value="0.6">Table top (0.6 m)</option><option value="2.5" selected>Room (2.5 m)</option><option value="8">Walk-in (8 m)</option></select>
+      <label>Up axis of the data</label>
+      <select id="vrUp"><option value="z" selected>Z</option><option value="y">Y</option><option value="x">X</option></select>
+      <label class="check"><input type="checkbox" id="vrAutoStart" checked /> Start loading when VR starts</label>
+      <div id="vrInfo" class="info"></div>
+    </details>
+
+
+    <details id="secSettings">
+      <summary>8 · Settings (feature flags)</summary>
+      <div id="settings"></div>
+      <div class="row"><button id="applySettings">Apply and reload</button></div>
+    </details>
+  </div>
+
+  <div id="stage">
+    <div id="view"></div>
+    <canvas id="overlay"></canvas>
+    <div id="dropHint">Open a .vtp file, pick a sample, or drag a file here</div>
+    <div id="statusbar"></div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
