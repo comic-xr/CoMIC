@@ -1,0 +1,30 @@
+{
+  "fig1_service_baseline": {
+    "caption": "Reference service costs across six native pipelines. Bars show separately recorded components; diamonds show the independently measured prepare-to-ready endpoint. Four P3 scenes, three technical repeats per scene, scene-equal means, resident service, unshaped link, N32/S512/Q95. Sender preparation includes selection, encoding and packaging. Components are not forced to sum to the endpoint.",
+    "scope": "P3 reference only, not 24-scene or equal-quality model ranking."
+  },
+  "fig2_network_effects": {
+    "caption": "Network effects relative to RTT 50 ms with no injected loss, at 10 Mbps and N32/S512/Q95. Faint points are four scene means per system, each averaging two technical pairs; large markers are equal-scene means and segments show the range of scene means, not confidence intervals. Each displayed contrast contains 48 technical pairs across six systems. Upload and service-readiness effects can differ in direction.",
+    "scope": "240 accepted network requests / 4 independent scenes. IID and burst realized loss intensities are not matched; 15/192 network contrasts include an allocation-first request at one end."
+  },
+  "fig3_cpu_attribution": {
+    "caption": "New CPU-contention cohort: 96 executed requests, 88 admitted, and 11/12 model-scene blocks across two independent scenes. (a) Means and ranges of two uninstrumented CPU pairs per block; all 22 admitted pairs are slower. (b) Means from 22 separate profiled CPU pairs, reported in milliseconds of physical attention-core GPU activity. InfiniSplat v2 outdoor fails the unchanged numerical admission guard.",
+    "scope": "The two panels use different units and observation conditions. Kernel activity is not critical-path time and cannot be subtracted from the service delay. Pair ranges are not confidence intervals."
+  },
+  "fig4_wm_path_cpu": {
+    "caption": "WorldMirror 2 path-by-CPU intervention with a fixed actual post-mask/voxel/cap state. (a) Four faint scene lines and bold scene-equal means for the native and direct-array paths. (b) For each scene, the reduction in CPU penalty is (native loaded minus solo) minus (direct loaded minus solo); lines show the four technical-block range, not confidence intervals. The mean penalty changes from 9.252 s to 0.962 s, an 8.290 s interaction.",
+    "scope": "Four independent scenes, 16 technical blocks, 64 measured conditions; all preserve complete representation, actual renderer inputs and first RGB exactly. Timing excludes upload, model forward, sky mask, earlier S3 work, camera extraction/transfers and cloning. This is local replay, not full online latency."
+  },
+  "fig5_input_mapping_quality": {
+    "caption": "P2 size intervention at fixed N32/Q95: S256 minus S512. (a) Native patch-grid ratios, mean per-scene final-Gaussian ratios, and mean Gaussian-count differences. (b-d) Mean quality differences and minimum-to-maximum scene effects across twelve independent scenes. PSNR and SSIM favor positive changes, whereas LPIPS favors negative changes; green and orange mark favorable and unfavorable mean quality changes. Workload ratios have no quality ranking. Five grids remain unchanged, yet final representations and quality can change; YoNoSplat emits more final Gaussians in all twelve scenes.",
+    "scope": "The grid is a derived patch grid, not all-layer Q/K/V work. Input information and grid changes are not independently isolated. Ratios are means of scene ratios. P2 quality statistics and P3 timings come from separate cohorts and do not establish an exact mediation decomposition."
+  },
+  "fig6_input_network_service": {
+    "caption": "P3 paired size effects at N32/Q95, with three technical repeats averaged within each of four independent scenes. (a) Native-request changes at 50 Mbps across all six systems. (b) Prepare-to-ready changes for WM and Zip at 50 and 2 Mbps. Native and service endpoints are distinct. Zip is slower in all four native comparisons at 50 Mbps, but its complete ready time is slower in only three of four scenes at that bandwidth and faster in all four scenes at 2 Mbps.",
+    "scope": "This is the P3 resident-service cohort. The network contract completes reliable input receipt before inference. This contract measures transmission effects; it does not establish bandwidth-driven changes in attention or BA. Scene ranges are descriptive, not confidence intervals."
+  },
+  "fig7_zip_budget_quality": {
+    "caption": "ZipSplat policy intervention: four scenes, two input settings, three repeats, and 24 forward initializations (120 policy outputs). Policies share the forward initialization only within each input setting. (a) BA time across preBA, joint16, joint32, joint64 and native adaptive policy; labels show the mean native joint-step count. (b-c) Paired quality differences relative to native, aggregated within scene. Faint dots/ranges depict four scene means, and bold curves connect equal-scene means. A lower budget can improve PSNR while worsening LPIPS.",
+    "scope": "preBA executes no BA; fixed joint policies retain preceding native updates. The two input settings do not share a forward state. These are BA-only timings from a separate cohort, not full-service times or an exact decomposition of Figure 6. Native adaptive stopping and joint32 are existing model features, not new algorithms introduced here."
+  }
+}

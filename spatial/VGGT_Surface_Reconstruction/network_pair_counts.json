@@ -1,0 +1,17 @@
+{
+  "rtt100_clean": {
+    "pairs": 48,
+    "upload_slower": 36,
+    "ready_slower": 24
+  },
+  "rtt50_iid1": {
+    "pairs": 48,
+    "upload_slower": 48,
+    "ready_slower": 47
+  },
+  "rtt50_burst1": {
+    "pairs": 48,
+    "upload_slower": 48,
+    "ready_slower": 42
+  }
+}
