@@ -1,0 +1,169 @@
+{
+  "experiment": "E1",
+  "measurement_kind": "generated_source_validation",
+  "validated_utc": "2026-12-02T16:32:32.734+00:00",
+  "manifest": "/Users/shaikmohammadfardeen/Desktop/smart_glasses/data/generated/e1/calibration_10fps_manifest.json",
+  "run_id": "e1-20261202T163232Z-66a48b5b",
+  "nominal_fps": 10,
+  "expected": {
+    "frame_count": 100,
+    "nominal_frame_interval_ms": 100.0,
+    "flash_interval_seconds": 1.0,
+    "chirp_interval_seconds": 1.0
+  },
+  "checks": [
+    {
+      "name": "timestamp_row_count",
+      "status": "pass",
+      "expected": 100,
+      "measured": 100,
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "frame_index_sequence",
+      "status": "pass",
+      "expected": "0..99",
+      "measured": "0 mismatches",
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "timestamp_strictly_increasing",
+      "status": "pass",
+      "expected": "0 violations",
+      "measured": "0 violations",
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "source_frame_cadence",
+      "status": "pass",
+      "expected": "100.0000 ms (tolerance 0.01 ms)",
+      "measured": "mean 100.0000 ms, max abs deviation 0.000000 ms",
+      "deviation": 0.0,
+      "detail": "Generated source timestamps only; not a displayed frame rate."
+    },
+    {
+      "name": "flash_marker_interval_source",
+      "status": "pass",
+      "expected": "1000.000 ms (tolerance 1.0 ms)",
+      "measured": "10 markers, mean interval 1000.000 ms",
+      "deviation": 0.0,
+      "detail": ""
+    },
+    {
+      "name": "chirp_marker_interval_source",
+      "status": "pass",
+      "expected": "1000.000 ms (tolerance 1.0 ms)",
+      "measured": "10 markers, mean interval 1000.000 ms",
+      "deviation": 0.0,
+      "detail": ""
+    },
+    {
+      "name": "flash_and_chirp_alignment_in_source",
+      "status": "pass",
+      "expected": "flash and chirp start on the same frames",
+      "measured": "10 flash starts, 10 chirp starts",
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "video_decoded_frame_count",
+      "status": "pass",
+      "expected": 100,
+      "measured": 100,
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "video_resolution",
+      "status": "pass",
+      "expected": [
+        640,
+        360
+      ],
+      "measured": [
+        640,
+        360
+      ],
+      "deviation": null,
+      "detail": ""
+    },
+    {
+      "name": "container_declared_fps",
+      "status": "pass",
+      "expected": 10,
+      "measured": 10.0,
+      "deviation": 0.0,
+      "detail": "Container metadata only; not a displayed frame rate."
+    },
+    {
+      "name": "frame_identifier_decoded_from_pixels",
+      "status": "pass",
+      "expected": "decoded id equals decode order",
+      "measured": "0 mismatches of 100",
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "flash_frames_detected_in_video",
+      "status": "pass",
+      "expected": "10 flash frames",
+      "measured": "10 flash frames",
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "container_frame_interval",
+      "status": "pass",
+      "expected": "100.0000 ms (tolerance 2.0 ms)",
+      "measured": "mean 100.0000 ms, max abs deviation 0.0000 ms",
+      "deviation": 0.0,
+      "detail": "Decoder-reported presentation positions; not a displayed frame rate."
+    },
+    {
+      "name": "audio_sample_rate",
+      "status": "pass",
+      "expected": 48000,
+      "measured": 48000,
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "audio_duration",
+      "status": "pass",
+      "expected": 10.0,
+      "measured": 10.0,
+      "deviation": 0.0,
+      "detail": ""
+    },
+    {
+      "name": "audio_chirp_detection",
+      "status": "pass",
+      "expected": "10 chirps",
+      "measured": "10 detected",
+      "deviation": 0,
+      "detail": ""
+    },
+    {
+      "name": "audio_chirp_onset_vs_source_time",
+      "status": "pass",
+      "expected": "within 20.0 ms of source time",
+      "measured": "max abs deviation 0.000 ms",
+      "deviation": 0.0,
+      "detail": "Compares the WAV file to its own manifest; not a measured lip-sync of a call."
+    },
+    {
+      "name": "audio_chirp_intervals",
+      "status": "pass",
+      "expected": "1000.000 ms",
+      "measured": "mean 1000.000 ms",
+      "deviation": 0.0,
+      "detail": ""
+    }
+  ],
+  "warnings": [],
+  "status": "pass",
+  "caveat": "Generated source timing describes how the test clip was constructed. It does not prove the frame rate that was actually displayed during a call, and it says nothing about what the network, the companion phone, WhatsApp or Messenger did to the stream."
+}

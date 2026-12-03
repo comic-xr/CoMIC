@@ -1,0 +1,5 @@
+direction,codec,width,height,fps,fps_basis,source
+glasses_to_phone,HEVC,360,640,14.989611160581775,4242 frames over 282.996-s decoder lifetime,nested/sessions week 2/7th/c2_cap_100kbps_r2/bt/c2_cap_100kbps_r2_bugreport/bugreport-akita-CP1A.260505.005-2026-11-14-18-46-36.txt:680029
+phone_to_network,AV1,720,1280,13.965475958809641,699 frames over 50.052-s baseline counter interval,data/sessions week 2/7th/c2_cap_100kbps_r2/logcat.txt:21770; data/sessions week 2/7th/c2_cap_100kbps_r2/logcat.txt:26231; data/sessions week 2/7th/c2_cap_100kbps_r2/logcat.txt:30634
+network_to_phone,AV1,720,1280,14.84456171301225,743 frames over 50.052-s baseline counter interval,"nested/sessions week 2/7th/c2_cap_100kbps_r2/bt/c2_cap_100kbps_r2_bugreport/bugreport-akita-CP1A.260505.005-2026-11-14-18-46-36.txt:19206; data/sessions week 2/7th/c2_cap_100kbps_r2/logcat.txt:26235,30638"
+phone_to_glasses,HEVC,184,240,14.853195133173106,817 frames over 55.005-s baseline counter interval,"data/sessions week 2/7th/c2_cap_100kbps_r2/logcat.txt:21373; data/sessions week 2/7th/c2_cap_100kbps_r2/logcat.txt:25738,30595"

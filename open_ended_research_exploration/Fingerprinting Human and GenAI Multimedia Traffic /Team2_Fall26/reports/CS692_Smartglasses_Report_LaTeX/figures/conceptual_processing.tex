@@ -1,0 +1,28 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{navy}{HTML}{172C43}
+\definecolor{blue}{HTML}{2764A5}
+\definecolor{teal}{HTML}{16866B}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,>=Latex,
+ block/.style={draw=navy!30,fill=navy!3,minimum width=2.05cm,minimum height=1.2cm,align=center},
+ proc/.style={block,fill=teal!10,minimum width=1.65cm,text=teal},
+ note/.style={font=\sffamily\footnotesize,align=center,text=navy}]
+\node[font=\sffamily\small\bfseries,text=navy] at (2.7,1.55) {(a) Camera uplink};
+\node[block] (a) at (0,0) {\textbf{Glasses}\\HEVC\\$360\times640$};
+\node[proc] (b) at (2.7,0) {Phone\\Decode\\Resize\\Encode};
+\node[block] (c) at (5.4,0) {\textbf{Network}\\AV1\\$720\times1280$};
+\draw[->,thick,teal] (a)--(b);\draw[->,thick,blue] (b)--(c);
+\node[note] at (0,-1.0) {$\approx15$ FPS\\camera input};
+\node[note] at (5.4,-1.0) {$\approx14$ FPS\\network output};
+\node[font=\sffamily\small\bfseries,text=navy] at (10.5,1.55) {(b) Display downlink};
+\node[block] (d) at (7.8,0) {\textbf{Network}\\AV1\\$720\times1280$};
+\node[proc] (e) at (10.5,0) {Phone\\Decode\\Resize\\Encode};
+\node[block] (f) at (13.2,0) {\textbf{Glasses}\\HEVC\\$184\times240$};
+\draw[->,thick,blue] (d)--(e);\draw[->,thick,teal] (e)--(f);
+\node[note] at (7.8,-1.0) {14.84 FPS\\network input};
+\node[note] at (13.2,-1.0) {14.85 FPS\\local output};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\definecolor{navy}{HTML}{172C43}
+\definecolor{blue}{HTML}{2764A5}
+\definecolor{teal}{HTML}{16866B}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,>=Latex,
+ layer/.style={draw=navy!35,fill=navy!3,minimum width=4.15cm,minimum height=.65cm,align=center},
+ label/.style={font=\sffamily\small\bfseries,text=navy,align=center}]
+\node[label] at (0,1.2) {(a) Network call link};
+\node[label] at (5.3,1.2) {(b) Local Bluetooth video};
+\node[label] at (10.6,1.2) {(c) Local Wi-Fi video};
+\node[layer,fill=blue!10] at (0,.5) {Media / feedback};
+\node[layer] at (0,-.15) {RTP / RTCP};
+\node[layer] at (0,-.8) {UDP / IP};
+\node[font=\sffamily\footnotesize,align=center,text=blue] at (0,-1.65) {STUN connectivity checks\\Direct or TURN-relayed route};
+\node[layer,fill=teal!10] at (5.3,.5) {Application video / control};
+\node[layer] at (5.3,-.15) {RFCOMM / L2CAP};
+\node[layer] at (5.3,-.8) {Bluetooth Classic ACL};
+\node[layer,fill=teal!10] at (10.6,.5) {Application video / control};
+\node[layer] at (10.6,-.15) {TCP / IP};
+\node[layer] at (10.6,-.8) {Wi-Fi Direct};
+\node[draw=navy!25,fill=navy!3,minimum width=9.45cm,minimum height=.72cm,align=center] at (7.95,-1.75)
+ {Separate voice path: Bluetooth hands-free audio (HFP / eSCO)};
+\end{tikzpicture}
+\end{document}

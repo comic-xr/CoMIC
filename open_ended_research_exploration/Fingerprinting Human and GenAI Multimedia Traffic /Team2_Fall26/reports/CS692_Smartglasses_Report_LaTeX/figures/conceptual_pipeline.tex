@@ -1,0 +1,24 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\definecolor{navy}{HTML}{172C43}
+\definecolor{blue}{HTML}{2764A5}
+\definecolor{teal}{HTML}{16866B}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,>=Latex,
+ device/.style={draw=navy!40,fill=navy!4,minimum width=3.5cm,minimum height=1.05cm,align=center},
+ info/.style={font=\sffamily\footnotesize,align=center,text=navy}]
+\node[device] (g) at (0,0) {\textbf{Smartglasses}\\Camera and display};
+\node[device,fill=teal!9] (p) at (6.05,0) {\textbf{Companion phone}\\Decode, resize, encode};
+\node[device] (r) at (12.1,0) {\textbf{Remote caller}\\Call endpoint};
+\draw[<->,very thick,teal] (g.east)--node[info,above=5pt]{Bluetooth or\\Wi-Fi Direct}(p.west);
+\draw[<->,very thick,blue] (p.east)--node[info,above=5pt]{Network link\\direct or relay}(r.west);
+\node[info] at (6.05,-1.1) {Logcat /\\codec summaries};
+\node[info] at (3.03,-1.1) {HCI snoop /\\local TCP};
+\node[info] at (9.08,-1.1) {Network\\PCAP};
+\draw[navy!50,densely dashed] (6.05,-.58)--(6.05,-.8);
+\draw[teal!65,densely dashed] (3.03,-.1)--(3.03,-.85);
+\draw[blue!65,densely dashed] (9.08,-.1)--(9.08,-.85);
+\end{tikzpicture}
+\end{document}
