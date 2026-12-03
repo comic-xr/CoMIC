@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/real_clips_pieany/pieany_control_H/f0.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_H/f1.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_H/f2.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_H/f3.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_H/f4.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_H/f5.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_H/f6.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_H/f7.jpg"
+ ],
+ "answer": "Coal,35.0\nWind,15.0\nNuclear,12.0\nSolar,12.0\nGas,10.0\nBiomass,8.0\nHydro,8.0\n",
+ "seconds": 3.9
+}

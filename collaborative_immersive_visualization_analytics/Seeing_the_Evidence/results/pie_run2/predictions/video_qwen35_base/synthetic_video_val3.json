@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000002/f0.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000002/f1.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000002/f2.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000002/f3.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000002/f4.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000002/f5.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000002/f6.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000002/f7.jpg"
+ ],
+ "answer": "Operations,16.7\nFinance,16.7\nLegal,13.3\nTraining,13.3\nMarketing,10.0\nAdmin,10.0\nEngineering,10.0\n",
+ "seconds": 3.8
+}

@@ -1,0 +1,90 @@
+{
+  "created": "2026-11-13T04:39:41+00:00",
+  "seed": 20261121,
+  "purpose": "control pie charts with random shares for the any-pie test (pie run 2)",
+  "charts": {
+    "pieany_control_G": {
+      "design": "smartphone market share by brand, 6 slices, fairly even",
+      "title": "Smartphone market share by brand",
+      "legend_title": "Brand",
+      "categories": [
+        "Orvex",
+        "Kalino",
+        "Tessar",
+        "Brimo",
+        "Quell",
+        "Zanthe"
+      ],
+      "dxr_columns": [
+        "brand",
+        "share"
+      ],
+      "values": 6,
+      "sha256": "ce40ef27bc474f5c85d978a663d5dcf1a71515ebdbfb82bae249b8904b4e0738"
+    },
+    "pieany_control_H": {
+      "design": "electricity mix by source, 7 slices, one big and some small",
+      "title": "Electricity mix by source",
+      "legend_title": "Source",
+      "categories": [
+        "Solar",
+        "Wind",
+        "Hydro",
+        "Nuclear",
+        "Gas",
+        "Coal",
+        "Biomass"
+      ],
+      "dxr_columns": [
+        "source",
+        "share"
+      ],
+      "values": 7,
+      "sha256": "883bc421aac9560894835542e61cfbed3b95783e3bc4bbebbe32708d469d90e5"
+    },
+    "pieany_control_I": {
+      "design": "harder: household budget by category, 9 slices, several small ones",
+      "title": "Household budget by category",
+      "legend_title": "Category",
+      "categories": [
+        "Housing",
+        "Groceries",
+        "Transport",
+        "Health",
+        "Leisure",
+        "Savings",
+        "Utilities",
+        "Education",
+        "Clothing"
+      ],
+      "dxr_columns": [
+        "category",
+        "share"
+      ],
+      "values": 9,
+      "sha256": "8bc3687f6921c7c670fc2b70fa2d9f4f7e82ead521586d99b2504e95487ec41c"
+    },
+    "pieany_control_J": {
+      "design": "dissected 3D disc (upright): website traffic by channel, 7 slices pulled apart, thick disc",
+      "title": "Website traffic by channel",
+      "legend_title": "Channel",
+      "categories": [
+        "Search",
+        "Social",
+        "Email",
+        "Direct",
+        "Referral",
+        "Ads",
+        "Video"
+      ],
+      "dxr_columns": [
+        "channel",
+        "share"
+      ],
+      "values": 7,
+      "exploded": 0.12,
+      "thickness": 140,
+      "sha256": "c3387c8dd285b087576b415507bb22ff1a17f1477f23e21d0ea0c3bb87287083"
+    }
+  }
+}

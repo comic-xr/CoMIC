@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000000/f0.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000000/f1.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000000/f2.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000000/f3.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000000/f4.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000000/f5.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000000/f6.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000000/f7.jpg"
+ ],
+ "answer": "Eggs,12.5\nRice,12.5\nNuts,12.5\nFish,12.5\nRoots,12.5\nOils,12.5\nFruit,12.5\nSugar,12.5\nWheat,12.5\n",
+ "seconds": 5.7
+}

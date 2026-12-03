@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/real_clips_pieany/pieany_vgsales/f0.jpg",
+  "/content/dxr/real_clips_pieany/pieany_vgsales/f1.jpg",
+  "/content/dxr/real_clips_pieany/pieany_vgsales/f2.jpg",
+  "/content/dxr/real_clips_pieany/pieany_vgsales/f3.jpg",
+  "/content/dxr/real_clips_pieany/pieany_vgsales/f4.jpg",
+  "/content/dxr/real_clips_pieany/pieany_vgsales/f5.jpg",
+  "/content/dxr/real_clips_pieany/pieany_vgsales/f6.jpg",
+  "/content/dxr/real_clips_pieany/pieany_vgsales/f7.jpg"
+ ],
+ "answer": "Action,15.0\nOther,15.0\nSports,12.5\nShooter,12.5\nRole-Playing,10.0\nPlatform,10.0\nMisc,7.5\nRacing,7.5\n",
+ "seconds": 4.4
+}

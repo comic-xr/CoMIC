@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000003/f0.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000003/f1.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000003/f2.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000003/f3.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000003/f4.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000003/f5.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000003/f6.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000003/f7.jpg"
+ ],
+ "answer": "Genre,Share_percent\nTrivia,20.0\nStrategy,18.0\nCard,17.0\nSimulation,17.0\nPuzzle,8.0\n",
+ "seconds": 6.5
+}
