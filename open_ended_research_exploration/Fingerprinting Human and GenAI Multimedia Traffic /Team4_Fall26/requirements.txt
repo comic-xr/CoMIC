@@ -1,0 +1,18 @@
+# Core analysis (all experiments and figures). Versions used for the reported results (Python 3.12.2).
+numpy==1.26.4
+scikit-learn==1.8.0
+scipy==1.15.2
+matplotlib==3.10.8
+pandas==3.0.1          # only for the kbps bandwidth analysis (PRESENTATION_REVISION_NOV19/analysis)
+
+# Optional: answer-boundary estimation from call recordings (d3est_transcribe.py / d3est_build_estimates.py).
+# The recordings are not distributed, so these are needed only with authorized access to them.
+# faster-whisper==1.2.1
+# silero-vad==6.2.3
+# torch==2.2.2
+# onnxruntime==1.31.1
+# soundfile==0.14.0
+
+# Optional external tools (not pip packages):
+#   Wireshark tshark  - only to re-parse raw .pcapng captures (set TSHARK or put tshark on PATH)
+#   Rust / cargo      - only to rebuild the Maybenot runner (see README, Section 4)
