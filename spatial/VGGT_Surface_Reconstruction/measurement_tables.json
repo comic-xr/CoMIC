@@ -1,0 +1,292 @@
+{
+  "baseline_values.csv": {
+    "rows": 6,
+    "columns": [
+      "model_id",
+      "model",
+      "controller.selection_encoding_package",
+      "controller.http_upload_to_verified_ack",
+      "controller.native_request",
+      "service_ready_seconds"
+    ],
+    "key": [
+      "model_id"
+    ],
+    "numeric_columns": [
+      "controller.selection_encoding_package",
+      "controller.http_upload_to_verified_ack",
+      "controller.native_request",
+      "service_ready_seconds"
+    ]
+  },
+  "network_scene_values.csv": {
+    "rows": 96,
+    "columns": [
+      "model",
+      "profile",
+      "scene",
+      "delta_upload_to_ack_seconds",
+      "delta_prepare_to_ready_seconds"
+    ],
+    "key": [
+      "model",
+      "profile",
+      "scene"
+    ],
+    "numeric_columns": [
+      "delta_upload_to_ack_seconds",
+      "delta_prepare_to_ready_seconds"
+    ]
+  },
+  "cpu_values.csv": {
+    "rows": 12,
+    "columns": [
+      "model_id",
+      "stratum",
+      "status",
+      "ready_mean_s",
+      "ready_min_s",
+      "ready_max_s",
+      "attention_mean_ms"
+    ],
+    "key": [
+      "model_id",
+      "stratum"
+    ],
+    "numeric_columns": [
+      "ready_mean_s",
+      "ready_min_s",
+      "ready_max_s",
+      "attention_mean_ms"
+    ]
+  },
+  "wm_values.csv": {
+    "rows": 4,
+    "columns": [
+      "scene",
+      "source_case_id",
+      "stratum",
+      "metric",
+      "technical_blocks",
+      "gaussian_count",
+      "native_solo",
+      "direct_solo",
+      "native_cpu_load",
+      "direct_cpu_load",
+      "native_load_minus_solo",
+      "direct_load_minus_solo",
+      "native_minus_direct_solo",
+      "native_minus_direct_load",
+      "difference_in_differences",
+      "did_block_minimum",
+      "did_block_maximum",
+      "did_positive_blocks",
+      "scene_label"
+    ],
+    "key": [
+      "scene"
+    ],
+    "numeric_columns": [
+      "technical_blocks",
+      "gaussian_count",
+      "native_solo",
+      "direct_solo",
+      "native_cpu_load",
+      "direct_cpu_load",
+      "native_load_minus_solo",
+      "direct_load_minus_solo",
+      "native_minus_direct_solo",
+      "native_minus_direct_load",
+      "difference_in_differences",
+      "did_block_minimum",
+      "did_block_maximum",
+      "did_positive_blocks"
+    ]
+  },
+  "input_mapping_quality.csv": {
+    "rows": 6,
+    "columns": [
+      "model_id",
+      "model",
+      "independent_scenes",
+      "view",
+      "arm",
+      "N",
+      "Q",
+      "target_S",
+      "control_S",
+      "grid_delta_mean",
+      "grid_delta_minimum",
+      "grid_delta_maximum",
+      "grid_ratio_mean",
+      "grid_direction",
+      "gaussians_delta_mean",
+      "gaussians_delta_minimum",
+      "gaussians_delta_maximum",
+      "gaussians_ratio_mean",
+      "gaussians_direction",
+      "psnr_delta_mean",
+      "psnr_delta_minimum",
+      "psnr_delta_maximum",
+      "psnr_ratio_mean",
+      "psnr_direction",
+      "ssim_delta_mean",
+      "ssim_delta_minimum",
+      "ssim_delta_maximum",
+      "ssim_ratio_mean",
+      "ssim_direction",
+      "lpips_delta_mean",
+      "lpips_delta_minimum",
+      "lpips_delta_maximum",
+      "lpips_ratio_mean",
+      "lpips_direction"
+    ],
+    "key": [
+      "model_id"
+    ],
+    "numeric_columns": [
+      "independent_scenes",
+      "N",
+      "Q",
+      "target_S",
+      "control_S",
+      "grid_delta_mean",
+      "grid_delta_minimum",
+      "grid_delta_maximum",
+      "grid_ratio_mean",
+      "gaussians_delta_mean",
+      "gaussians_delta_minimum",
+      "gaussians_delta_maximum",
+      "gaussians_ratio_mean",
+      "psnr_delta_mean",
+      "psnr_delta_minimum",
+      "psnr_delta_maximum",
+      "psnr_ratio_mean",
+      "ssim_delta_mean",
+      "ssim_delta_minimum",
+      "ssim_delta_maximum",
+      "ssim_ratio_mean",
+      "lpips_delta_mean",
+      "lpips_delta_minimum",
+      "lpips_delta_maximum",
+      "lpips_ratio_mean"
+    ]
+  },
+  "input_size_service_scenes.csv": {
+    "rows": 48,
+    "columns": [
+      "scene",
+      "stratum",
+      "model_id",
+      "config_id",
+      "contrast",
+      "planned_repeats",
+      "complete_repeats",
+      "scene_mean_delta.prepare_to_ready_seconds",
+      "scene_mean_delta.http_to_ready_seconds",
+      "scene_mean_delta.prepare_seconds",
+      "scene_mean_delta.upload_to_ack_seconds",
+      "scene_mean_delta.native_request_seconds",
+      "scene_mean_delta.psnr_db",
+      "scene_mean_delta.ssim",
+      "scene_mean_delta.lpips_vgg_v01"
+    ],
+    "key": [
+      "scene",
+      "model_id",
+      "contrast"
+    ],
+    "numeric_columns": [
+      "planned_repeats",
+      "complete_repeats",
+      "scene_mean_delta.prepare_to_ready_seconds",
+      "scene_mean_delta.http_to_ready_seconds",
+      "scene_mean_delta.prepare_seconds",
+      "scene_mean_delta.upload_to_ack_seconds",
+      "scene_mean_delta.native_request_seconds",
+      "scene_mean_delta.psnr_db",
+      "scene_mean_delta.ssim",
+      "scene_mean_delta.lpips_vgg_v01"
+    ]
+  },
+  "zip_policy_scene_means.csv": {
+    "rows": 40,
+    "columns": [
+      "scene",
+      "config",
+      "policy",
+      "ba_seconds",
+      "psnr",
+      "ssim",
+      "lpips",
+      "joint_steps",
+      "gaussian_count"
+    ],
+    "key": [
+      "scene",
+      "config",
+      "policy"
+    ],
+    "numeric_columns": [
+      "ba_seconds",
+      "psnr",
+      "ssim",
+      "lpips",
+      "joint_steps",
+      "gaussian_count"
+    ]
+  },
+  "zip_policy_pairs.csv": {
+    "rows": 120,
+    "columns": [
+      "scene",
+      "config",
+      "repeat",
+      "policy",
+      "ba_seconds_minus_native",
+      "first_render_seconds_minus_native",
+      "psnr_minus_native",
+      "ssim_minus_native",
+      "lpips_minus_native"
+    ],
+    "key": [
+      "scene",
+      "config",
+      "repeat",
+      "policy"
+    ],
+    "numeric_columns": [
+      "repeat",
+      "ba_seconds_minus_native",
+      "first_render_seconds_minus_native",
+      "psnr_minus_native",
+      "ssim_minus_native",
+      "lpips_minus_native"
+    ]
+  },
+  "zip_policy_means.csv": {
+    "rows": 10,
+    "columns": [
+      "config",
+      "policy",
+      "ba_seconds",
+      "psnr",
+      "ssim",
+      "lpips",
+      "joint_steps",
+      "gaussian_count"
+    ],
+    "key": [
+      "config",
+      "policy"
+    ],
+    "numeric_columns": [
+      "ba_seconds",
+      "psnr",
+      "ssim",
+      "lpips",
+      "joint_steps",
+      "gaussian_count"
+    ]
+  }
+}
