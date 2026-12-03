@@ -1,0 +1,25 @@
+{
+ "threshold": 0.95,
+ "table": [
+  {
+   "upTo": 0.75,
+   "level": 1
+  },
+  {
+   "upTo": 1.125,
+   "level": 0.8
+  },
+  {
+   "upTo": 1.5,
+   "level": 0.6
+  },
+  {
+   "upTo": 2,
+   "level": 0.4
+  },
+  {
+   "upTo": null,
+   "level": 0.2
+  }
+ ]
+}

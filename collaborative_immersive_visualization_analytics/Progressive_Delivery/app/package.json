@@ -1,0 +1,23 @@
+{
+  "name": "vpca-app",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:https": "vite --mode https",
+    "quest:usb": "adb reverse tcp:5173 tcp:5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/engine.test.mjs",
+    "build:wasm": "bash wasm/build.sh"
+  },
+  "dependencies": {
+    "@kitware/vtk.js": "37.4.9",
+    "onnxruntime-web": "1.23.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "1.2.0",
+    "vite": "6.4.1"
+  }
+}

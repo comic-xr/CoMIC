@@ -1,0 +1,24 @@
+{
+  "features": [
+    "visible",
+    "centrality",
+    "closeness",
+    "apparent_size",
+    "loaded",
+    "goal_match",
+    "has_goal",
+    "outliers",
+    "selected",
+    "flagged",
+    "variability",
+    "extremeness",
+    "waiting"
+  ],
+  "hidden": 32,
+  "heldout": {
+    "heuristic_top1": 0.03611111111111111,
+    "heuristic_capture": 0.6777636408805847,
+    "ranker_top1": 0.2574074074074074,
+    "ranker_capture": 0.8202500343322754
+  }
+}
