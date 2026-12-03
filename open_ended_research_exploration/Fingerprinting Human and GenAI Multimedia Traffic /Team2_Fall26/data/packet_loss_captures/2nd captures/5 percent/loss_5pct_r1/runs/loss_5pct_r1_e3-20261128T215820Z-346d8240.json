@@ -1,0 +1,132 @@
+{
+  "experiment": "E3",
+  "run_id": "e3-20261128T215820Z-346d8240",
+  "session_label": "loss_5pct_r1",
+  "profile_id": "loss_5pct",
+  "profile_kind": "dip_restriction",
+  "content_category": "moving_video",
+  "mode": "android_ingress_rate_limit_and_pf_dummynet_loss",
+  "shaping_method": "android_settings_ingress_rate_limit+macos_pf_dummynet_plr",
+  "status": "completed",
+  "start_time_utc": "2026-11-28T21:58:20.558+00:00",
+  "start_epoch_s": 1795903100.5585139,
+  "end_time_utc": "2026-11-28T22:02:23.538+00:00",
+  "end_epoch_s": 1795903343.538947,
+  "bandwidth_cap_confirmed": true,
+  "evidence_class": "tool_verified_android_ingress_rate_limit_and_pf_dummynet_loss",
+  "capture_file": null,
+  "operator_notes": null,
+  "caveat": null,
+  "phone": {
+    "serial": "49211JEKB05471",
+    "model": "Pixel 8a",
+    "android_release": "16",
+    "sdk": "36",
+    "warning": null,
+    "previous_ingress_rate_limit_bytes_per_second": -1,
+    "clock_offset_s": 2.4358959197998047,
+    "clock_offset_note": "phone clock minus this computer's clock, in seconds, measured over adb at setup"
+  },
+  "setup": {
+    "status": "ready",
+    "cap_confirmed": false,
+    "detail": "Phone 49211JEKB05471 (Pixel 8a, Android 16) ready; previous setting unset; no limit verified. pf enabled and dummynet rules loaded into anchor com.apple/smartglasses_e3. Loss pipe verified at no loss; it only matches packets leaving en0 towards 192.168.1.203.",
+    "commands": [
+      "adb devices",
+      "adb -s 49211JEKB05471 shell getprop ro.product.model",
+      "adb -s 49211JEKB05471 shell getprop ro.build.version.release",
+      "adb -s 49211JEKB05471 shell getprop ro.build.version.sdk",
+      "adb -s 49211JEKB05471 shell settings get global ingress_rate_limit_bytes_per_second",
+      "adb -s 49211JEKB05471 shell echo $EPOCHREALTIME",
+      "adb -s 49211JEKB05471 shell settings put global ingress_rate_limit_bytes_per_second -1",
+      "adb -s 49211JEKB05471 shell settings get global ingress_rate_limit_bytes_per_second",
+      "sudo pfctl -E",
+      "sudo pfctl -a com.apple/smartglasses_e3 -f - (rules for 192.168.1.203 on en0)",
+      "sudo dnctl pipe 4721 config bw 0",
+      "sudo dnctl pipe 4721 show"
+    ]
+  },
+  "cleanup": {
+    "status": "cleaned_up",
+    "cap_confirmed": false,
+    "detail": "Phone ingress limit removed and verified; pf anchor rules, pipe and pf enable token released.",
+    "commands": [
+      "adb -s 49211JEKB05471 shell settings put global ingress_rate_limit_bytes_per_second -1",
+      "adb -s 49211JEKB05471 shell settings get global ingress_rate_limit_bytes_per_second",
+      "sudo pfctl -a com.apple/smartglasses_e3 -F all",
+      "sudo dnctl pipe 4721 delete",
+      "sudo pfctl -X 9626316945575235730"
+    ]
+  },
+  "epochs": [
+    {
+      "index": 0,
+      "duration_seconds": 60.0,
+      "target_bandwidth_mbps": null,
+      "target_loss_percent": null,
+      "planned_offset_s": 0.0,
+      "planned_end_offset_s": 60.0,
+      "start_time_utc": "2026-11-28T21:58:21.242+00:00",
+      "epoch_start_s": 1795903101.242359,
+      "applied_time_utc": "2026-11-28T21:58:21.563+00:00",
+      "applied_epoch_s": 1795903101.563915,
+      "status": "applied_verified",
+      "cap_confirmed": true,
+      "detail": "Phone setting verified: no limit (-1). dnctl pipe 4721 reports unlimited (no cap; configuration verified).",
+      "commands": [
+        "adb -s 49211JEKB05471 shell settings put global ingress_rate_limit_bytes_per_second -1",
+        "adb -s 49211JEKB05471 shell settings get global ingress_rate_limit_bytes_per_second",
+        "sudo dnctl pipe 4721 config bw 0",
+        "sudo dnctl pipe 4721 show"
+      ],
+      "end_time_utc": "2026-11-28T21:59:21.761+00:00",
+      "epoch_end_s": 1795903161.764102
+    },
+    {
+      "index": 1,
+      "duration_seconds": 60.0,
+      "target_bandwidth_mbps": null,
+      "target_loss_percent": 5,
+      "planned_offset_s": 60.0,
+      "planned_end_offset_s": 120.0,
+      "start_time_utc": "2026-11-28T21:59:21.764+00:00",
+      "epoch_start_s": 1795903161.76429,
+      "applied_time_utc": "2026-11-28T21:59:22.420+00:00",
+      "applied_epoch_s": 1795903162.420254,
+      "status": "applied_verified",
+      "cap_confirmed": true,
+      "detail": "Phone setting verified: no limit (-1). dnctl pipe 4721 reports packet loss rate 0.0500 (5%) with no bandwidth cap (configuration verified; traffic path attested by operator).",
+      "commands": [
+        "adb -s 49211JEKB05471 shell settings put global ingress_rate_limit_bytes_per_second -1",
+        "adb -s 49211JEKB05471 shell settings get global ingress_rate_limit_bytes_per_second",
+        "sudo dnctl pipe 4721 config bw 0 plr 0.0500",
+        "sudo dnctl pipe 4721 show"
+      ],
+      "end_time_utc": "2026-11-28T22:00:22.643+00:00",
+      "epoch_end_s": 1795903222.6439989
+    },
+    {
+      "index": 2,
+      "duration_seconds": 120.0,
+      "target_bandwidth_mbps": null,
+      "target_loss_percent": null,
+      "planned_offset_s": 120.0,
+      "planned_end_offset_s": 240.0,
+      "start_time_utc": "2026-11-28T22:00:22.644+00:00",
+      "epoch_start_s": 1795903222.644054,
+      "applied_time_utc": "2026-11-28T22:00:22.871+00:00",
+      "applied_epoch_s": 1795903222.871084,
+      "status": "applied_verified",
+      "cap_confirmed": true,
+      "detail": "Phone setting verified: no limit (-1). dnctl pipe 4721 reports unlimited (no cap; configuration verified).",
+      "commands": [
+        "adb -s 49211JEKB05471 shell settings put global ingress_rate_limit_bytes_per_second -1",
+        "adb -s 49211JEKB05471 shell settings get global ingress_rate_limit_bytes_per_second",
+        "sudo dnctl pipe 4721 config bw 0",
+        "sudo dnctl pipe 4721 show"
+      ],
+      "end_time_utc": "2026-11-28T22:02:23.234+00:00",
+      "epoch_end_s": 1795903343.2346072
+    }
+  ]
+}

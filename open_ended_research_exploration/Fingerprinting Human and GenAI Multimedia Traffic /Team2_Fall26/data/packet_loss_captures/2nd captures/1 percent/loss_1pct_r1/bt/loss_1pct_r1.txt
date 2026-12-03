@@ -1,0 +1,7 @@
+label=loss_1pct_r1
+source=adb bugreport from Pixel 8a (Android 16)
+snoop_mode=unreadable
+collected_utc=2026-11-28T21:30:07Z
+file=data/captures/sessions/loss_1pct_r1/bt/loss_1pct_r1_btsnoop_hci.log
+file=data/captures/sessions/loss_1pct_r1/bt/loss_1pct_r1_btsnoop_hci.log.last
+note=btsnoop_hci.log is the current ring buffer, btsnoop_hci.log.last the previous one (older packets). btsnooz_hci.log is the always-on filtered summary without payloads.
