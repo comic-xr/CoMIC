@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/real_clips_pieany/pieany_control_I/f0.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_I/f1.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_I/f2.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_I/f3.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_I/f4.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_I/f5.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_I/f6.jpg",
+  "/content/dxr/real_clips_pieany/pieany_control_I/f7.jpg"
+ ],
+ "answer": "Savings,20.0\nHousing,15.0\nLeisure,15.0\nEducation,15.0\nHealth,15.0\nTransport,10.0\nUtilities,5.0\nGroceries,5.0\nClothing,5.0\n",
+ "seconds": 4.8
+}

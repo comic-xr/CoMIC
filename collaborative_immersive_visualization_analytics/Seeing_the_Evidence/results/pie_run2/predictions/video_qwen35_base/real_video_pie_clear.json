@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/real_clips_pie/pie_clear/f0.jpg",
+  "/content/dxr/real_clips_pie/pie_clear/f1.jpg",
+  "/content/dxr/real_clips_pie/pie_clear/f2.jpg",
+  "/content/dxr/real_clips_pie/pie_clear/f3.jpg",
+  "/content/dxr/real_clips_pie/pie_clear/f4.jpg",
+  "/content/dxr/real_clips_pie/pie_clear/f5.jpg",
+  "/content/dxr/real_clips_pie/pie_clear/f6.jpg",
+  "/content/dxr/real_clips_pie/pie_clear/f7.jpg"
+ ],
+ "answer": "Action,17.5\nSports,15.0\nShooter,12.5\nRole-Playing,10.0\nPlatform,8.5\nMisc,7.0\nRacing,6.5\nOther,23.0\n",
+ "seconds": 158.5
+}
