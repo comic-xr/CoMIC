@@ -1,0 +1,1 @@
+{"label":"offer","mark_structure":null,"behaviour":"Facing the sepal heatmap, the User reads five new rows, Dwells of 1.3 s, with stops of 0.7, 0.8, 1.9 and 2.6 s between them, longer and longer, and stops.","rows_shuffled_by_seed":101,"expected_fields":["SepalLengthCm","SepalWidthCm"]}

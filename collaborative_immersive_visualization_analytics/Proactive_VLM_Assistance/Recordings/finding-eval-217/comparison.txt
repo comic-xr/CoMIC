@@ -1,0 +1,22 @@
+== master runs 570
+  unfinished 141/570 (24.7%)
+  reasons [(('unknown_cited_id', 'cited_ids_exist'), 48), (('untraced_number', 'numbers_traced'), 41), (('finish_reason_not_stop', None), 29), (('names_spec_or_tag', 'charts_named_as_seen'), 23)]
+  Findings given 429; naming a record id 141 (32.9% of given)
+  Findings citing rows 429, whole Chart 0
+== #217 runs 570
+  unfinished 140/570 (24.6%)
+  reasons [(('unknown_cited_id', 'cited_ids_exist'), 45), (('untraced_number', 'numbers_traced'), 42), (('finish_reason_not_stop', None), 21), (('names_record_id', 'records_named_as_seen'), 20), (('names_spec_or_tag', 'charts_named_as_seen'), 12)]
+  Findings given 430; naming a record id 0 (0.0% of given)
+  Findings citing rows 419, whole Chart 11
+paired over 190 offers: unfinished -0.2 points under #217, sign-flip p = 1.000
+by case over 10 cases: unfinished -1.6 points under #217, exact sign-flip p = 0.516
+   hesitating-across-the-scatter                 +2.5 points over 27 offers
+   hesitating-from-mark-to-mark                  +2.3 points over 29 offers
+   rereading-a-row                               +8.3 points over 16 offers
+   rereading-squares-on-the-heatmap-slowly       -0.0 points over 25 offers
+   slowing-on-the-heatmap                        -3.8 points over 26 offers
+   sweeping-between-reads-on-the-bars            -1.2 points over 27 offers
+   sweeping-over-a-cluster                       -16.7 points over 6 offers
+   sweeping-over-a-separate-group                -5.6 points over 6 offers
+   sweeping-over-marks                           +0.0 points over 7 offers
+   turning-back-and-forth                        -1.6 points over 21 offers

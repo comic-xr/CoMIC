@@ -1,0 +1,8 @@
+{
+  "data": { "url": "cars.csv", "linked": "true" },
+  "mark": "tick",
+  "encoding": {
+    "x": { "field": "Horsepower", "type": "quantitative" },
+    "y": { "field": "Cylinders", "type": "ordinal", "axis": { "color": "#ff0000" } }
+  }
+}

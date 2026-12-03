@@ -1,0 +1,17 @@
+{
+  "name": "ProactiveVLM.Tests.PlayMode",
+  "rootNamespace": "ProactiveVLM.Tests",
+  "references": ["ProactiveVLM.Runtime", "ProactiveVLM.SpaceBuilder", "ProactiveVLM.Tests.Haptics",
+    "Unity.XR.Interaction.Toolkit", "Unity.InputSystem",
+    "Unity.InputSystem.TestFramework", "Unity.XR.OpenXR", "Unity.XR.OpenXR.Features.MockRuntime", "Unity.XR.Management",
+    "UnityEngine.TestRunner", "UnityEditor.TestRunner", "Unity.Recorder.Editor"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

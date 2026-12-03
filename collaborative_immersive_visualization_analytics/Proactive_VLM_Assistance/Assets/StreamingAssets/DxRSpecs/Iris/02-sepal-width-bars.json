@@ -1,0 +1,17 @@
+{
+  "data": { "url": "Iris.csv", "linked": "true" },
+  "mark": "bar",
+  "width": 1200,
+  "encoding": {
+    "x": { "field": "Id", "type": "ordinal", "sort": "none", "scale": { "type": "band", "padding": 0.2 }, "axis": "none" },
+    "y": {
+      "field": "SepalWidthCm", "type": "quantitative",
+      "scale": { "domain": [0, 4.5] },
+      "axis": { "tickCount": 10, "titlePadding": 25 }
+    },
+    "height": { "field": "SepalWidthCm", "type": "quantitative", "scale": { "domain": [0, 4.5] } },
+    "width": { "value": 6 },
+    "depth": { "value": 6 },
+    "color": { "field": "Species", "type": "nominal" }
+  }
+}
