@@ -1,0 +1,7 @@
+__pycache__/
+*.pt
+*.onnx
+work/
+runs/
+datasets/
+.venv/
