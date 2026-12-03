@@ -1,0 +1,1 @@
+{"label":"offer","mark_structure":null,"behaviour":"The User reads two neighbouring bars' rows again and again, five Dwells of 1.8 s, 1 to 1.2 s apart, with no new row after the second.","rows_shuffled_by_seed":101,"expected_fields":["SepalWidthCm"]}

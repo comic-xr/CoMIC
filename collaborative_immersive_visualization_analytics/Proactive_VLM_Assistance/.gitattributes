@@ -1,0 +1,4 @@
+Assets/DxR/** -text
+Assets/DxR.meta -text
+tests/contract/** text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,19 @@
+{
+  "name": "ProactiveVLM.Runtime",
+  "rootNamespace": "ProactiveVLM",
+  "references": [
+    "ProactiveVLM.SpaceBuilder",
+    "Unity.XR.CoreUtils",
+    "Unity.XR.Interaction.Toolkit",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

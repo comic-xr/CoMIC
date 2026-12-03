@@ -1,0 +1,88 @@
+# The agent (ADR 0007): the model server, vLLM from its own image, and the sidecar beside it, started together from the
+# repo root with `docker compose up --build` (README, "The model server"). The settings come from .env, where
+# RECORDINGS, the folder sessions are recorded in, must be set.
+name: proactive-vlm
+
+services:
+  model:
+    # vLLM 0.32.0 on CUDA 13.0.2, pinned by digest, so every pull gets the same server. Its entrypoint is `vllm serve`.
+    image: ${IMAGE:-vllm/vllm-openai:v0.32.0@sha256:befccf0e7e4089aa23926bb6f887a85c0d46c2a99e6de5c5ffdf5cb7957c5b34}
+    command:
+      # The model, as the sidecar's --model names it.
+      - ${MODEL:-Qwen/Qwen3.5-9B}
+      # Every interface inside the container, as Docker must reach it; published on 127.0.0.1 only, below.
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      # FP8 weights, quantized at load. Prefix caching lets every call reuse the prompt's unchanging system message.
+      - --quantization
+      - fp8
+      - --enable-prefix-caching
+      # The share of the GPU's memory vLLM may take, for the weights and its cache; the rest is left to Unity and
+      # Quest Link.
+      - --gpu-memory-utilization
+      - ${GPU_MEMORY:-0.7}
+      # The longest prompt and answer, in tokens. A prompt holds one capture per Chart Visit, at about 600 tokens each.
+      - --max-model-len
+      - ${MAX_MODEL_LEN:-32768}
+      # The most requests served at once. The sidecar sends one at a time; vLLM's default of 256 needs more cache than
+      # GPU_MEMORY leaves for this model's Mamba layers, and it won't start.
+      - --max-num-seqs
+      - ${MAX_SEQS:-8}
+      # The most captures one prompt may hold.
+      - --limit-mm-per-prompt
+      - '{"image": ${MAX_IMAGES:-40}}'
+      # Keeps any thinking out of the answer's content. JSON-schema response formats need no flag.
+      - --reasoning-parser
+      - qwen3
+    ipc: host
+    # The sidecar shares this service's network, so its port is published here too. Both on 127.0.0.1 only, so no
+    # capture leaves the PC.
+    ports:
+      - 127.0.0.1:8000:8000
+      - 127.0.0.1:8765:8765
+    # In a volume on Docker's own Linux disk, so the model, about 20 GB, is downloaded once and loads fast.
+    volumes:
+      - huggingface:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      # The first start downloads the model.
+      start_period: 1h
+
+  sidecar:
+    build: agent
+    # On the model server's network, so it calls the model at http://127.0.0.1:8000/v1, its default, as it does
+    # outside Docker, and session.json records the same base_url.
+    network_mode: service:model
+    command:
+      - --host
+      - 0.0.0.0
+      - --model
+      - ${MODEL:-Qwen/Qwen3.5-9B}
+      - --recordings-host
+      - '${RECORDINGS:?set RECORDINGS in .env to the folder sessions are recorded in (README, "The model server")}'
+      - --recordings-container
+      - /recordings
+      # No method flags: the sidecar's own defaults are the best method (ADR 0010), so this runs the same agent as a
+      # sidecar started by hand.
+    # The one folder the Space's session folders can be in: the sidecar reads the captures there and writes
+    # triggers.jsonl.
+    volumes:
+      - ${RECORDINGS}:/recordings
+    depends_on:
+      model:
+        condition: service_healthy
+
+volumes:
+  huggingface:

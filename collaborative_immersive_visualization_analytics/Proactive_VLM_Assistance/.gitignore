@@ -1,0 +1,37 @@
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+*.csproj
+*.sln
+*.user
+*.suo
+.vs/
+.idea/
+
+# Headless dotnet harness for the Space builder (not Unity-generated)
+!/tests/**/*.csproj
+/tests/**/bin/
+/tests/**/obj/
+
+# Downloaded Datasets (see README)
+/Assets/StreamingAssets/DxRData/Iris.csv
+/Assets/StreamingAssets/DxRData/Iris.csv.meta
+
+# Session logs and captures, one folder per session
+/Recordings/
+
+# The agent sidecar's Python environment and caches
+/agent/.venv/
+__pycache__/
+.pytest_cache/
+
+# compose.yaml's settings on this machine, such as RECORDINGS (see README)
+/.env
+
+# Claude Code's worktrees and local state
+/.claude/

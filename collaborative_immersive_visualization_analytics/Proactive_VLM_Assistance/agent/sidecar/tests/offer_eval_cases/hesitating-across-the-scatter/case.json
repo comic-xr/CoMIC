@@ -1,0 +1,1 @@
+{"label":"offer","mark_structure":null,"behaviour":"Facing the 3D scatter, the User moves to the next point, of another Species, only after a stop of 2.4 to 2.8 s, three times, Dwells of 1.2 s, then stops (ProactiveVA's Fig. 2, row 4).","rows_shuffled_by_seed":101,"expected_fields":["PetalLengthCm","PetalWidthCm"]}

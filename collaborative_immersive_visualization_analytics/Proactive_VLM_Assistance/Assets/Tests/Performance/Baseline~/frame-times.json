@@ -1,0 +1,18 @@
+{
+    "baselines": [
+        {
+            "condition": "none",
+            "median_ms": 0.399,
+            "capture_median_ms": 4.511,
+            "cpu_calibration_ms": 30.097,
+            "gpu_calibration_ms": 1.437
+        },
+        {
+            "condition": "proactive",
+            "median_ms": 0.719,
+            "capture_median_ms": 9.88,
+            "cpu_calibration_ms": 57.484,
+            "gpu_calibration_ms": 1.951
+        }
+    ]
+}

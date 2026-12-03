@@ -1,0 +1,5 @@
+.venv
+scoring
+**/__pycache__
+**/.pytest_cache
+sidecar/tests

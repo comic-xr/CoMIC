@@ -1,0 +1,16 @@
+{
+  "name": "ProactiveVLM.Tests.Performance",
+  "rootNamespace": "ProactiveVLM.Tests",
+  "references": ["ProactiveVLM.Tests.PlayMode", "ProactiveVLM.Runtime", "ProactiveVLM.SpaceBuilder",
+    "Unity.PerformanceTesting", "Unity.XR.Interaction.Toolkit", "Unity.InputSystem", "Unity.InputSystem.TestFramework",
+    "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"],
+  "autoReferenced": false,
+  "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

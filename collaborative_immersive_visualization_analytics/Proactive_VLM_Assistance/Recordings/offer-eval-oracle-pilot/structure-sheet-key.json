@@ -1,0 +1,944 @@
+{
+ "o001": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 8
+ },
+ "o002": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 4
+ },
+ "o003": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 9
+ },
+ "o004": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 7
+ },
+ "o005": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 6
+ },
+ "o006": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 3
+ },
+ "o007": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 6
+ },
+ "o008": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 4
+ },
+ "o009": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 1
+ },
+ "o010": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 8
+ },
+ "o011": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 3
+ },
+ "o012": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 7
+ },
+ "o013": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 2
+ },
+ "o014": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 2
+ },
+ "o015": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 7
+ },
+ "o016": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 4
+ },
+ "o017": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 5
+ },
+ "o018": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 4
+ },
+ "o019": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 10
+ },
+ "o020": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 7
+ },
+ "o021": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 2
+ },
+ "o022": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 5
+ },
+ "o023": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 9
+ },
+ "o024": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 4
+ },
+ "o025": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 8
+ },
+ "o026": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 7
+ },
+ "o027": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 4
+ },
+ "o028": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 9
+ },
+ "o029": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 6
+ },
+ "o030": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 3
+ },
+ "o031": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 4
+ },
+ "o032": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 6
+ },
+ "o033": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 9
+ },
+ "o034": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 1
+ },
+ "o035": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 3
+ },
+ "o036": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 3
+ },
+ "o037": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 5
+ },
+ "o038": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 8
+ },
+ "o039": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 6
+ },
+ "o040": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 9
+ },
+ "o041": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 9
+ },
+ "o042": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 10
+ },
+ "o043": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 7
+ },
+ "o044": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 4
+ },
+ "o045": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 1
+ },
+ "o046": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 1
+ },
+ "o047": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 8
+ },
+ "o048": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 5
+ },
+ "o049": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 2
+ },
+ "o050": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 1
+ },
+ "o051": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 1
+ },
+ "o052": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 1
+ },
+ "o053": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 3
+ },
+ "o054": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 10
+ },
+ "o055": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 7
+ },
+ "o056": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 10
+ },
+ "o057": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 1
+ },
+ "o058": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 4
+ },
+ "o059": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 5
+ },
+ "o060": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 8
+ },
+ "o061": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 3
+ },
+ "o062": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 5
+ },
+ "o063": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 10
+ },
+ "o064": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 7
+ },
+ "o065": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 6
+ },
+ "o066": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 3
+ },
+ "o067": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 2
+ },
+ "o068": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 10
+ },
+ "o069": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 4
+ },
+ "o070": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 9
+ },
+ "o071": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 5
+ },
+ "o072": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 7
+ },
+ "o073": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 1
+ },
+ "o074": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 8
+ },
+ "o075": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 5
+ },
+ "o076": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 4
+ },
+ "o077": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 9
+ },
+ "o078": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 1
+ },
+ "o079": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 9
+ },
+ "o080": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 8
+ },
+ "o081": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 5
+ },
+ "o082": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 10
+ },
+ "o083": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 6
+ },
+ "o084": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 3
+ },
+ "o085": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 1
+ },
+ "o086": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 10
+ },
+ "o087": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 5
+ },
+ "o088": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 1
+ },
+ "o089": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 2
+ },
+ "o090": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 7
+ },
+ "o091": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 9
+ },
+ "o092": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 7
+ },
+ "o093": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 6
+ },
+ "o094": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 6
+ },
+ "o095": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 8
+ },
+ "o096": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 1
+ },
+ "o097": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 1
+ },
+ "o098": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 9
+ },
+ "o099": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 4
+ },
+ "o100": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 9
+ },
+ "o101": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 6
+ },
+ "o102": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 10
+ },
+ "o103": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 6
+ },
+ "o104": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 4
+ },
+ "o105": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 7
+ },
+ "o106": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 8
+ },
+ "o107": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 8
+ },
+ "o108": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 9
+ },
+ "o109": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 2
+ },
+ "o110": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 9
+ },
+ "o111": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 2
+ },
+ "o112": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 3
+ },
+ "o113": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 6
+ },
+ "o114": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 8
+ },
+ "o115": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 10
+ },
+ "o116": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 2
+ },
+ "o117": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 6
+ },
+ "o118": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 1
+ },
+ "o119": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 10
+ },
+ "o120": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 4
+ },
+ "o121": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 3
+ },
+ "o122": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 3
+ },
+ "o123": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 7
+ },
+ "o124": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 10
+ },
+ "o125": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 7
+ },
+ "o126": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 7
+ },
+ "o127": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 3
+ },
+ "o128": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 5
+ },
+ "o129": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 8
+ },
+ "o130": {
+  "case": "sweeping-the-scatters-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 2
+ },
+ "o131": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 10
+ },
+ "o132": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 3
+ },
+ "o133": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 5
+ },
+ "o134": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 9
+ },
+ "o135": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 7
+ },
+ "o136": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 5
+ },
+ "o137": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 4
+ },
+ "o138": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 1
+ },
+ "o139": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 8
+ },
+ "o140": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 7
+ },
+ "o141": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 7
+ },
+ "o142": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "A",
+  "run": 1,
+  "sample": 1
+ },
+ "o143": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 6
+ },
+ "o144": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 4
+ },
+ "o145": {
+  "case": "sweeping-the-heatmaps-lower-left-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 7
+ },
+ "o146": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 2
+ },
+ "o147": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 3
+ },
+ "o148": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 2
+ },
+ "o149": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O",
+  "run": 1,
+  "sample": 4
+ },
+ "o150": {
+  "case": "sweeping-the-scatters-upper-right-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 1
+ },
+ "o151": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "O",
+  "run": 1,
+  "sample": 2
+ },
+ "o152": {
+  "case": "sweeping-the-heatmaps-middle-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 2
+ },
+ "o153": {
+  "case": "sweeping-the-heatmaps-lower-left-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 5
+ },
+ "o154": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 10
+ },
+ "o155": {
+  "case": "sweeping-the-scatters-middle-among",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 5
+ },
+ "o156": {
+  "case": "sweeping-the-scatters-upper-right-apart",
+  "arm": "O-flip",
+  "run": 1,
+  "sample": 6
+ },
+ "o157": {
+  "case": "sweeping-the-heatmaps-middle-among",
+  "arm": "A",
+  "run": 1,
+  "sample": 2
+ }
+}
