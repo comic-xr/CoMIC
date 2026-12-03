@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PunchCap · Spatialized impact captions</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111018; color: #f7f2eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 880px; margin: auto; padding: 44px 22px; }
+    .project { margin: 0 0 7px; color: #ffc378; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.75rem); letter-spacing: -.035em; line-height: 1.1; }
+    .intro { margin: 14px 0 21px; color: #d3c9d6; line-height: 1.5; }
+    .player { overflow: hidden; border: 1px solid #4a3d50; border-radius: 20px; background: #1c1722; }
+    canvas { display: block; width: 100%; aspect-ratio: 2 / 1; min-height: 180px; background: #171521; }
+    .caption-status { margin: 0; padding: 11px 17px; border-top: 1px solid #4a3d50; min-height: 47px; color: #e2d8e4; }
+    .caption-status strong { color: #ffc378; }
+    .controls { display: grid; grid-template-columns: auto 1fr auto; gap: 14px 18px; align-items: end; padding: 15px 17px 18px; border-top: 1px solid #4a3d50; }
+    .buttons { display: flex; gap: 7px; align-self: center; }
+    button { min-width: 68px; padding: 9px 12px; border: 1px solid #65536c; border-radius: 8px; background: #2e2536; color: inherit; font: inherit; cursor: pointer; }
+    button.primary { border-color: #ffc378; background: #ffc378; color: #221220; font-weight: 750; }
+    button:hover { filter: brightness(1.13); }
+    .field { min-width: 0; }
+    .angle { width: 116px; }
+    .field label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; color: #e2d8e4; font-size: .85rem; }
+    output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    input[type=range] { display: block; width: 100%; margin: 7px 0 1px; accent-color: #ffc378; }
+    :focus-visible { outline: 2px solid #90e9e4; outline-offset: 3px; }
+    .footnote { margin: 13px 0 0; color: #c5b8c9; font-size: .85rem; line-height: 1.5; }
+    @media (max-width: 550px) {
+      main { padding: 28px 14px; }
+      .controls { grid-template-columns: 1fr 1fr; }
+      .timeline { grid-column: 1 / -1; grid-row: 1; }
+      .angle { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="project">PunchCap demo</p>
+    <h1>Spatialized impact captions</h1>
+    <p class="intro">Play the 12-second scene. Change the viewing angle to see each caption follow a hand.</p>
+    <section class="player" aria-label="Spatial caption player">
+      <canvas id="stage" role="img" aria-label="A stylized performer on a stage with captions anchored to the hands"></canvas>
+      <p class="caption-status" aria-live="polite">Active caption <strong id="caption-status">None</strong></p>
+      <div class="controls">
+        <div class="buttons">
+          <button id="play" class="primary" type="button">Play</button>
+          <button id="restart" type="button">Restart</button>
+        </div>
+        <div class="field timeline">
+          <label for="timeline">Playback <output id="position" for="timeline">0.0 / 12.0 s</output></label>
+          <input id="timeline" type="range" min="0" max="12000" value="0" step="10">
+        </div>
+        <div class="field angle">
+          <label for="angle">View <output id="degrees" for="angle">0°</output></label>
+          <input id="angle" type="range" min="-50" max="50" value="0" step="1" aria-label="Viewing angle">
+        </div>
+      </div>
+    </section>
+    <p class="footnote">This desktop preview uses generated motion and sample captions. It runs offline and collects no data.</p>
+    <noscript>Enable JavaScript to play the demonstration.</noscript>
+  </main>
+  <script>
+    // Synthetic motion adapted from study/spikes/replay-fixture.ts at 0d548522.
+    // Synthetic cue timing and hand anchors adapted from study/core/engineering.ts.
+    const duration = 12000;
+    const cues = [
+      { start: 600, end: 2500, hand: 'right', text: 'WAIT, WHAT?', color: '#ffc378' },
+      { start: 4600, end: 9000, hand: 'left', text: 'TA-DA!', color: '#90e9e4' },
+    ];
+    const canvas = document.getElementById('stage');
+    const context = canvas.getContext('2d');
+    const play = document.getElementById('play');
+    const restart = document.getElementById('restart');
+    const timeline = document.getElementById('timeline');
+    const angle = document.getElementById('angle');
+    const position = document.getElementById('position');
+    const degrees = document.getElementById('degrees');
+    const captionStatus = document.getElementById('caption-status');
+    let time = 0;
+    let startTime = 0;
+    let frame = null;
+    let playing = false;
+
+    function drawScene(ms, yaw, caption) {
+      const { width, height } = canvas.getBoundingClientRect();
+      if (!width || !height) return;
+      const resolution = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.round(width * resolution);
+      const pixelHeight = Math.round(height * resolution);
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+      }
+      context.setTransform(resolution, 0, 0, resolution, 0, 0);
+      const focal = Math.min(width * 1.02, height * 1.83);
+      const radians = yaw * Math.PI / 180;
+      const sine = Math.sin(radians);
+      const cosine = Math.cos(radians);
+      function project([x, y, z]) {
+        const across = cosine * x - sine * z;
+        const toward = sine * x + cosine * z;
+        const up = (y - 1) * .982 - toward * .19;
+        const depth = (y - 1) * .19 + toward * .982;
+        const scale = focal / (6.6 - depth);
+        return { x: width / 2 + across * scale, y: height * .51 - up * scale, scale };
+      }
+      function polygon(points, fill) {
+        const [first, ...rest] = points.map(project);
+        context.beginPath();
+        context.moveTo(first.x, first.y);
+        for (const point of rest) context.lineTo(point.x, point.y);
+        context.closePath();
+        context.fillStyle = fill;
+        context.fill();
+      }
+      function segment(points, stroke, size) {
+        const [first, ...rest] = points.map(project);
+        context.beginPath();
+        context.moveTo(first.x, first.y);
+        for (const point of rest) context.lineTo(point.x, point.y);
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        context.lineWidth = first.scale * size;
+        context.strokeStyle = stroke;
+        context.stroke();
+      }
+      function disc(point, radius, fill) {
+        const screen = project(point);
+        context.beginPath();
+        context.arc(screen.x, screen.y, radius * screen.scale, 0, Math.PI * 2);
+        context.fillStyle = fill;
+        context.fill();
+      }
+
+      const glow = context.createRadialGradient(width / 2, height * .3, 0, width / 2, height * .43, width * .59);
+      glow.addColorStop(0, '#4b304e');
+      glow.addColorStop(1, '#171521');
+      context.fillStyle = glow;
+      context.fillRect(0, 0, width, height);
+      polygon([[-3.3, 0, -1.8], [3.3, 0, -1.8], [3.3, 2.85, -1.8], [-3.3, 2.85, -1.8]], '#342138');
+      for (let x = -3.25; x <= 3; x += .25) {
+        polygon([[x, 0, -1.79], [x + .08, 0, -1.79], [x + .08, 2.85, -1.79], [x, 2.85, -1.79]], '#432945');
+      }
+      polygon([[-3.3, 0, 1.15], [3.3, 0, 1.15], [3.3, -.17, 1.15], [-3.3, -.17, 1.15]], '#261b2c');
+      polygon([[-3.3, 0, -1.8], [3.3, 0, -1.8], [3.3, 0, 1.15], [-3.3, 0, 1.15]], '#96614f');
+      for (let x = -3; x <= 3; x += .6) {
+        segment([[x, .001, -1.8], [x, .001, 1.15]], '#805041', .009);
+      }
+      segment([[-3.3, .009, 1.15], [3.3, .009, 1.15]], '#ffc378', .024);
+
+      const s = ms / 1000;
+      const sway = Math.sin(s * Math.PI / 3) * .12;
+      const head = [sway, 1.65, 0];
+      const hands = {
+        left: [-.42, 1.12 + Math.sin(s * Math.PI / 2) * .18, -.2],
+        right: [.42, 1.12 + (1 - Math.cos(s * Math.PI)) * .24, -.2],
+      };
+      polygon([[-.32, .002, -.06], [-.16, .002, .33], [.15, .002, .33], [.33, .002, -.06], [.17, .002, -.3], [-.17, .002, -.3]], '#593845');
+      segment([[-.1, .8, 0], [-.19, .19, .04], [-.22, .04, .11]], '#20182c', .115);
+      segment([[.1, .8, 0], [.17, .19, -.02], [.2, .04, .08]], '#2c2034', .115);
+      polygon([[-.18, .78, .034], [.18, .78, .034], [sway + .23, 1.37, .034], [sway - .23, 1.37, .034]], '#8674c2');
+      segment([[sway - .21, 1.32, 0], [-.35, 1.06, -.03], hands.left], '#b9a5f0', .09);
+      segment([[sway + .21, 1.32, 0], [.36, 1.07, -.03], hands.right], '#b9a5f0', .09);
+      segment([[sway, 1.36, 0], [sway, 1.54, 0]], '#d28d74', .09);
+      disc(head, .16, '#f4b196');
+      disc([sway - .05, 1.67, .15], .018, '#362231');
+      disc([sway + .05, 1.67, .15], .018, '#362231');
+      disc(hands.left, .065, '#f4b196');
+      disc(hands.right, .065, '#f4b196');
+
+      if (caption) {
+        const hand = hands[caption.hand];
+        const anchor = project(hand);
+        const top = project([hand[0] + (caption.hand === 'left' ? -.2 : .2), hand[1] + .37, hand[2]]);
+        const size = Math.max(13, Math.min(19, top.scale * .205));
+        context.font = `750 ${size}px system-ui, sans-serif`;
+        const textWidth = context.measureText(caption.text).width;
+        const bubbleWidth = textWidth + 24;
+        const bubbleHeight = size + 14;
+        const center = Math.max(8 + bubbleWidth / 2, Math.min(width - 8 - bubbleWidth / 2, top.x));
+        const bottom = Math.max(bubbleHeight + 8, top.y);
+        context.beginPath();
+        context.moveTo(anchor.x, anchor.y);
+        context.lineTo(center, bottom - 2);
+        context.strokeStyle = caption.color;
+        context.lineWidth = 1.5;
+        context.stroke();
+        context.beginPath();
+        context.roundRect(center - bubbleWidth / 2, bottom - bubbleHeight, bubbleWidth, bubbleHeight, 7);
+        context.fillStyle = caption.color;
+        context.fill();
+        context.fillStyle = '#241628';
+        context.textAlign = 'center';
+        context.textBaseline = 'middle';
+        context.fillText(caption.text, center, bottom - bubbleHeight / 2);
+      }
+    }
+
+    function render() {
+      const cue = cues.find(item => time >= item.start && time < item.end);
+      const status = cue ? `${cue.text} · ${cue.hand} hand` : 'None';
+      if (captionStatus.textContent !== status) captionStatus.textContent = status;
+      timeline.value = String(Math.round(time / 10) * 10);
+      position.textContent = `${(time / 1000).toFixed(1)} / 12.0 s`;
+      degrees.textContent = `${angle.value}°`;
+      drawScene(time, Number(angle.value), cue);
+    }
+    function stop() {
+      playing = false;
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      play.textContent = 'Play';
+    }
+    function tick(now) {
+      frame = null;
+      time = Math.min(duration, Math.max(0, now - startTime));
+      if (time === duration) stop();
+      render();
+      if (playing) frame = requestAnimationFrame(tick);
+    }
+    function seek(ms) {
+      time = ms;
+      if (playing) startTime = performance.now() - time;
+      render();
+    }
+    play.addEventListener('click', () => {
+      if (playing) {
+        stop();
+        return;
+      }
+      if (time === duration) seek(0);
+      startTime = performance.now() - time;
+      play.textContent = 'Pause';
+      playing = true;
+      frame = requestAnimationFrame(tick);
+    });
+    restart.addEventListener('click', () => seek(0));
+    timeline.addEventListener('input', () => seek(Number(timeline.value)));
+    angle.addEventListener('input', render);
+    window.addEventListener('resize', render);
+    render();
+  </script>
+</body>
+</html>
