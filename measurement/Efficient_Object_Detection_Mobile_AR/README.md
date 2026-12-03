@@ -191,3 +191,20 @@ George Mason University
 
 CS 692 - Mobile Immersive Computing
 Fall 2026
+
+## Accessing the Experimental Results
+
+All experimental CSV files and graphs are included in
+BeliefMap_Experimental_Results.zip.
+
+Extract the archive in the project directory before
+launching the dashboard:
+
+    unzip BeliefMap_Experimental_Results.zip
+
+Then launch the dashboard:
+
+    python3 -m streamlit run dashboard.py
+
+The archive preserves the original experimental
+directory structure required by the dashboard.
