@@ -1,6 +1,6 @@
 # Measuring Commercial AI Companion Systems
 
-**Contributors:** Ying Tang 50%, YuZhou Zhong 50%  
+**Contributors:** Ying Tang, YuZhou Zhong  
 **Course:** CS692, George Mason University
 
 This project measures response delivery and empathy for GPT-5.6 Sol and Claude Sonnet 5.5. It uses 24 matched contexts, ambiguous and explicit wording, and five trials per prompt. The study includes 480 baseline replies, 1,920 stated-budget replies, and 960 GPT streaming-cutoff trials. Budgets are 20, 15, 7 and 3 seconds.
