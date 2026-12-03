@@ -1,0 +1,72 @@
+{
+  "experiment": "E2",
+  "created_utc": "2026-12-02T16:32:40.191+00:00",
+  "clips": [
+    {
+      "experiment": "E2",
+      "measurement_kind": "generated_source",
+      "run_id": "e2-20261202T163234Z-966370cc",
+      "created_utc": "2026-12-02T16:32:34.387+00:00",
+      "content_category": "low_motion",
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 30,
+      "duration_seconds": 20.0,
+      "frame_count": 600,
+      "seed": 692,
+      "video_file": "data/generated/e2/low_motion_1280x720_30fps.mp4",
+      "video_sha256": "432024a7e16fcd68d72a6e890b0a044c8ccab4c9a6ec0a2726a1bd249f09235c",
+      "source_mean_abs_frame_difference": 0.034842532621743236,
+      "source_metric_note": "Mean absolute grayscale difference between consecutive generated frames (quarter resolution, 0-255 scale). It describes the generated source only and is not a measure of visual quality or of what a call displayed.",
+      "reproduce_command": "python -m src.cli e2-generate --categories low_motion --resolution 1280x720 --fps 30 --duration 20 --seed 692",
+      "reproducibility_note": "Scene content is deterministic for a given seed, resolution and fps. The encoded bytes can differ between OpenCV builds, so the hash is for identifying this file.",
+      "device_output_caveat": "Actual device or application output (what the receiving screen showed) is not measured by this project. It needs an independent measurement, such as a screen recording of the receiver."
+    },
+    {
+      "experiment": "E2",
+      "measurement_kind": "generated_source",
+      "run_id": "e2-20261202T163239Z-9cc9f517",
+      "created_utc": "2026-12-02T16:32:39.189+00:00",
+      "content_category": "high_motion",
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 30,
+      "duration_seconds": 20.0,
+      "frame_count": 600,
+      "seed": 692,
+      "video_file": "data/generated/e2/high_motion_1280x720_30fps.mp4",
+      "video_sha256": "84a6d3420ee2fcae960e8acf5ab426810fa49bd6766b62a9d10eabe3874d4aa5",
+      "source_mean_abs_frame_difference": 31.67218865217868,
+      "source_metric_note": "Mean absolute grayscale difference between consecutive generated frames (quarter resolution, 0-255 scale). It describes the generated source only and is not a measure of visual quality or of what a call displayed.",
+      "reproduce_command": "python -m src.cli e2-generate --categories high_motion --resolution 1280x720 --fps 30 --duration 20 --seed 692",
+      "reproducibility_note": "Scene content is deterministic for a given seed, resolution and fps. The encoded bytes can differ between OpenCV builds, so the hash is for identifying this file.",
+      "device_output_caveat": "Actual device or application output (what the receiving screen showed) is not measured by this project. It needs an independent measurement, such as a screen recording of the receiver."
+    },
+    {
+      "experiment": "E2",
+      "measurement_kind": "generated_source",
+      "run_id": "e2-20261202T163240Z-65d91265",
+      "created_utc": "2026-12-02T16:32:40.176+00:00",
+      "content_category": "screen_content",
+      "resolution": [
+        1280,
+        720
+      ],
+      "fps": 30,
+      "duration_seconds": 20.0,
+      "frame_count": 600,
+      "seed": 692,
+      "video_file": "data/generated/e2/screen_content_1280x720_30fps.mp4",
+      "video_sha256": "6cf5f45d70e266448b951d8920aba65f015c7a1538424ce45fed711d8efe06fb",
+      "source_mean_abs_frame_difference": 8.440043615777425,
+      "source_metric_note": "Mean absolute grayscale difference between consecutive generated frames (quarter resolution, 0-255 scale). It describes the generated source only and is not a measure of visual quality or of what a call displayed.",
+      "reproduce_command": "python -m src.cli e2-generate --categories screen_content --resolution 1280x720 --fps 30 --duration 20 --seed 692",
+      "reproducibility_note": "Scene content is deterministic for a given seed, resolution and fps. The encoded bytes can differ between OpenCV builds, so the hash is for identifying this file.",
+      "device_output_caveat": "Actual device or application output (what the receiving screen showed) is not measured by this project. It needs an independent measurement, such as a screen recording of the receiver."
+    }
+  ]
+}

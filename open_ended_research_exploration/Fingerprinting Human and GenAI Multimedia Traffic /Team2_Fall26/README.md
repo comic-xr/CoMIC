@@ -11,12 +11,14 @@
 | `src/`, `scripts/`, `tests/`, `config/` | The measurement toolkit: clip generation, session capture scripts, network shaping, PCAP analysis, reporting, and its test suite |
 | `docs/` | Session checklist and the Linux `tc` gateway guide |
 | `data/results/e3/` | Randomised session orders used for the E3 batches |
+| `data/results/analysis/`, `reports/analysis/` | Per-call PCAP analysis (JSON, per-window CSV, rate plots, Markdown reports) for two real calls on 2026-10-20 |
+| `data/generated/` | Generated E1 calibration clips and E2 content clips with their manifests. The 106 MB `e2/high_motion_1280x720_30fps.mp4` exceeds GitHub's file size limit and is left out; regenerate it with the E2 generate command below |
 | `reports/CS692_Smartglasses_Report_Draft.pdf` | Project report (draft) |
 | `reports/CS692_Smartglasses_Report_LaTeX/` | Report source, figures, and the derived measurement tables behind them (`evidence/*.csv`) |
 | `reports/CS692_Smartglasses_Presentation.pptx`, `reports/CS692_Smartglasses_5min_Draft.pptx` | Slides, with `reports/CS692_Smartglasses_Speaker_Script.md` |
 | `reports/e1/` | E1 calibration clip validation reports |
 
-**Raw captures are not in this repository.** The per-session bundles (packet captures, Bluetooth HCI logs, logcat, Android bug reports) total about 8 GB and contain real network addresses and device details, so they are kept offline. Only derived, non-identifying tables and figures are checked in. To reproduce the software side, follow Setup below and run `python -m pytest -q`; to reproduce the measurements you need the hardware listed under "What needs the real hardware".
+**Raw captures are not in this repository.** The per-session bundles (packet captures, Bluetooth HCI logs, logcat, Android bug reports) total about 8 GB and contain real network addresses and device details, so they are kept offline. Only derived tables, figures and per-call analysis summaries are checked in. To reproduce the software side, follow Setup below and run `python -m pytest -q`; to reproduce the measurements you need the hardware listed under "What needs the real hardware".
 
 Research tooling for a university project on video calls involving Meta smart glasses, a companion phone and a MacBook. It implements only:
 

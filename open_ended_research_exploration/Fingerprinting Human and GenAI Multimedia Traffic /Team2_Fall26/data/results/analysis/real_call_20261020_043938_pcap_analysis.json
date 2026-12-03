@@ -1,0 +1,1048 @@
+{
+  "experiment_data_kind": "captured_network_measurements",
+  "analyzed_utc": "2026-10-20T08:40:58.527+00:00",
+  "synthetic": null,
+  "input": {
+    "path": "data/captures/real_call_20261020_043938.pcap",
+    "file_format": "pcap",
+    "linktype": 101,
+    "length_basis": "original_wire_length",
+    "packets_in_file": 15185,
+    "filters": {
+      "ip": null,
+      "udp_only": true
+    }
+  },
+  "capture": {
+    "start_epoch_s": 1792485577.032588,
+    "end_epoch_s": 1792485629.92636,
+    "duration_s": 52.89377188682556,
+    "packets": 14990,
+    "bytes": 12441922,
+    "mean_packets_per_second": 283.39820484108094,
+    "mean_bits_per_second": 1881797.6568767186
+  },
+  "packet_sizes_bytes": {
+    "count": 14990,
+    "min": 50.0,
+    "mean": 830.0148098732489,
+    "median": 1109.0,
+    "p95": 1278.0,
+    "p99": 1280.0,
+    "max": 1280.0
+  },
+  "interarrival": {
+    "count": 14989,
+    "min": 0.003814697265625,
+    "mean": 3.528839274589737,
+    "median": 0.14591217041015625,
+    "p95": 20.250749588012685,
+    "p99": 42.27131843566889,
+    "max": 98.37603569030762,
+    "available": true,
+    "gap_threshold_ms": 200.0,
+    "gaps_over_threshold": 0,
+    "largest_gaps_ms": [
+      98.37603569030762,
+      88.65499496459961,
+      84.03611183166504,
+      80.60002326965332,
+      77.55804061889648
+    ],
+    "caveat": "Arrival intervals reflect capture-point timing, including queuing, bursts and capture-host scheduling. They are not sender timing or application frame timing."
+  },
+  "protocol_packet_counts": {
+    "UDP": 14990
+  },
+  "flows": {
+    "total_udp_tcp_flows": 51,
+    "top_by_bytes": [
+      {
+        "protocol": "UDP",
+        "flow": "10.215.173.1:51859 -> 192.168.1.141:58330",
+        "packets": 6073,
+        "bytes": 5743447,
+        "duration_s": 52.89377188682556,
+        "mean_bits_per_second": 868676.4880052792,
+        "mean_packet_size": 945.7347274822987
+      },
+      {
+        "protocol": "UDP",
+        "flow": "192.168.1.141:58330 -> 10.215.173.1:51859",
+        "packets": 4213,
+        "bytes": 3824294,
+        "duration_s": 52.66791081428528,
+        "mean_bits_per_second": 580891.6952844425,
+        "mean_packet_size": 907.7365297887491
+      },
+      {
+        "protocol": "UDP",
+        "flow": "10.215.173.1:44511 -> 57.144.23.135:40003",
+        "packets": 1699,
+        "bytes": 1087205,
+        "duration_s": 50.13000988960266,
+        "mean_bits_per_second": 173501.6613632058,
+        "mean_packet_size": 639.9087698646263
+      },
+      {
+        "protocol": "UDP",
+        "flow": "10.215.173.1:40334 -> 57.144.78.141:443",
+        "packets": 830,
+        "bytes": 747700,
+        "duration_s": 34.96478009223938,
+        "mean_bits_per_second": 171075.00702764746,
+        "mean_packet_size": 900.843373493976
+      },
+      {
+        "protocol": "UDP",
+        "flow": "57.144.23.135:40003 -> 10.215.173.1:44511",
+        "packets": 1170,
+        "bytes": 501176,
+        "duration_s": 50.135525941848755,
+        "mean_bits_per_second": 79971.39602465597,
+        "mean_packet_size": 428.35555555555555
+      },
+      {
+        "protocol": "UDP",
+        "flow": "172.217.116.4:443 -> 10.215.173.1:54451",
+        "packets": 336,
+        "bytes": 392506,
+        "duration_s": 9.800763845443726,
+        "mean_bits_per_second": 320388.0890834622,
+        "mean_packet_size": 1168.172619047619
+      },
+      {
+        "protocol": "UDP",
+        "flow": "57.144.78.141:443 -> 10.215.173.1:40334",
+        "packets": 301,
+        "bytes": 48641,
+        "duration_s": 34.89770698547363,
+        "mean_bits_per_second": 11150.532043895511,
+        "mean_packet_size": 161.59800664451828
+      },
+      {
+        "protocol": "UDP",
+        "flow": "10.215.173.1:54451 -> 172.217.116.4:443",
+        "packets": 103,
+        "bytes": 20408,
+        "duration_s": 9.784014225006104,
+        "mean_bits_per_second": 16686.81138900308,
+        "mean_packet_size": 198.1359223300971
+      },
+      {
+        "protocol": "UDP",
+        "flow": "172.217.112.4:443 -> 10.215.173.1:41823",
+        "packets": 16,
+        "bytes": 11744,
+        "duration_s": 0.335068941116333,
+        "mean_bits_per_second": 280396.0274174761,
+        "mean_packet_size": 734.0
+      },
+      {
+        "protocol": "UDP",
+        "flow": "57.144.78.192:443 -> 10.215.173.1:52217",
+        "packets": 13,
+        "bytes": 9184,
+        "duration_s": 0.16745495796203613,
+        "mean_bits_per_second": 438756.79104500986,
+        "mean_packet_size": 706.4615384615385
+      }
+    ]
+  },
+  "rtp": {
+    "identified": true,
+    "flows_examined": 51,
+    "flows_likely_rtp": 2,
+    "rtcp_packets_in_likely_rtp_flows": 1078,
+    "flows": [
+      {
+        "flow": "10.215.173.1:51859 -> 192.168.1.141:58330",
+        "udp_packets": 6073,
+        "likely_rtp": true,
+        "classification_reason": "RTP version 2 headers with stable SSRC and increasing sequence numbers",
+        "rtcp_packets": 444,
+        "rtcp_types": [
+          "PSFB",
+          "RR",
+          "RTPFB",
+          "SR"
+        ],
+        "ssrc_streams": {
+          "0x1ea7e25d": {
+            "packets": 4975,
+            "payload_types": [
+              98
+            ],
+            "sequence": {
+              "first": 18947,
+              "last": 24886,
+              "unique_received": 4973,
+              "span": 5940,
+              "apparent_missing": 967,
+              "reordered_arrivals": 1,
+              "duplicates": 2,
+              "interpretation": "Apparent gaps in sequence numbers only. This is not a packet-loss measurement."
+            },
+            "timestamp_cadence": {
+              "distinct_timestamps": 612,
+              "timestamp_delta_ticks": {
+                "min": 2880.0,
+                "mean": 7783.7479541734865,
+                "median": 3960.0,
+                "p95": 6390.0,
+                "max": 1889100.0
+              },
+              "non_forward_timestamp_steps": 0,
+              "packets_per_timestamp": {
+                "min": 1.0,
+                "mean": 8.129084967320262,
+                "median": 8.0,
+                "p95": 16.0,
+                "max": 21.0
+              },
+              "bytes_per_timestamp": {
+                "min": 230.0,
+                "mean": 9147.635620915033,
+                "median": 8755.5,
+                "p95": 18418.39999999998,
+                "max": 24382.0
+              },
+              "arrival_interval_between_timestamps_ms": {
+                "min": 7.40814208984375,
+                "mean": 86.56790681829624,
+                "median": 46.369075775146484,
+                "p95": 78.93693447113037,
+                "max": 21050.33802986145
+              },
+              "clock_rate_hz": null,
+              "timestamp_delta_ms": null,
+              "implied_timestamp_rate_per_second": null
+            }
+          },
+          "0x4c9328fc": {
+            "packets": 589,
+            "payload_types": [
+              96
+            ],
+            "sequence": {
+              "first": 12311,
+              "last": 13256,
+              "unique_received": 589,
+              "span": 946,
+              "apparent_missing": 357,
+              "reordered_arrivals": 0,
+              "duplicates": 0,
+              "interpretation": "Apparent gaps in sequence numbers only. This is not a packet-loss measurement."
+            },
+            "timestamp_cadence": {
+              "distinct_timestamps": 589,
+              "timestamp_delta_ticks": {
+                "min": 960.0,
+                "mean": 4264.489795918367,
+                "median": 960.0,
+                "p95": 15023.999999999978,
+                "max": 1019520.0
+              },
+              "non_forward_timestamp_steps": 0,
+              "packets_per_timestamp": {
+                "min": 1.0,
+                "mean": 1.0,
+                "median": 1.0,
+                "p95": 1.0,
+                "max": 1.0
+              },
+              "bytes_per_timestamp": {
+                "min": 80.0,
+                "mean": 165.24957555178267,
+                "median": 149.0,
+                "p95": 255.0,
+                "max": 293.0
+              },
+              "arrival_interval_between_timestamps_ms": {
+                "min": 3.320932388305664,
+                "mean": 88.84131300206087,
+                "median": 21.836042404174805,
+                "p95": 314.3318891525264,
+                "max": 21236.634016036987
+              },
+              "clock_rate_hz": null,
+              "timestamp_delta_ms": null,
+              "implied_timestamp_rate_per_second": null
+            }
+          }
+        }
+      },
+      {
+        "flow": "192.168.1.141:58330 -> 10.215.173.1:51859",
+        "udp_packets": 4213,
+        "likely_rtp": true,
+        "classification_reason": "RTP version 2 headers with stable SSRC and increasing sequence numbers",
+        "rtcp_packets": 634,
+        "rtcp_types": [
+          "RR",
+          "RTPFB",
+          "SR"
+        ],
+        "ssrc_streams": {
+          "0x30a29eac": {
+            "packets": 3341,
+            "payload_types": [
+              98
+            ],
+            "sequence": {
+              "first": 34600,
+              "last": 38439,
+              "unique_received": 3323,
+              "span": 3840,
+              "apparent_missing": 517,
+              "reordered_arrivals": 2,
+              "duplicates": 18,
+              "interpretation": "Apparent gaps in sequence numbers only. This is not a packet-loss measurement."
+            },
+            "timestamp_cadence": {
+              "distinct_timestamps": 447,
+              "timestamp_delta_ticks": {
+                "min": 90.0,
+                "mean": 10786.449438202248,
+                "median": 6570.0,
+                "p95": 8730.0,
+                "max": 1937970.0
+              },
+              "non_forward_timestamp_steps": 1,
+              "packets_per_timestamp": {
+                "min": 1.0,
+                "mean": 7.47427293064877,
+                "median": 7.0,
+                "p95": 17.0,
+                "max": 30.0
+              },
+              "bytes_per_timestamp": {
+                "min": 461.0,
+                "mean": 8383.078299776287,
+                "median": 7167.0,
+                "p95": 19353.699999999997,
+                "max": 34208.0
+              },
+              "arrival_interval_between_timestamps_ms": {
+                "min": 0.025987625122070312,
+                "mean": 118.08902693436285,
+                "median": 28.06854248046875,
+                "p95": 199.79774951934814,
+                "max": 21528.850078582764
+              },
+              "clock_rate_hz": null,
+              "timestamp_delta_ms": null,
+              "implied_timestamp_rate_per_second": null
+            }
+          },
+          "0x7e37b3a2": {
+            "packets": 174,
+            "payload_types": [
+              96
+            ],
+            "sequence": {
+              "first": 27959,
+              "last": 28246,
+              "unique_received": 174,
+              "span": 288,
+              "apparent_missing": 114,
+              "reordered_arrivals": 0,
+              "duplicates": 0,
+              "interpretation": "Apparent gaps in sequence numbers only. This is not a packet-loss measurement."
+            },
+            "timestamp_cadence": {
+              "distinct_timestamps": 174,
+              "timestamp_delta_ticks": {
+                "min": 960.0,
+                "mean": 14527.630057803468,
+                "median": 2880.0,
+                "p95": 19200.0,
+                "max": 1048320.0
+              },
+              "non_forward_timestamp_steps": 0,
+              "packets_per_timestamp": {
+                "min": 1.0,
+                "mean": 1.0,
+                "median": 1.0,
+                "p95": 1.0,
+                "max": 1.0
+              },
+              "bytes_per_timestamp": {
+                "min": 80.0,
+                "mean": 96.59770114942529,
+                "median": 82.0,
+                "p95": 192.74999999999997,
+                "max": 260.0
+              },
+              "arrival_interval_between_timestamps_ms": {
+                "min": 0.009059906005859375,
+                "mean": 302.6790922087741,
+                "median": 59.84997749328613,
+                "p95": 594.4750308990481,
+                "max": 21878.600120544434
+              },
+              "clock_rate_hz": null,
+              "timestamp_delta_ms": null,
+              "implied_timestamp_rate_per_second": null
+            }
+          }
+        }
+      },
+      {
+        "flow": "10.215.173.1:44511 -> 57.144.23.135:40003",
+        "udp_packets": 1699,
+        "likely_rtp": false,
+        "classification_reason": "most payloads do not start with an RTP version 2 header"
+      },
+      {
+        "flow": "57.144.23.135:40003 -> 10.215.173.1:44511",
+        "udp_packets": 1170,
+        "likely_rtp": false,
+        "classification_reason": "most payloads do not start with an RTP version 2 header"
+      },
+      {
+        "flow": "10.215.173.1:40334 -> 57.144.78.141:443",
+        "udp_packets": 830,
+        "likely_rtp": false,
+        "classification_reason": "most payloads do not start with an RTP version 2 header"
+      },
+      {
+        "flow": "172.217.116.4:443 -> 10.215.173.1:54451",
+        "udp_packets": 336,
+        "likely_rtp": false,
+        "classification_reason": "most payloads do not start with an RTP version 2 header"
+      },
+      {
+        "flow": "57.144.78.141:443 -> 10.215.173.1:40334",
+        "udp_packets": 301,
+        "likely_rtp": false,
+        "classification_reason": "most payloads do not start with an RTP version 2 header"
+      },
+      {
+        "flow": "10.215.173.1:54451 -> 172.217.116.4:443",
+        "udp_packets": 103,
+        "likely_rtp": false,
+        "classification_reason": "most payloads do not start with an RTP version 2 header"
+      },
+      {
+        "flow": "57.144.198.3:443 -> 10.215.173.1:46646",
+        "udp_packets": 19,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "10.215.173.1:46646 -> 57.144.198.3:443",
+        "udp_packets": 18,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "172.217.112.4:443 -> 10.215.173.1:46019",
+        "udp_packets": 18,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "172.217.112.4:443 -> 10.215.173.1:41823",
+        "udp_packets": 16,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "57.144.78.192:443 -> 10.215.173.1:52217",
+        "udp_packets": 13,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "10.215.173.1:46019 -> 172.217.112.4:443",
+        "udp_packets": 13,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "10.215.173.1:41823 -> 172.217.112.4:443",
+        "udp_packets": 13,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "57.144.162.192:443 -> 10.215.173.1:50813",
+        "udp_packets": 12,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "10.215.173.1:52217 -> 57.144.78.192:443",
+        "udp_packets": 10,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "57.144.252.192:443 -> 10.215.173.1:39309",
+        "udp_packets": 10,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "10.215.173.1:46493 -> 57.144.23.135:40003",
+        "udp_packets": 8,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      },
+      {
+        "flow": "10.215.173.1:51859 -> 57.144.23.135:40003",
+        "udp_packets": 8,
+        "likely_rtp": false,
+        "classification_reason": "fewer than 20 UDP packets in flow"
+      }
+    ],
+    "status": "RTP-like flows identified (heuristic)."
+  },
+  "window_seconds": 1.0,
+  "windows": [
+    {
+      "window_start_s": 1792485577.032588,
+      "window_end_s": 1792485578.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 406,
+      "bytes": 399275,
+      "packets_per_second": 406.0,
+      "bits_per_second": 3194200.0
+    },
+    {
+      "window_start_s": 1792485578.032588,
+      "window_end_s": 1792485579.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 387,
+      "bytes": 361578,
+      "packets_per_second": 387.0,
+      "bits_per_second": 2892624.0
+    },
+    {
+      "window_start_s": 1792485579.032588,
+      "window_end_s": 1792485580.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 381,
+      "bytes": 373148,
+      "packets_per_second": 381.0,
+      "bits_per_second": 2985184.0
+    },
+    {
+      "window_start_s": 1792485580.032588,
+      "window_end_s": 1792485581.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 400,
+      "bytes": 387274,
+      "packets_per_second": 400.0,
+      "bits_per_second": 3098192.0
+    },
+    {
+      "window_start_s": 1792485581.032588,
+      "window_end_s": 1792485582.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 373,
+      "bytes": 369783,
+      "packets_per_second": 373.0,
+      "bits_per_second": 2958264.0
+    },
+    {
+      "window_start_s": 1792485582.032588,
+      "window_end_s": 1792485583.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 393,
+      "bytes": 378596,
+      "packets_per_second": 393.0,
+      "bits_per_second": 3028768.0
+    },
+    {
+      "window_start_s": 1792485583.032588,
+      "window_end_s": 1792485584.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 424,
+      "bytes": 412806,
+      "packets_per_second": 424.0,
+      "bits_per_second": 3302448.0
+    },
+    {
+      "window_start_s": 1792485584.032588,
+      "window_end_s": 1792485585.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 347,
+      "bytes": 315731,
+      "packets_per_second": 347.0,
+      "bits_per_second": 2525848.0
+    },
+    {
+      "window_start_s": 1792485585.032588,
+      "window_end_s": 1792485586.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 427,
+      "bytes": 401270,
+      "packets_per_second": 427.0,
+      "bits_per_second": 3210160.0
+    },
+    {
+      "window_start_s": 1792485586.032588,
+      "window_end_s": 1792485587.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 279,
+      "bytes": 273203,
+      "packets_per_second": 279.0,
+      "bits_per_second": 2185624.0
+    },
+    {
+      "window_start_s": 1792485587.032588,
+      "window_end_s": 1792485588.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 470,
+      "bytes": 442107,
+      "packets_per_second": 470.0,
+      "bits_per_second": 3536856.0
+    },
+    {
+      "window_start_s": 1792485588.032588,
+      "window_end_s": 1792485589.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 469,
+      "bytes": 416544,
+      "packets_per_second": 469.0,
+      "bits_per_second": 3332352.0
+    },
+    {
+      "window_start_s": 1792485589.032588,
+      "window_end_s": 1792485590.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 432,
+      "bytes": 391053,
+      "packets_per_second": 432.0,
+      "bits_per_second": 3128424.0
+    },
+    {
+      "window_start_s": 1792485590.032588,
+      "window_end_s": 1792485591.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 295,
+      "bytes": 259142,
+      "packets_per_second": 295.0,
+      "bits_per_second": 2073136.0
+    },
+    {
+      "window_start_s": 1792485591.032588,
+      "window_end_s": 1792485592.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 311,
+      "bytes": 230135,
+      "packets_per_second": 311.0,
+      "bits_per_second": 1841080.0
+    },
+    {
+      "window_start_s": 1792485592.032588,
+      "window_end_s": 1792485593.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 164,
+      "bytes": 95703,
+      "packets_per_second": 164.0,
+      "bits_per_second": 765624.0
+    },
+    {
+      "window_start_s": 1792485593.032588,
+      "window_end_s": 1792485594.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 99,
+      "bytes": 52192,
+      "packets_per_second": 99.0,
+      "bits_per_second": 417536.0
+    },
+    {
+      "window_start_s": 1792485594.032588,
+      "window_end_s": 1792485595.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 117,
+      "bytes": 63180,
+      "packets_per_second": 117.0,
+      "bits_per_second": 505440.0
+    },
+    {
+      "window_start_s": 1792485595.032588,
+      "window_end_s": 1792485596.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 196,
+      "bytes": 104677,
+      "packets_per_second": 196.0,
+      "bits_per_second": 837416.0
+    },
+    {
+      "window_start_s": 1792485596.032588,
+      "window_end_s": 1792485597.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 126,
+      "bytes": 59311,
+      "packets_per_second": 126.0,
+      "bits_per_second": 474488.0
+    },
+    {
+      "window_start_s": 1792485597.032588,
+      "window_end_s": 1792485598.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 126,
+      "bytes": 61390,
+      "packets_per_second": 126.0,
+      "bits_per_second": 491120.0
+    },
+    {
+      "window_start_s": 1792485598.032588,
+      "window_end_s": 1792485599.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 125,
+      "bytes": 67222,
+      "packets_per_second": 125.0,
+      "bits_per_second": 537776.0
+    },
+    {
+      "window_start_s": 1792485599.032588,
+      "window_end_s": 1792485600.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 132,
+      "bytes": 78817,
+      "packets_per_second": 132.0,
+      "bits_per_second": 630536.0
+    },
+    {
+      "window_start_s": 1792485600.032588,
+      "window_end_s": 1792485601.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 131,
+      "bytes": 75957,
+      "packets_per_second": 131.0,
+      "bits_per_second": 607656.0
+    },
+    {
+      "window_start_s": 1792485601.032588,
+      "window_end_s": 1792485602.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 150,
+      "bytes": 76575,
+      "packets_per_second": 150.0,
+      "bits_per_second": 612600.0
+    },
+    {
+      "window_start_s": 1792485602.032588,
+      "window_end_s": 1792485603.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 195,
+      "bytes": 106188,
+      "packets_per_second": 195.0,
+      "bits_per_second": 849504.0
+    },
+    {
+      "window_start_s": 1792485603.032588,
+      "window_end_s": 1792485604.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 168,
+      "bytes": 89436,
+      "packets_per_second": 168.0,
+      "bits_per_second": 715488.0
+    },
+    {
+      "window_start_s": 1792485604.032588,
+      "window_end_s": 1792485605.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 142,
+      "bytes": 74132,
+      "packets_per_second": 142.0,
+      "bits_per_second": 593056.0
+    },
+    {
+      "window_start_s": 1792485605.032588,
+      "window_end_s": 1792485606.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 368,
+      "bytes": 318269,
+      "packets_per_second": 368.0,
+      "bits_per_second": 2546152.0
+    },
+    {
+      "window_start_s": 1792485606.032588,
+      "window_end_s": 1792485607.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 137,
+      "bytes": 74977,
+      "packets_per_second": 137.0,
+      "bits_per_second": 599816.0
+    },
+    {
+      "window_start_s": 1792485607.032588,
+      "window_end_s": 1792485608.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 296,
+      "bytes": 206082,
+      "packets_per_second": 296.0,
+      "bits_per_second": 1648656.0
+    },
+    {
+      "window_start_s": 1792485608.032588,
+      "window_end_s": 1792485609.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 148,
+      "bytes": 75254,
+      "packets_per_second": 148.0,
+      "bits_per_second": 602032.0
+    },
+    {
+      "window_start_s": 1792485609.032588,
+      "window_end_s": 1792485610.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 180,
+      "bytes": 110770,
+      "packets_per_second": 180.0,
+      "bits_per_second": 886160.0
+    },
+    {
+      "window_start_s": 1792485610.032588,
+      "window_end_s": 1792485611.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 191,
+      "bytes": 123546,
+      "packets_per_second": 191.0,
+      "bits_per_second": 988368.0
+    },
+    {
+      "window_start_s": 1792485611.032588,
+      "window_end_s": 1792485612.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 156,
+      "bytes": 84944,
+      "packets_per_second": 156.0,
+      "bits_per_second": 679552.0
+    },
+    {
+      "window_start_s": 1792485612.032588,
+      "window_end_s": 1792485613.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 178,
+      "bytes": 109516,
+      "packets_per_second": 178.0,
+      "bits_per_second": 876128.0
+    },
+    {
+      "window_start_s": 1792485613.032588,
+      "window_end_s": 1792485614.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 260,
+      "bytes": 164999,
+      "packets_per_second": 260.0,
+      "bits_per_second": 1319992.0
+    },
+    {
+      "window_start_s": 1792485614.032588,
+      "window_end_s": 1792485615.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 284,
+      "bytes": 248841,
+      "packets_per_second": 284.0,
+      "bits_per_second": 1990728.0
+    },
+    {
+      "window_start_s": 1792485615.032588,
+      "window_end_s": 1792485616.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 320,
+      "bytes": 288154,
+      "packets_per_second": 320.0,
+      "bits_per_second": 2305232.0
+    },
+    {
+      "window_start_s": 1792485616.032588,
+      "window_end_s": 1792485617.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 401,
+      "bytes": 316557,
+      "packets_per_second": 401.0,
+      "bits_per_second": 2532456.0
+    },
+    {
+      "window_start_s": 1792485617.032588,
+      "window_end_s": 1792485618.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 422,
+      "bytes": 387048,
+      "packets_per_second": 422.0,
+      "bits_per_second": 3096384.0
+    },
+    {
+      "window_start_s": 1792485618.032588,
+      "window_end_s": 1792485619.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 387,
+      "bytes": 330971,
+      "packets_per_second": 387.0,
+      "bits_per_second": 2647768.0
+    },
+    {
+      "window_start_s": 1792485619.032588,
+      "window_end_s": 1792485620.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 273,
+      "bytes": 246931,
+      "packets_per_second": 273.0,
+      "bits_per_second": 1975448.0
+    },
+    {
+      "window_start_s": 1792485620.032588,
+      "window_end_s": 1792485621.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 306,
+      "bytes": 257499,
+      "packets_per_second": 306.0,
+      "bits_per_second": 2059992.0
+    },
+    {
+      "window_start_s": 1792485621.032588,
+      "window_end_s": 1792485622.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 329,
+      "bytes": 289421,
+      "packets_per_second": 329.0,
+      "bits_per_second": 2315368.0
+    },
+    {
+      "window_start_s": 1792485622.032588,
+      "window_end_s": 1792485623.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 333,
+      "bytes": 290568,
+      "packets_per_second": 333.0,
+      "bits_per_second": 2324544.0
+    },
+    {
+      "window_start_s": 1792485623.032588,
+      "window_end_s": 1792485624.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 342,
+      "bytes": 306337,
+      "packets_per_second": 342.0,
+      "bits_per_second": 2450696.0
+    },
+    {
+      "window_start_s": 1792485624.032588,
+      "window_end_s": 1792485625.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 388,
+      "bytes": 364367,
+      "packets_per_second": 388.0,
+      "bits_per_second": 2914936.0
+    },
+    {
+      "window_start_s": 1792485625.032588,
+      "window_end_s": 1792485626.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 350,
+      "bytes": 308257,
+      "packets_per_second": 350.0,
+      "bits_per_second": 2466056.0
+    },
+    {
+      "window_start_s": 1792485626.032588,
+      "window_end_s": 1792485627.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 289,
+      "bytes": 243787,
+      "packets_per_second": 289.0,
+      "bits_per_second": 1950296.0
+    },
+    {
+      "window_start_s": 1792485627.032588,
+      "window_end_s": 1792485628.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 364,
+      "bytes": 321036,
+      "packets_per_second": 364.0,
+      "bits_per_second": 2568288.0
+    },
+    {
+      "window_start_s": 1792485628.032588,
+      "window_end_s": 1792485629.032588,
+      "width_s": 1.0,
+      "partial": false,
+      "packets": 323,
+      "bytes": 285946,
+      "packets_per_second": 323.0,
+      "bits_per_second": 2287568.0
+    },
+    {
+      "window_start_s": 1792485629.032588,
+      "window_end_s": 1792485629.92636,
+      "width_s": 0.8937718868255615,
+      "partial": true,
+      "packets": 300,
+      "bytes": 271420,
+      "packets_per_second": 335.65611586365696,
+      "bits_per_second": 2429434.2124723676
+    }
+  ],
+  "limitations": [
+    "Captured network measurements describe packets seen at the capture point only. Packet traces alone cannot reveal displayed frame rate, displayed resolution, end-to-end latency or visual quality.",
+    "Actual device or application output (what the receiving screen showed) is not measured by this project. It needs an independent measurement, such as a screen recording of the receiver.",
+    "RTP identification is a heuristic based on header patterns. Encrypted or proprietary protocols may not be identifiable. SRTP keeps the RTP header readable but encrypts the payload.",
+    "RTP sequence-number gaps are not definitive packet loss. They can come from capture drops, reordering, retransmission or redundancy streams, SSRC multiplexing, or the capture point."
+  ],
+  "unavailable_metrics": [
+    "RTP timestamp cadence in milliseconds (supply --rtp-clock-hz if the clock rate is known)",
+    "Displayed frame rate",
+    "Displayed resolution",
+    "End-to-end latency",
+    "Visual quality"
+  ]
+}

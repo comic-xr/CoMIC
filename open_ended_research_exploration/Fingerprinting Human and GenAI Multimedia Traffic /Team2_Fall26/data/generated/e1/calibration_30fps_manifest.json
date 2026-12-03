@@ -1,0 +1,118 @@
+{
+  "experiment": "E1",
+  "measurement_kind": "generated_source",
+  "run_id": "e1-20261202T163232Z-682b2bfd",
+  "created_utc": "2026-12-02T16:32:32.390+00:00",
+  "nominal_fps": 30,
+  "duration_seconds": 10.0,
+  "expected_frame_count": 300,
+  "nominal_frame_interval_ms": 33.333333333333336,
+  "resolution": [
+    640,
+    360
+  ],
+  "video_codec_fourcc": "mp4v",
+  "frame_id_encoding": {
+    "visible_text": "FRAME nnnnnn",
+    "barcode_bits": 24,
+    "barcode_block_width_px": 20,
+    "barcode_margin_px": 20,
+    "barcode_height_px": 40,
+    "bit_order": "most_significant_first"
+  },
+  "flash": {
+    "interval_seconds": 1.0,
+    "duration_frames": 3,
+    "start_frames": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270
+    ],
+    "active_frames": [
+      0,
+      1,
+      2,
+      30,
+      31,
+      32,
+      60,
+      61,
+      62,
+      90,
+      91,
+      92,
+      120,
+      121,
+      122,
+      150,
+      151,
+      152,
+      180,
+      181,
+      182,
+      210,
+      211,
+      212,
+      240,
+      241,
+      242,
+      270,
+      271,
+      272
+    ],
+    "brightness_row_margin_px": 50
+  },
+  "chirp": {
+    "interval_seconds": 1.0,
+    "duration_seconds": 0.1,
+    "start_hz": 1000,
+    "end_hz": 4000,
+    "sample_rate": 48000,
+    "start_frames": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270
+    ],
+    "start_times_s": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+    ]
+  },
+  "tolerances": {
+    "timestamp_tolerance_ms": 0.01,
+    "container_interval_tolerance_ms": 2.0,
+    "marker_interval_tolerance_ms": 1.0,
+    "audio_onset_tolerance_ms": 20.0
+  },
+  "files": {
+    "video": "data/generated/e1/calibration_30fps.mp4",
+    "audio": "data/generated/e1/calibration_30fps.wav",
+    "timestamps_csv": "data/generated/e1/calibration_30fps_timestamps.csv",
+    "video_with_audio": "data/generated/e1/calibration_30fps_with_audio.mp4"
+  },
+  "video_sha256": "e3ba7fa7fec52f6913008d38e13249542acceff7e8a7e48588bb807818de797b",
+  "audio_note": "Audio is written as a separate WAV file. A combined file is created only when ffmpeg is installed.",
+  "caveat": "Generated source timing describes how the test clip was constructed. It does not prove the frame rate that was actually displayed during a call, and it says nothing about what the network, the companion phone, WhatsApp or Messenger did to the stream."
+}
