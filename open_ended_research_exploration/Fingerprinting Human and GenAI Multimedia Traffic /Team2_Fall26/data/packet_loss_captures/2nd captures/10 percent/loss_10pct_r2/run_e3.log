@@ -1,0 +1,31 @@
+ADB + PF MODE: bandwidth caps are set on the phone (ingress_rate_limit_bytes_per_second); added packet loss is a dummynet pipe on this Mac for packets leaving en0 towards 192.168.1.203. Both are read back at every step.
+Epoch 0 (60s): target unrestricted -> applied_verified
+  epoch 0 ... 10s elapsed, 50s remaining
+  epoch 0 ... 20s elapsed, 40s remaining
+  epoch 0 ... 30s elapsed, 30s remaining
+  epoch 0 ... 40s elapsed, 20s remaining
+  epoch 0 ... 50s elapsed, 10s remaining
+  epoch 0 ... 60s elapsed, 0s remaining
+Epoch 1 (60s): target loss 10% -> applied_verified
+  epoch 1 ... 10s elapsed, 50s remaining
+  epoch 1 ... 20s elapsed, 40s remaining
+  epoch 1 ... 30s elapsed, 30s remaining
+  epoch 1 ... 40s elapsed, 20s remaining
+  epoch 1 ... 50s elapsed, 10s remaining
+  epoch 1 ... 60s elapsed, 0s remaining
+Epoch 2 (120s): target unrestricted -> applied_verified
+  epoch 2 ... 10s elapsed, 110s remaining
+  epoch 2 ... 20s elapsed, 100s remaining
+  epoch 2 ... 30s elapsed, 90s remaining
+  epoch 2 ... 40s elapsed, 80s remaining
+  epoch 2 ... 50s elapsed, 70s remaining
+  epoch 2 ... 60s elapsed, 60s remaining
+  epoch 2 ... 70s elapsed, 50s remaining
+  epoch 2 ... 80s elapsed, 40s remaining
+  epoch 2 ... 90s elapsed, 30s remaining
+  epoch 2 ... 100s elapsed, 20s remaining
+  epoch 2 ... 110s elapsed, 10s remaining
+  epoch 2 ... 120s elapsed, 0s remaining
+Run manifest: data/captures/sessions/loss_10pct_r2/runs/loss_10pct_r2_e3-20261129T193556Z-6f989359.json
+Status: completed; evidence class: tool_verified_android_ingress_rate_limit_and_pf_dummynet_loss; cap confirmed by tool: True
+Phone: 49211JEKB05471 Pixel 8a (Android 16); clock offset phone minus computer: +1.431 s

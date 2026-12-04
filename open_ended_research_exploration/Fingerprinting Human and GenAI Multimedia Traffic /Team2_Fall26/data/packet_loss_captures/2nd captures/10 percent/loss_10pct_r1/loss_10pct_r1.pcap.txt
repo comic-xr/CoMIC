@@ -1,0 +1,4 @@
+label=loss_10pct_r1
+source=PCAPdroid HTTP server http://192.168.1.203:8080 via USB (adb forward) (on-phone capture, Pixel 8a (Android 16))
+start_utc=2026-11-29T19:25:05Z
+end_utc=2026-11-29T19:30:16Z

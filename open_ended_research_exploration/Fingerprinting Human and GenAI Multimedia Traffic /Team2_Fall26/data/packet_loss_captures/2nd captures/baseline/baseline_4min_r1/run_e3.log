@@ -1,0 +1,29 @@
+ADB + PF MODE: bandwidth caps are set on the phone (ingress_rate_limit_bytes_per_second); added packet loss is a dummynet pipe on this Mac for packets leaving en0 towards 192.168.1.203. Both are read back at every step.
+Epoch 0 (240s): target unrestricted -> applied_verified
+  epoch 0 ... 10s elapsed, 230s remaining
+  epoch 0 ... 20s elapsed, 220s remaining
+  epoch 0 ... 30s elapsed, 210s remaining
+  epoch 0 ... 40s elapsed, 200s remaining
+  epoch 0 ... 50s elapsed, 190s remaining
+  epoch 0 ... 60s elapsed, 180s remaining
+  epoch 0 ... 70s elapsed, 170s remaining
+  epoch 0 ... 80s elapsed, 160s remaining
+  epoch 0 ... 90s elapsed, 150s remaining
+  epoch 0 ... 100s elapsed, 140s remaining
+  epoch 0 ... 110s elapsed, 130s remaining
+  epoch 0 ... 120s elapsed, 120s remaining
+  epoch 0 ... 130s elapsed, 110s remaining
+  epoch 0 ... 140s elapsed, 100s remaining
+  epoch 0 ... 150s elapsed, 90s remaining
+  epoch 0 ... 160s elapsed, 80s remaining
+  epoch 0 ... 170s elapsed, 70s remaining
+  epoch 0 ... 180s elapsed, 60s remaining
+  epoch 0 ... 190s elapsed, 50s remaining
+  epoch 0 ... 200s elapsed, 40s remaining
+  epoch 0 ... 210s elapsed, 30s remaining
+  epoch 0 ... 220s elapsed, 20s remaining
+  epoch 0 ... 230s elapsed, 10s remaining
+  epoch 0 ... 240s elapsed, 0s remaining
+Run manifest: data/captures/sessions/baseline_4min_r1/runs/baseline_4min_r1_e3-20261128T210035Z-360397fa.json
+Status: completed; evidence class: tool_verified_android_ingress_rate_limit_and_pf_dummynet_loss; cap confirmed by tool: False
+Phone: 49211JEKB05471 Pixel 8a (Android 16); clock offset phone minus computer: +2.383 s

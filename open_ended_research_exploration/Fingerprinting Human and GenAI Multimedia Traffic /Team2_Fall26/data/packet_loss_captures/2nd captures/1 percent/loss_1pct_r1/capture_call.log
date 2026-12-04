@@ -1,0 +1,11 @@
+Phone over adb: Pixel 8a (Android 16)
+Phone Wi-Fi address: 192.168.1.203
+PCAPdroid is already capturing in HTTP server mode on port 8080; using that capture.
+Waiting for PCAPdroid's HTTP server at 192.168.1.203:8080 via USB (adb forward) 
+Receiving packets -> data/captures/sessions/loss_1pct_r1/loss_1pct_r1.pcap  (started 2026-11-28T21:22:13Z)
+No terminal and no CAPTURE_SECONDS: capturing until the PCAPdroid stream ends.
+
+Stopping at 2026-11-28T21:27:11Z ...
+Network capture: data/captures/sessions/loss_1pct_r1/loss_1pct_r1.pcap (112M, 116390 packets); notes in data/captures/sessions/loss_1pct_r1/loss_1pct_r1.pcap.txt
+Next: python -m src.cli analyze-pcap data/captures/sessions/loss_1pct_r1/loss_1pct_r1.pcap --udp-only
+      (PCAPdroid records the phone as its VPN address, usually 10.215.173.1, not the Wi-Fi address; use that with --ip.)

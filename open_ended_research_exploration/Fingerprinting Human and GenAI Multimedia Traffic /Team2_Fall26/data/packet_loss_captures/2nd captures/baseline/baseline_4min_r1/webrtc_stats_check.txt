@@ -1,0 +1,13 @@
+
+Companion (receiving) phone: data/captures/sessions/baseline_4min_r1/logcat.txt (60977 lines)
+  ok       receive statistics (VideoReceiveStream... stats): 31 lines, 11-28 16:00:04.767 -> 11-28 16:05:05.000
+           fields present: resolution (frameWidth/frameHeight), bitrate (total_bps), FPS (decode_fps/render_fps), decoding (decode_ms), buffering (jitterBufferDelay)
+  ok       send statistics (VideoSendStream stats): 31 lines, 11-28 16:00:04.766 -> 11-28 16:05:05.000
+  ok       quality monitor, receive side (recv bitrate / recv fps / dec fps / freezes): 175 lines
+  ok       quality monitor, send side (enc bitrate / enc fps): 178 lines
+  ok       codec lines (encoder/decoder setup): 4178 lines
+  ok       adaptation lines (scaler, bitrate estimate, output format): 664 lines
+
+Sender phone: no sender/sender_logcat.txt in this session (SENDER_SERIAL was not set), not checked.
+
+OK: the WebRTC send and receive statistics are in the companion phone's logcat.
