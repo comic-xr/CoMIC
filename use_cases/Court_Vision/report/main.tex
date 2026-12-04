@@ -1,0 +1,297 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Real-Time Basketball Performance Analysis Using Monocular Computer Vision: Evaluating Accuracy, Latency, and Telemetry Trade-Offs in Augmented Reality Training},
+  pdfauthor={Patrick Doyne}, pdfsubject={CS 692 Final Report}, pdfkeywords={}, pdfcreator={}, pdfproducer={}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Real-Time Basketball Performance Analysis Using Monocular Computer Vision: Evaluating Accuracy, Latency, and Telemetry Trade-Offs in Augmented Reality Training}
+
+\author{\IEEEauthorblockN{Patrick Doyne}
+\IEEEauthorblockA{CS 692-005 Final Report\\November 19, 2026}}
+
+\maketitle
+
+\begin{abstract}
+This paper evaluates the trade-offs between computer-vision accuracy, processing latency and telemetry fidelity in a real-time augmented reality (AR) basketball training system that uses a single mobile camera. Three YOLO26 models (object detection, court keypoints and shooter pose) were each prepared at three weights and three training image sizes, giving 27 engines, and run under 16 per-model cadences, giving 432 configurations measured on one cloud GPU (an NVIDIA A10G) against a reference clip recorded in 4K at 60 fps with five shots. Latency is judged on the full per-frame path, including a hardware decode cost measured on the same GPU. Only 80 of the 432 configurations hold 60 fps. No real-time configuration finds all five shots: the best find four, and the 16 configurations that find all five need 25 ms or more per frame, inside a 30 fps budget but not a 60 fps one. Model accuracy (mAP50-95) barely predicts shot detection: the detectors span only 0.730 to 0.765. An isolation study shows why. Two detectors of equal accuracy differ by a few frames at the release and the rim, and the rule-based shot state machine turns those frames into found or lost shots. The results show that 60 fps is within reach of small models on an affordable GPU: the smallest engines at 640, with sparse cadences, run at 12.7 to 15.9 ms per frame. What limits the telemetry is how the underlying tools are configured, in training and in the shot logic, not the feasibility of real time or the size of the models.
+\end{abstract}
+
+\begin{IEEEkeywords}
+computer vision, real-time systems, sports analytics, augmented reality, object detection, latency
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\textit{Problem:} There is limited literature on the efficiency and effectiveness of computer-vision-powered augmented reality in specialized basketball training, and in particular on whether latency, accuracy and depth of telemetry can be balanced without expensive hardware.
+
+\textit{Crux:} What trade-offs exist between computer-vision accuracy, processing latency, and the generation of meaningful basketball performance data in a real-time AR basketball training system using a single monocular mobile camera?
+
+\textit{Motivation:} Most kids growing up do not have the money for specialized trainers or advanced hardware, but many do have access to a court and a camera phone that can reach the internet. My goal is a system with a low barrier of entry that gives feedback on the court in real time with minimal overhead, and a transparent measurement of what that costs.
+
+This paper reports the experiments that answer the crux. Its contributions are:
+\begin{itemize}
+\item a full per-frame latency model for a phone-to-cloud pipeline, with the decode cost measured on the target GPU, and a 432-configuration sweep of model weight, training image size and per-model cadence measured against it;
+\item the accuracy of 27 trained or stock model engines, and the telemetry fidelity of every configuration on shots detected, make or miss, shot category and distance;
+\item a combined ranking of the real-time configurations, and an isolation study that explains why benchmark accuracy fails to predict shot detection.
+\end{itemize}
+
+\section{Related Work}
+
+Sharma et al.\ built CourtVision, a real-time framework combining YOLO detection, Kalman tracking, pose estimation and trajectory prediction, reporting 0.93 mAP at 32 fps \cite{courtvision}. It was trained on 415 images of televised NBA footage, which limits camera-angle and environmental diversity, and it does not describe the spatial calibration needed to turn image coordinates into physical units. HomeCourt shows that a single iPhone or iPad camera can deliver shooting percentage, release metrics and shot type commercially \cite{homecourt}, but it publishes no evaluation of the trade-off between accuracy, latency and telemetry depth. Lin et al.\ studied 2D and 3D AR feedback for free throws and found that both improved shot-angle consistency, in an indoor laboratory with a side-view camera and a HoloLens \cite{lin2021}. None of these measures how model choice and inference cadence trade latency against the fidelity of the telemetry a trainee would see, on hardware a trainee could afford to reach. This paper does that for one transparent, low-cost system.
+
+\section{System and Work Before the Status Report}
+
+\textit{Live pipeline:} A browser captures the phone's back camera at up to 4K at 60 fps and sends it as H.264 over WebRTC. A C++ backend joins as the WebRTC viewer through the Kinesis Video Streams WebRTC C SDK \cite{kvs}, decodes on the GPU's hardware decoder (NVDEC), and runs three YOLO26 models \cite{ultralytics} with TensorRT \cite{tensorrt}: an object detector (ball, player, rim, net and backboard), a court-keypoint model whose homography maps image points to court feet, and a shooter-pose model run on a crop of the shooter. A shot state machine turns the detections into shot events, and one JSON telemetry message per frame returns over a WebRTC DataChannel to the browser, which draws the overlay keyed to the frame id rather than the clock.
+
+\textit{Shot state machine:} Every shot passes six stages: tracking, potential shot (the ball near a wrist above the chest), release (the ball rising and separating from the wrist for four consecutive frames), flight and apex, at the rim, and make or miss. A make needs the ball to settle below the rim; a miss is called when the ball pops back out, never passes through, or the shot times out. Pixel thresholds scale with the shooter's size in frame, and the release thresholds are halved for shots within 6 ft of the rim, using the court-keypoint distance. Each shot event carries the result, a range class from the release distance (lay-up under 5 ft, close range 5 to 10 ft, mid-range 10 to 19.9 ft, and three high-school, NCAA and NBA three-point bands), the release position in court feet, and flight timings.
+
+\textit{Data and status:} Sixteen videos from two outdoor courts and eight camera angles were annotated, over 1,700 frames in all. The detection set has 880 training, 250 validation and 125 test images; the court-keypoint set has 363, 103 and 52. At the status report the pipeline ran end to end, found all five shots of the reference clip with the recorded outcomes, and measured 9.3 ms of detection pipeline plus 4.7 ms of NVDEC decode per 4K frame on the development GPU (an RTX 3090), inside the 16.7 ms that 60 fps allows. The status report also settled the three levers of the proposal: model weight (YOLO26 n, m and x), image resolution as the size each model is trained and exported at (640, 960 and 1280, while the live source stays native 4K), and runtime as per-model cadence, how often each model has to run.
+
+\section{Experimental Design}
+
+\subsection{Configurations}
+
+The three models at three weights and three training image sizes give 27 engines, named \texttt{type-size-resolution} (for example \texttt{obj-m-960}). The cadence lever has 16 settings: court keypoints every 1, 5, 10 or 20 frames (held in between); shooter pose gated to the release zone or run on every frame; and the detector on every frame, or every other frame with the ball coasting at its last velocity. Each configuration changes one engine and holds the other two at the n-640 baseline of their type, so 27 engine variants times 16 cadences give 432 runs. The baseline triple appears once under each type, which doubles as a repeatability check. Every combination of one detector, one court model and one pose model would be $9 \times 9 \times 9 = 729$ model combinations and 11,664 runs; that design was set aside for cost (Section~\ref{sec:limits}).
+
+\subsection{Training the 27 Engines}
+
+The nine detectors and nine court models were trained with one fixed recipe per type: 75 epochs for detection (optimizer chosen by the framework, patience 100) and 150 epochs for court keypoints (MuSGD, patience 25), with seed 0, deterministic training and the batch fitted to each GPU with gradient accumulation to a nominal 64. Training ran on AWS spot and on-demand GPU instances and the development GPU, coordinated through a shared S3 bucket, and each model was exported to FP16 ONNX at its training size. One run, \texttt{court-m-1280}, stopped early at epoch 115 under the recipe's patience and is reported as trained. No basketball pose dataset exists for this project, so the nine shooter-pose engines are the stock COCO-pretrained YOLO26-pose models. Accuracy is each model's mAP50-95 at its saved best epoch on its own validation set; the pose models are scored on COCO val2017 person keypoints \cite{coco}.
+
+\subsection{Measurement Platform}
+
+Latency is only comparable on one GPU type, so every run used an AWS \texttt{g5.xlarge} (NVIDIA A10G, 4 vCPUs), the GPU chosen to define real time for this study. The engines were rebuilt on that GPU with TensorRT 11.2.1 and kept at FP16. Workers on up to four instances claimed work through conditional writes to S3, built each engine once, and then ran one engine variant's 16 cadences in turn, alone on the GPU, using an offline build of the backend whose model paths and cadences are command-line options. The 432 runs took 6.8 instance-hours, 56.5 s each on average, and all completed.
+
+Each run records, for every frame, the time from the frame in hand to its telemetry written: preprocessing, inference and output decoding for each model, the state machine and the JSON. The first 60 frames are warm-up and are dropped, and a run's latency is the mean of the rest. The offline build decodes the clip's 4K HEVC on the CPU, which is not how the live backend decodes, so decode is excluded from that measurement and added back as a measured constant.
+
+\subsection{The Full Per-Frame Path}
+
+The phone encodes while the backend decodes and detects, so the two run in parallel and the slower one sets the frame rate (Table~\ref{tab:path}). The encode cost is an expectation from published measurements of Apple's hardware encoder \cite{wwdc21,sunshine}, since no phone session measured it. The decode cost was measured on the A10G with a benchmark built from the live backend's own decoder class: NVDEC, the frame copied to system memory, and the NV12 to BGR conversion on the CPU. Its input was the reference clip re-encoded as the phone sends it, 4K at 60 fps H.264 without B-frames at the app's 40 Mbit/s cap. The median of three passes was 6.37 ms per frame on the A10G against 4.28 ms on the RTX 3090; the A10G is slower mostly because the conversion runs on its slower CPU. A configuration holds real time when its rate-setting stage is within the 16.67 ms budget, which leaves the detection pipeline 10.3 ms.
+
+\begin{table}[t]
+\caption{The per-frame path at 4K, in ms per frame}
+\label{tab:path}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.15cm}r>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Stage & ms & Source \\
+\midrule
+Phone H.264 encode & 10.0 & constant; expected, not measured \\
+Backend H.264 decode (NVDEC) & 6.37 & constant; measured on the A10G \\
+Detection pipeline & 6.3--45.2 & measured per configuration \\
+Backend total & 12.7--51.6 & decode + pipeline, in sequence \\
+\textbf{Rate-setting stage} & \textbf{12.7--51.6} & larger of encode and backend \\
+Frame budget, 60 fps & 16.67 & real time when rate $\le$ budget \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ground Truth and Fidelity Metrics}
+
+The reference clip is 28 s of 4K at 60 fps (1,674 frames) from the most-trained camera angle, with five recorded shots: makes at frames 201, 1233 and 1470 and misses at 741 and 1575. A predicted shot matches a recorded one when its result frame is within 60 frames (1 s), one to one. Four metrics are scored: \textit{shots detected}, the recorded shots found; \textit{make or miss}, the recorded makes and misses called correctly, where a shot not found counts as wrong; \textit{shot category}, the share of found shots in the right range class; and \textit{distance}, the mean absolute error in feet over the shots found. Shot count and make or miss are the session's recorded outcomes. Distance and range class are not tape measurements: they are the output of the reference configuration, the models the app runs today, accepted as ground truth, so the distance metric measures agreement with that configuration rather than physical accuracy.
+
+\section{Results}
+
+\subsection{Speed}
+
+Figure~\ref{fig:latency} shows the rate-setting stage of every configuration. Only 80 of the 432 hold 60 fps; the fastest takes 12.7 ms per frame and the slowest 51.6 ms. The detector is the expensive model: 15 of the 144 configurations that change it hold real time, against 43 for court keypoints and 22 for shooter pose. In the baseline configuration (all three engines n-640, court every 10 frames, pose near release, detector every frame) the pipeline takes 9.54 ms, of which the detector's preprocessing on the CPU is 3.76 ms and its inference 2.67 ms.
+
+Cadence is the strongest real-time lever. With court keypoints on every frame only 1 of 108 configurations holds real time, against 20 at every 5 frames, 24 at every 10 and 35 at every 20. Gating pose to the release zone gives 66 of 216 against 14 with pose on every frame, and running the detector every other frame gives 58 against 22. Real time is judged on the mean, and no configuration keeps its 95th-percentile frame within the budget once decode is added: the frames on which court and pose both run overrun it, so even a configuration that averages 60 fps drops frames when the heavy models fire. The baseline triple, measured three times, agreed within 0.40 ms on average and 1.12 ms at most.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{latency_matrix}
+\caption{Speed. Every configuration's rate-setting stage in ms per frame on the A10G, with the per-frame path on top. Rows list a configuration's three engines (the changed one in bold); columns are the cadence flags. Outlined cells hold real time at 60 fps (80 of 432).}
+\label{fig:latency}
+\end{figure*}
+
+\subsection{Accuracy}
+
+Figure~\ref{fig:accuracy} ranks the 27 models by mAP50-95 within their type. Object detection is flat: 0.730 to 0.765 across every weight and training size, and every trained detector edges past the app's current detector (0.725). Court keypoints spread widely, from 0.518 to 0.944. Only \texttt{court-x-640} beats the app's court model (0.935), and the app's own architecture, \texttt{court-m-1280}, scores 0.518 under this study's recipe. Shooter pose favours 640 because the stock models were trained at that size: every weight scores lowest at 1280, and \texttt{player-x-640} leads at 0.711.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{model_accuracy}
+\caption{Accuracy. The mAP50-95 of the 27 engines, ranked within each model type, with the model the app runs today as a grey bar. Each type is scored on its own validation set, so values compare only within a panel.}
+\label{fig:accuracy}
+\end{figure*}
+
+\subsection{Telemetry Fidelity}
+
+\begin{table}[!t]
+\caption{The ten best configurations by the three levers}
+\label{tab:top10}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rllrrcc@{}}
+\toprule
+\# & Engine changed & Cadence & ms & mAP gain & Shots & M $\cdot$ X \\
+\midrule
+1 & \texttt{player-x-640} & c20 p d1 & 16.0 & +0.142 & 4/5 & 2/3 $\cdot$ 1/2 \\
+2 & \texttt{player-x-640} & c5 p d1 & 16.4 & +0.142 & 4/5 & 2/3 $\cdot$ 1/2 \\
+3 & \texttt{player-m-640} & c20 p d1 & 14.9 & +0.113 & 4/5 & 2/3 $\cdot$ 1/2 \\
+4 & \texttt{player-m-640} & c10 p d1 & 15.1 & +0.113 & 4/5 & 2/3 $\cdot$ 1/2 \\
+5 & \texttt{player-m-640} & c5 p d1 & 15.5 & +0.113 & 4/5 & 2/3 $\cdot$ 1/2 \\
+6 & \texttt{obj-x-640} & c20 p d2 & 15.5 & +0.026 & 3/5 & 3/3 $\cdot$ 0/2 \\
+7 & \texttt{obj-x-640} & c5 p d2 & 15.7 & +0.026 & 3/5 & 3/3 $\cdot$ 0/2 \\
+8 & \texttt{obj-x-640} & c10 p d2 & 15.9 & +0.026 & 3/5 & 3/3 $\cdot$ 0/2 \\
+9 & \texttt{court-x-640} & c20 p d1 & 16.1 & +0.316 & 3/5 & 2/3 $\cdot$ 0/2 \\
+10 & \texttt{court-x-640} & c10 p d1 & 16.2 & +0.316 & 3/5 & 2/3 $\cdot$ 0/2 \\
+\bottomrule
+\multicolumn{7}{@{}p{0.95\columnwidth}@{}}{\footnotesize Cadence: court keypoints every N frames (cN), pose near release (p), detector every K frames (dK). ms: rate-setting stage. mAP gain: over the type's n-640 baseline. M $\cdot$ X: recorded makes and misses called correctly.}
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Isolation runs at the app's cadence: shots found}
+\label{tab:iso}
+\centering
+\begin{tabular}{@{}clllc@{}}
+\toprule
+Run & Detector & Court & Pose engine & Shots \\
+\midrule
+A & app & app (m-1280) & app & 5 \\
+E & app & sweep m-1280 & app & 5 \\
+B & sweep n-640 & app & app & 4 \\
+F & sweep n-640 & sweep m-1280 & app & 4 \\
+C & app & sweep n-640 & sweep n-640 & 3 \\
+D & sweep n-640 & sweep n-640 & sweep n-640 & 3 \\
+G & sweep n-640 & sweep m-1280 & sweep n-640 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\textit{Shots detected:} Figure~\ref{fig:shots} plots every configuration's shots found against its time per frame. Sixteen configurations find all five, all of them the m-weight detector at 960 (detector every frame) or 1280 (every other frame), and all need 25.1 ms or more. Inside the real-time band the best is four: five configurations, \texttt{player-m-640} and \texttt{player-x-640} with the detector every frame and pose near release, at 14.9 to 16.4 ms. Of the 80 real-time configurations, 30 find three shots, 42 find two and three find one. Across all 432 runs the recorded misses are the shots most often lost: shot 2 (a mid-range miss) is found in 24 runs and shot 5 (a lay-up miss) in 72, against 424, 296 and 408 for the three makes. Running the detector every other frame loses the lay-up, which resolves 43 frames after release. 152 runs also report a short spurious shot near frame 478.
+
+\textit{Make or miss:} Scored against the three recorded makes and two misses (Figure~\ref{fig:makemiss}), 69 of the 80 real-time configurations call two makes and neither miss correctly, three call all three makes and neither miss, and the five four-shot configurations call two makes and one miss. Only the 16 five-shot configurations call both misses. Every wrong call in the sweep is the same one: shot 3, a make, reported as a miss 176 times, when the net is not seen and the shot times out.
+
+\textit{Category and distance:} Neither depends much on speed (Figure~\ref{fig:catdist}). 76 of the 80 real-time configurations put every shot they find in the right range class, and the distance error is under 2 ft for 96.8\% of configurations at every speed. The 15 best real-time configurations on each metric are listed in Figure~\ref{fig:top15} in the appendix; seven of them appear in all four lists, all \texttt{player-m-640} or \texttt{player-x-640} with pose near release.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{shots_detected}
+\caption{Fidelity: shots found out of the five recorded against time per frame, one dot per configuration. The shaded band is real time at 60 fps; colour and marker give the model that was changed.}
+\label{fig:shots}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{make_miss}
+\caption{Fidelity: makes and misses called correctly against the recorded shots, against time per frame. Getting both misses right takes 25 ms or more per frame.}
+\label{fig:makemiss}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{shot_category}\hfill
+\includegraphics[width=0.49\textwidth]{distance_error}
+\caption{Fidelity: share of found shots in the right range class (left) and distance error in feet over the shots found (right), against time per frame. Neither changes much with speed.}
+\label{fig:catdist}
+\end{figure*}
+
+\subsection{Combining the Three Levers}
+
+The three levers were combined in order of priority. Speed is a gate: only the 80 real-time configurations qualify. Accuracy is a second gate: the changed model must be at least as accurate as its type's n-640 baseline, which 78 pass. Fidelity then ranks them, by shots found and then make or miss, with the mAP gain and speed as tie-breaks. Table~\ref{tab:top10} lists the top ten (Figure~\ref{fig:final} in the appendix shows each configuration's engines and flags). The two larger pose models at 640 lead, then \texttt{obj-x-640} with the detector every other frame, which calls all three makes, then \texttt{court-x-640}, whose model gains the most mAP over its baseline. Ranking by accuracy before fidelity instead puts \texttt{court-x-640} and \texttt{court-x-960} first, configurations that find only two or three shots: among real-time configurations, fidelity separates them and model accuracy mostly does not.
+
+
+\subsection{Why the Reference Configuration Finds All Five}
+
+The app's own models find all five shots of the reference clip, yet the sweep's baseline finds three. The app's detector matches \texttt{obj-n-640} in weight, data, training size and epochs, differing only in batch handling; its court model is the m-weight at 1280 trained with a hand-tuned recipe (lower box loss weight, higher keypoint loss weight, no mosaic or flip augmentation, nominal batch 32); its pose model is the stock \texttt{player-n-640}. Table~\ref{tab:iso} swaps the models one at a time on the RTX 3090 at the app's cadence.
+
+
+The detector decides it: with the app's detector even the sweep's lowest-scoring court model (\texttt{court-m-1280}, mAP 0.518, run E) reproduces all five shots, and with the sweep's detector the best is four. The GPU does not matter, since run G on the RTX 3090 finds the same three shots as the same models on the A10G. Yet the two detectors are equally good on the benchmark (mAP 0.725 against 0.730) and see the ball in about the same number of frames (1,368 against 1,381). The difference is in a handful of frames. The sweep's detector drops the ball at frames 615, 618 and 620, exactly while the state machine checks that it is leaving the shooter's wrist, so shot 2 never starts; everywhere else the two place the ball within about 5 pixels. At the rim of shot 3 it holds the rim box in 3 of 26 frames against the app's 23, so the make cannot be confirmed and the shot times out as a miss. The other two models matter as well. Run C, which pairs the app's detector with the sweep's n-640 court model and pose engine, loses both misses; the court model feeds the distance-dependent release thresholds, and the pose engine alone flips the lay-up, since two engines built separately from the same stock pose weights disagree on it (F against G).
+
+\section{Discussion and Lessons Learned}
+
+\textit{Benchmark accuracy does not predict telemetry fidelity:} Detector mAP moves by less than 0.04 across all nine detectors while shots found move from three to five, and the most accurate court model adds no shots. Telemetry fidelity depends on what the state machine sees at a few critical frames, not on average accuracy over a validation set.
+
+\textit{The state machine is the binding constraint:} It needs an unbroken run of ball detections at confidence 0.8 or higher at the release and a confident rim box at the result, and its thresholds are set in pixels and frames and were tuned against one set of models. Training variance that leaves mAP unchanged is enough to lose a shot, and calling a miss when evidence is missing biases errors towards misses. A better detector will not show its gains until the gates are calibrated per model or expressed in feet and seconds, with a ball tracker in place of single high-confidence detections.
+
+\textit{Measure on the target hardware:} The real-time count fell from 249 when decode was excluded, to 121 with the decode cost measured on the development GPU, to 80 with it measured on the A10G. The per-frame path and the GPU it runs on decide the answer as much as the models do.
+
+\textit{Cadence buys time; it does not buy shots:} Court keypoints every 20 frames, gated pose and detector skipping put configurations inside the budget, but detector skipping loses the fastest shot, and no cadence recovers a shot the detector misses at release.
+
+\textit{The training recipe matters as much as the model:} The same court architecture on the same data scored 0.935 with the app's recipe and 0.518 with this study's.
+
+\textit{Small is enough:} 57 of the 80 real-time configurations run every engine at 640, 58 run the detector only every other frame, and 59 run court keypoints only every 10 or 20 frames. The smallest engines at 640, with court keypoints every 10 to 20 frames and pose near the release, take 12.7 to 15.9 ms per frame on an A10G that costs about \$1 an hour on demand.
+
+\textit{The limit is configuration, not feasibility:} 381 of the 432 configurations hold 30 fps, and 15 of the 16 that find all five shots do so with every make, miss and range class correct. At 60 fps the shots that are lost are not lost to model size: the detector in the reference configuration, which finds all five shots, is the smallest, n at 640, while a retrained copy of equal benchmark accuracy loses shots to a few frames. Better training and a tighter state machine, less tied to one set of models, stand between the real-time configurations and full fidelity, not larger models.
+
+\section{Limitations and Future Work}
+\label{sec:limits}
+
+The fidelity results rest on one 28 s clip with five shots from the most-trained camera angle, and that clip is part of the training set, so they show what the configurations do on familiar footage, not how they generalise. Distance and range class are scored against the reference configuration rather than tape measurements, and the encode cost is an expectation: the phone's encoder was never measured, and the phone sessions ran against the development GPU, not the A10G. Real time is judged on the mean, while the tail frames overrun. Finally, all five shots at 60 fps on the A10G were not shown: the sweep configuration closest to the reference in model sizes and cadence (\texttt{court-m-1280}, court every 10 frames, pose near release, detector every frame) measured 18.6 ms per frame, so the conclusion that configuration rather than feasibility limits fidelity rests on the isolation study, not on a measured run at 60 fps.
+
+Three directions follow. First, a full factorial of every detector, court and pose engine, 729 combinations and 11,664 runs, would measure interactions that changing one engine at a time cannot; at this sweep's cost of 56.5 s per run that is about 183 instance-hours, roughly \$185 on demand, which was a cost constraint rather than a time one. Second, the training recipe should become a lever of its own, sweeping loss weights, augmentation, batch size and epochs with several seeds per setting to separate recipe effects from training noise; that was out of reach for both cost and time. Third, and likely the largest single improvement, the models need much more training data: more sessions, courts, lighting and camera angles, a labelled shooter-pose set so the pose model can be trained for the domain, and held-out clips for fidelity scoring. That was not feasible in the time available.
+
+\section{Conclusion}
+
+The trade-offs the proposal asked about are real and measurable, and real-time AR feedback is feasible on an affordable GPU. On an A10G at 60 fps, 80 of 432 configurations keep up, most of them with the smallest engines at 640 run only as often as needed, and the best find four of the five shots using the larger pose models at 640 with the detector on every frame. Every configuration that finds all five shots, with every call right, takes 25 ms or more per frame, within a 30 fps budget. The research question is therefore answered with a finding about where the limit lies: not in the feasibility of real time on low-cost hardware, and not in model size, but in how the underlying tools are configured. The detector that finds all five shots in the reference configuration is the smallest one, and the shots the real-time configurations lose are lost to training variance and to a state machine tuned against one set of models.
+
+The study uncovered three things that the planning did not anticipate. First, benchmark accuracy is a poor guide to telemetry fidelity: the nine detectors span less than 0.04 mAP50-95 while the shots they help find range from three to five, and the most accurate court model adds no shots at all. Second, the rule-based shot state machine, not the models, is the binding constraint. Two detectors with equal benchmark scores differ by three missing ball detections at a release and a weak rim box at one make, and the state machine turns those few frames into a lost shot and a wrong call; even two engines built separately from the same pose weights flip a lay-up. Third, where latency is measured decides the answer: the count of real-time configurations fell from 249 to 121 to 80 as decode was added to the path and then measured on the GPU that defines real time.
+
+The novelty of this work lies in measuring all three lenses together, transparently, on one system. CourtVision reports detection accuracy and frame rate \cite{courtvision} and HomeCourt publishes no evaluation of its latency or accuracy \cite{homecourt}; neither scores the telemetry a trainee would see against recorded outcomes. This study scores shots, make or miss, shot category and distance for every one of 432 configurations, judges real time on the full phone-to-backend path with the decode cost measured on the target GPU, and traces the gap between benchmark and telemetry to individual frames. That method, and the finding that better training, a tighter state machine less tied to one set of models, and more varied training data matter more than heavier models, are the parts that should carry over to future low-cost, real-time AR training systems.
+
+\section*{Code Availability}
+
+The system, and the study's code, results and figures, are available on GitHub:\\
+\url{https://github.com/Patrick-Doyne/followthrough}\\
+The model training and the configuration sweep are in its \texttt{research/} folder.
+
+\begin{thebibliography}{9}
+
+\bibitem{courtvision} A. Sharma, V. Mathesh, K. M. Kavya, P. R. Jain, and N. Parashar, ``CourtVision: Next-generation AI framework for real-time basketball dynamics,'' in \textit{Proc. 2026 Int. Conf. Intelligent and Innovative Technologies in Computing, Electrical and Electronics (IITCEE)}, 2026, doi: 10.1109/IITCEE67948.2026.11394479.
+
+\bibitem{homecourt} HomeCourt, ``Shot analysis FAQ.'' [Online]. Available: \url{https://www.homecourt.ai/faq/shotanalysis}. Accessed: Sep. 10, 2026.
+
+\bibitem{lin2021} T. Lin, R. Singh, Y. Yang, C. Nobre, J. Beyer, M. A. Smith, and H. Pfister, ``Towards an understanding of situated AR visualization for basketball free-throw training,'' in \textit{Proc. 2021 CHI Conf. Human Factors in Computing Systems}, 2021, pp. 1--13, doi: 10.1145/3411764.3445649.
+
+\bibitem{kvs} Amazon Web Services, ``Amazon Kinesis Video Streams WebRTC SDK in C.'' [Online]. Available: \url{https://github.com/awslabs/amazon-kinesis-video-streams-webrtc-sdk-c}
+
+\bibitem{ultralytics} Ultralytics, ``Ultralytics YOLO,'' software, version 8.4.121. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+
+\bibitem{tensorrt} NVIDIA, ``TensorRT,'' software, version 11.2.1. [Online]. Available: \url{https://developer.nvidia.com/tensorrt}
+
+\bibitem{coco} T.-Y. Lin, M. Maire, S. Belongie, J. Hays, P. Perona, D. Ramanan, P. Doll\'ar, and C. L. Zitnick, ``Microsoft COCO: Common objects in context,'' in \textit{Proc. European Conf. Computer Vision (ECCV)}, 2014, pp. 740--755.
+
+\bibitem{wwdc21} Apple, ``Explore low-latency video encoding with VideoToolbox,'' WWDC21 session 10158, 2021. [Online]. Available: \url{https://developer.apple.com/videos/play/wwdc2021/10158/}
+
+\bibitem{sunshine} LizardByte, ``Sunshine,'' GitHub issue \#5814. [Online]. Available: \url{https://github.com/LizardByte/Sunshine/issues/5814}
+
+\end{thebibliography}
+
+\clearpage
+\onecolumn
+\appendices
+
+\section{Additional Figures}
+
+Figure~\ref{fig:top15} lists, for each fidelity metric, the 15 best configurations that hold real time, and Figure~\ref{fig:final} shows the ten best by the three levers with each configuration's engines and flags (the figure form of Table~\ref{tab:top10}).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.86\textwidth]{top_15_real_time}
+\caption{The 15 best real-time configurations on each fidelity metric: shots detected, make or miss, shot category and distance error. Configurations that appear in all four lists are shaded and marked.}
+\label{fig:top15}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{final_top_10}
+\caption{The ten best configurations by the three levers, in order: speed and accuracy as gates, then fidelity.}
+\label{fig:final}
+\end{figure}
+
+\end{document}
