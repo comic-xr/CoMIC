@@ -1,0 +1,70 @@
+\newcommand{\tablemain}{%
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Policy & \multicolumn{2}{c}{\begin{tabular}{@{}c@{}}Detected within 1 s\\(event-runs)\end{tabular}} & \begin{tabular}{@{}c@{}}Detected at\\any time\end{tabular} & \begin{tabular}{@{}c@{}}Paired difference vs P0\\[-1pt] (95\% interval)\end{tabular} & \begin{tabular}{@{}c@{}}Events better /\\worse / tied\end{tabular} & \begin{tabular}{@{}c@{}}Sign-test\\$p$\end{tabular} \\ \midrule
+P0 keep-latest & 6/33 & 18\% & 26/33 & reference & -- & -- \\
+P1 FIFO of 3 & 1/33 & 3\% & 26/33 & -0.15 [-0.30, -0.03] & 0 / 4 / 7 & 0.125 \\
+P2 change-triggered & 7/33 & 21\% & 24/33 & +0.03 [-0.12, +0.21] & 2 / 2 / 7 & 1.0 \\
+\bottomrule\end{tabular}}
+\newcommand{\tablestages}{%
+\begin{tabular}{@{}lccc@{}}\toprule
+Stage (event-runs) & P0 & P1 & P2 \\ \midrule
+Event-runs (11 events $\times$ 3 repeats) & 33 & 33 & 33 \\
+Recognisable frame available in the first second & 21/33 & 21/33 & 21/33 \\
+Recognisable frame dispatched to the detector & 13/21 & 14/21 & 15/21 \\
+Correct result within 1 s & 6/13 & 1/14 & 7/15 \\
+\bottomrule\end{tabular}}
+\newcommand{\tableframes}{%
+\begin{tabular}{@{}lccc@{}}\toprule
+Measure (48 held-out runs per policy) & P0 & P1 & P2 \\ \midrule
+Compressed frames delivered & 32,595 & 32,595 & 32,595 \\
+Frames offered to the scheduler & 32,014 & 32,048 & 31,689 \\
+Lost before the scheduler & 581 & 547 & 906 \\
+Replaced or dropped by the policy & 27,264 & 26,906 & 26,549 \\
+Processed by the detector & 4,750 & 5,142 & 5,140 \\
+Processing rate, median (frames/s) & 3.31 & 3.39 & 3.33 \\
+Queue wait, median (ms)$^\dagger$ & 24.3 & 874.2 & 36.4 \\
+Peak app-owned pixels (MiB) & 6.95 & 8.70 & 7.83 \\
+\bottomrule\end{tabular}}
+\newcommand{\tablepaired}{%
+\begin{tabular}{@{}llrrrrrrrrrr@{}}\toprule
+ & & & & \multicolumn{3}{c}{within 1 s (of 3)} & \multicolumn{3}{c}{any time (of 3)} & ref.\ frames \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Event & View & Cue (s) & Visible (s) & P0 & P1 & P2 & P0 & P1 & P2 & in 1 s \\ \midrule
+1 & stationary & 0.5 & 2.47 & 1 & 0 & 1 & 3 & 3 & 3 & 4 \\
+2 & stationary & 0.5 & 2.45 & 2 & 1 & 1 & 3 & 3 & 3 & 8 \\
+3 & stationary & 1.5 & 3.99 & 2 & 0 & 1 & 3 & 3 & 3 & 14 \\
+4 & head turn & 1.5 & 2.67 & 0 & 0 & 0 & 1 & 2 & 3 & 0 \\
+5 & head turn & 1.5 & 5.95 & 0 & 0 & 0 & 2 & 1 & 1 & 0 \\
+6 & head turn & 0.5 & 2.28 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+7 & stationary & 0.5 & 2.17 & 0 & 0 & 0 & 3 & 3 & 3 & 13 \\
+8 & stationary & 1.5 & 3.32 & 0 & 0 & 2 & 3 & 3 & 2 & 3 \\
+9 & stationary & 1.5 & 3.08 & 0 & 0 & 1 & 3 & 3 & 3 & 10 \\
+10 & head turn & 1.5 & 1.67 & 1 & 0 & 1 & 3 & 2 & 1 & 1 \\
+11 & head turn & 0.5 & 2.87 & 0 & 0 & 0 & 2 & 3 & 2 & 0 \\
+\midrule Sum & & & & 6 & 1 & 7 & 26 & 26 & 24 & \\
+\bottomrule\end{tabular}}
+\newcommand{\tableinsert}{%
+\begin{tabular}{@{}llrccc@{}}\toprule
+Pictures & Mode & Dur.\ (s) & P0 & P1 & P2 \\ \midrule
+Stand-in stills & full frame & 0.25 & 6/6 & 0/7 & 5/5 \\
+ &  & 0.50 & 9/9 & 0/9 & 5/5 \\
+ &  & 1.00 & 9/9 & 0/9 & 9/9 \\
+ &  & 1.50 & 9/9 & 0/9 & 9/9 \\
+\addlinespace[1pt]
+ & composite & 0.25 & 3/3 & 0/6 & 4/4 \\
+ &  & 0.50 & 6/6 & 0/6 & 5/6 \\
+ &  & 1.00 & 6/6 & 0/6 & 6/6 \\
+ &  & 1.50 & 6/6 & 0/6 & 6/6 \\
+\addlinespace[1pt]
+\midrule
+Own photographs & full frame & 0.25 & 8/8 & 0/8 & 7/7 \\
+ &  & 0.50 & 9/9 & 0/9 & 7/7 \\
+ &  & 1.00 & 9/9 & 0/9 & 9/9 \\
+ &  & 1.50 & 9/9 & 0/9 & 9/9 \\
+\addlinespace[1pt]
+ & composite & 0.25 & 0/0 & 0/0 & 0/0 \\
+ &  & 0.50 & 0/0 & 0/0 & 0/0 \\
+ &  & 1.00 & 0/0 & 0/0 & 0/0 \\
+ &  & 1.50 & 0/1 & 0/2 & 0/0 \\
+\addlinespace[1pt]
+\bottomrule\end{tabular}}

@@ -1,0 +1,39 @@
+\newcommand{\policiesfigure}{%
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\small, >={Latex[length=2mm]},
+ box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=1.0cm},
+ slot/.style={draw, fill=white, minimum width=1.0cm, minimum height=1.0cm, inner sep=0pt},
+ arr/.style={->, thick},
+ drop/.style={->, dashed, red!70!black, thick},
+ ttl/.style={font=\small\bfseries},
+ note/.style={font=\small, inner sep=1pt, align=center}]
+% ---------------- P0 ----------------
+\node[ttl] at (2.8,4.0) {P0: keep-latest};
+\node[box, fill=gray!12] (a0) at (0.9,2.2) {arriving\\frame};
+\node[slot, fill=yellow!25] (s0) at (2.9,2.2) {1};
+\node[box, fill=green!12] (w0) at (4.9,2.2) {worker\\(1 in flight)};
+\draw[arr] (a0) -- (s0); \draw[arr] (s0) -- (w0);
+\draw[drop] (s0.north) -- ++(0,0.5) node[above] {replaced};
+\node[note, text width=5.4cm] at (2.9,0.5) {a new frame replaces the pending frame; the replaced frame is released (\texttt{latest\_replaced})};
+% ---------------- P1 ----------------
+\node[ttl] at (9.8,4.0) {P1: bounded FIFO (3)};
+\node[box, fill=gray!12] (a1) at (7.4,2.2) {arriving\\frame};
+\node[slot, fill=yellow!25] (q1) at (9.0,2.2) {1};
+\node[slot, fill=yellow!25] (q2) at (10.0,2.2) {2};
+\node[slot, fill=yellow!25] (q3) at (11.0,2.2) {3};
+\node[box, fill=green!12] (w1) at (12.9,2.2) {worker\\(1 in flight)};
+\draw[arr] (a1) -- (q1.west); \draw[arr] (q3) -- (w1);
+\draw[drop] (a1.north) -- ++(0,0.5) node[above] {dropped if full};
+\node[note, text width=5.6cm] at (10.1,0.5) {arrival order; oldest dispatched first; when full, the new frame is dropped (\texttt{queue\_full})};
+% ---------------- P2 ----------------
+\node[ttl] at (17.3,4.0) {P2: change-triggered};
+\node[box, fill=gray!12] (a2) at (15.0,2.2) {arriving\\frame\\(score $c_t$)};
+\node[slot, minimum width=1.8cm, fill=blue!12] (p2) at (17.6,3.1) {protected};
+\node[slot, minimum width=1.8cm, fill=yellow!25] (f2) at (17.6,1.3) {fallback};
+\node[box, fill=green!12] (w2) at (20.3,2.2) {worker\\(1 in flight)};
+\draw[arr] (a2.north east) -- (p2.west);
+\draw[arr] (a2.south east) -- (f2.west);
+\draw[arr] (p2.east) -- (w2.north west); \draw[arr] (f2.east) -- (w2.south west);
+\draw[drop] (f2.south) -- ++(0,-0.4) node[below] {replaced};
+\node[note, text width=6.4cm] at (17.6,-0.9) {$c_t>\theta$ and protected empty: protected; otherwise: fallback (replaced by newer frames). The protected frame is never overwritten; slots alternate, protected first};
+\end{tikzpicture}}}
