@@ -1,0 +1,68 @@
+{
+  "batch": "bandwidth_recovery_10_sessions",
+  "seed": 42,
+  "generated_utc": "2026-11-09T22:18:45.344+00:00",
+  "note": "Run the sessions in this order (each block holds every condition once, shuffled). Keep this file with the data.",
+  "sessions": [
+    {
+      "order": 1,
+      "block": 1,
+      "profile_id": "severe_250kbps",
+      "label": "severe_250kbps_r1"
+    },
+    {
+      "order": 2,
+      "block": 1,
+      "profile_id": "moderate_1mbps",
+      "label": "moderate_1mbps_r1"
+    },
+    {
+      "order": 3,
+      "block": 1,
+      "profile_id": "strong_500kbps",
+      "label": "strong_500kbps_r1"
+    },
+    {
+      "order": 4,
+      "block": 1,
+      "profile_id": "repeated_500kbps",
+      "label": "repeated_500kbps_r1"
+    },
+    {
+      "order": 5,
+      "block": 1,
+      "profile_id": "baseline",
+      "label": "baseline_r1"
+    },
+    {
+      "order": 6,
+      "block": 2,
+      "profile_id": "severe_250kbps",
+      "label": "severe_250kbps_r2"
+    },
+    {
+      "order": 7,
+      "block": 2,
+      "profile_id": "strong_500kbps",
+      "label": "strong_500kbps_r2"
+    },
+    {
+      "order": 8,
+      "block": 2,
+      "profile_id": "baseline",
+      "label": "baseline_r2"
+    },
+    {
+      "order": 9,
+      "block": 2,
+      "profile_id": "repeated_500kbps",
+      "label": "repeated_500kbps_r2"
+    },
+    {
+      "order": 10,
+      "block": 2,
+      "profile_id": "moderate_1mbps",
+      "label": "moderate_1mbps_r2"
+    }
+  ]
+}

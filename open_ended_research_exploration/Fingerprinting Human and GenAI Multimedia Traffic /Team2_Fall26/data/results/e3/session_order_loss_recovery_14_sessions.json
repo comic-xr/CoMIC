@@ -1,0 +1,92 @@
+{
+  "batch": "loss_recovery_14_sessions",
+  "seed": 42,
+  "generated_utc": "2026-11-26T16:11:20.601+00:00",
+  "note": "Run the sessions in this order (each block holds every condition once, shuffled). Keep this file with the data.",
+  "sessions": [
+    {
+      "order": 1,
+      "block": 1,
+      "profile_id": "loss_1pct",
+      "label": "loss_1pct_r1"
+    },
+    {
+      "order": 2,
+      "block": 1,
+      "profile_id": "loss_5pct",
+      "label": "loss_5pct_r1"
+    },
+    {
+      "order": 3,
+      "block": 1,
+      "profile_id": "loss_7pct",
+      "label": "loss_7pct_r1"
+    },
+    {
+      "order": 4,
+      "block": 1,
+      "profile_id": "loss_3pct",
+      "label": "loss_3pct_r1"
+    },
+    {
+      "order": 5,
+      "block": 1,
+      "profile_id": "loss_20pct",
+      "label": "loss_20pct_r1"
+    },
+    {
+      "order": 6,
+      "block": 1,
+      "profile_id": "baseline_4min",
+      "label": "baseline_4min_r1"
+    },
+    {
+      "order": 7,
+      "block": 1,
+      "profile_id": "loss_10pct",
+      "label": "loss_10pct_r1"
+    },
+    {
+      "order": 8,
+      "block": 2,
+      "profile_id": "loss_5pct",
+      "label": "loss_5pct_r2"
+    },
+    {
+      "order": 9,
+      "block": 2,
+      "profile_id": "loss_20pct",
+      "label": "loss_20pct_r2"
+    },
+    {
+      "order": 10,
+      "block": 2,
+      "profile_id": "loss_3pct",
+      "label": "loss_3pct_r2"
+    },
+    {
+      "order": 11,
+      "block": 2,
+      "profile_id": "loss_7pct",
+      "label": "loss_7pct_r2"
+    },
+    {
+      "order": 12,
+      "block": 2,
+      "profile_id": "baseline_4min",
+      "label": "baseline_4min_r2"
+    },
+    {
+      "order": 13,
+      "block": 2,
+      "profile_id": "loss_10pct",
+      "label": "loss_10pct_r2"
+    },
+    {
+      "order": 14,
+      "block": 2,
+      "profile_id": "loss_1pct",
+      "label": "loss_1pct_r2"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+metric,time_s,value,epoch,held_at_excerpt_start,source_timestamp,source
+target_kbps,0.0,147.0,1794698173.174,False,2026-11-14T18:16:13.174000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:26560
+target_kbps,3.056999921798706,176.0,1794698176.231,False,2026-11-14T18:16:16.231000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:26735
+target_kbps,8.263000011444092,149.0,1794698181.437,False,2026-11-14T18:16:21.437000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:27183
+target_kbps,11.342000007629395,178.0,1794698184.516,False,2026-11-14T18:16:24.516000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:27311
+target_kbps,14.601999998092651,200.0,1794698187.776,False,2026-11-14T18:16:27.776000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:27973
+target_kbps,18.158999919891357,100.0,1794698191.333,False,2026-11-14T18:16:31.333000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:28380
+target_kbps,19.036999940872192,85.0,1794698192.211,False,2026-11-14T18:16:32.211000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:28435
+resolution,0,184x240,1794698173.174,True,2026-11-14T18:15:49.540000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:22416
+resolution,14.592999935150146,240x320,1794698187.767,False,2026-11-14T18:16:27.767000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:27948
+resolution,18.151999950408936,184x240,1794698191.326,False,2026-11-14T18:16:31.326000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:28361
+fps_setting,0,15,1794698173.174,True,2026-11-14T18:16:05.734000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:25513
+fps_setting,19.036999940872192,7,1794698192.211,False,2026-11-14T18:16:32.211000-05:00,data/sessions week 2/4th/c1_cap_250kbps_r1c/logcat.txt:28434

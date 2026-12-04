@@ -1,0 +1,22 @@
+{
+  "experiment": "E2",
+  "measurement_kind": "generated_source",
+  "run_id": "e2-20261202T163239Z-9cc9f517",
+  "created_utc": "2026-12-02T16:32:39.189+00:00",
+  "content_category": "high_motion",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "duration_seconds": 20.0,
+  "frame_count": 600,
+  "seed": 692,
+  "video_file": "data/generated/e2/high_motion_1280x720_30fps.mp4",
+  "video_sha256": "84a6d3420ee2fcae960e8acf5ab426810fa49bd6766b62a9d10eabe3874d4aa5",
+  "source_mean_abs_frame_difference": 31.67218865217868,
+  "source_metric_note": "Mean absolute grayscale difference between consecutive generated frames (quarter resolution, 0-255 scale). It describes the generated source only and is not a measure of visual quality or of what a call displayed.",
+  "reproduce_command": "python -m src.cli e2-generate --categories high_motion --resolution 1280x720 --fps 30 --duration 20 --seed 692",
+  "reproducibility_note": "Scene content is deterministic for a given seed, resolution and fps. The encoded bytes can differ between OpenCV builds, so the hash is for identifying this file.",
+  "device_output_caveat": "Actual device or application output (what the receiving screen showed) is not measured by this project. It needs an independent measurement, such as a screen recording of the receiver."
+}

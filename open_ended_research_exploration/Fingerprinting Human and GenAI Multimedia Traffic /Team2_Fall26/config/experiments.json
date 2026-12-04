@@ -1,0 +1,455 @@
+{
+  "paths": {
+    "generated": "data/generated",
+    "captures": "data/captures",
+    "results": "data/results",
+    "reports": "reports"
+  },
+  "e1": {
+    "fps_values": [
+      10,
+      15,
+      30
+    ],
+    "duration_seconds": 10,
+    "resolution": [
+      640,
+      360
+    ],
+    "flash_interval_seconds": 1.0,
+    "flash_duration_seconds": 0.1,
+    "chirp_interval_seconds": 1.0,
+    "chirp_duration_seconds": 0.1,
+    "chirp_start_hz": 1000,
+    "chirp_end_hz": 4000,
+    "audio_sample_rate": 48000,
+    "timestamp_tolerance_ms": 0.01,
+    "container_interval_tolerance_ms": 2.0,
+    "marker_interval_tolerance_ms": 1.0,
+    "audio_onset_tolerance_ms": 20.0
+  },
+  "e2": {
+    "categories": [
+      "low_motion",
+      "high_motion",
+      "screen_content"
+    ],
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 30,
+    "duration_seconds": 20,
+    "seed": 692
+  },
+  "e3": {
+    "window_seconds": 1.0,
+    "clip_categories": [
+      "moving_video",
+      "low_motion",
+      "high_motion"
+    ],
+    "pf_anchor": "com.apple/smartglasses_e3",
+    "dummynet_pipe_number": 4721,
+    "session_batch": {
+      "name": "loss_recovery_14_sessions",
+      "sessions_per_profile": 2,
+      "profile_ids": [
+        "baseline_4min",
+        "loss_1pct",
+        "loss_3pct",
+        "loss_5pct",
+        "loss_7pct",
+        "loss_10pct",
+        "loss_20pct"
+      ],
+      "warmup_seconds": 30
+    },
+    "recovery": {
+      "stable_window_seconds": 30,
+      "recovery_fraction": 0.8,
+      "sustain_windows": 5
+    },
+    "profiles": [
+      {
+        "id": "baseline_4min",
+        "kind": "baseline",
+        "description": "Packet-loss batch (2026-11-24) baseline: 240 s with no added loss and no bandwidth restriction.",
+        "epochs": [
+          {
+            "duration_seconds": 240,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "loss_1pct",
+        "kind": "dip_restriction",
+        "description": "Packet-loss batch (2026-11-24): 60 s without added loss, 60 s with 1% added random packet loss on the Internet side, 120 s recovery without added loss.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 1
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "loss_3pct",
+        "kind": "dip_restriction",
+        "description": "Packet-loss batch (2026-11-24): 60 s without added loss, 60 s with 3% added random packet loss on the Internet side, 120 s recovery without added loss.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 3
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "loss_5pct",
+        "kind": "dip_restriction",
+        "description": "Packet-loss batch (2026-11-24): 60 s without added loss, 60 s with 5% added random packet loss on the Internet side, 120 s recovery without added loss.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 5
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "loss_7pct",
+        "kind": "dip_restriction",
+        "description": "Packet-loss batch (2026-11-24): 60 s without added loss, 60 s with 7% added random packet loss on the Internet side, 120 s recovery without added loss.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 7
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "loss_10pct",
+        "kind": "dip_restriction",
+        "description": "Packet-loss batch (2026-11-24): 60 s without added loss, 60 s with 10% added random packet loss on the Internet side, 120 s recovery without added loss.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 10
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "loss_20pct",
+        "kind": "dip_restriction",
+        "description": "Packet-loss batch (2026-11-24): 60 s without added loss, 60 s with 20% added random packet loss on the Internet side, 120 s recovery without added loss.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 20
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "c1_cap_250kbps",
+        "kind": "dip_restriction",
+        "description": "Earlier cap/loss batch (2026-11-14) condition 1: 60 s unrestricted, 60 s at 250 kbps, 120 s unrestricted.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": 0.25,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "c2_cap_100kbps",
+        "kind": "dip_restriction",
+        "description": "Earlier cap/loss batch (2026-11-14) condition 2: 60 s unrestricted, 60 s at 100 kbps, 120 s unrestricted.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": 0.1,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "c3_loss_1pct",
+        "kind": "dip_restriction",
+        "description": "Earlier cap/loss batch (2026-11-14) condition 3: 60 s unrestricted, 60 s with 1% added random packet loss, 120 s unrestricted.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 1
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "c4_loss_3pct",
+        "kind": "dip_restriction",
+        "description": "Earlier cap/loss batch (2026-11-14) condition 4: 60 s unrestricted, 60 s with 3% added random packet loss, 120 s unrestricted.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 3
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "c5_loss_5pct",
+        "kind": "dip_restriction",
+        "description": "Earlier cap/loss batch (2026-11-14) condition 5: 60 s unrestricted, 60 s with 5% added random packet loss, 120 s unrestricted.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null,
+            "loss_percent": 5
+          },
+          {
+            "duration_seconds": 120,
+            "bandwidth_mbps": null,
+            "loss_percent": null
+          }
+        ]
+      },
+      {
+        "id": "baseline",
+        "kind": "baseline",
+        "description": "Unrestricted for the whole 300 s session (earlier batch, 2026-11-06: Baseline).",
+        "epochs": [
+          {
+            "duration_seconds": 300,
+            "bandwidth_mbps": null
+          }
+        ]
+      },
+      {
+        "id": "moderate_1mbps",
+        "kind": "dip_restriction",
+        "description": "Earlier batch (2026-11-06) condition Moderate: 60 s unrestricted, 60 s at 1.0 Mbps, 180 s unrestricted.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": 1.0
+          },
+          {
+            "duration_seconds": 180,
+            "bandwidth_mbps": null
+          }
+        ]
+      },
+      {
+        "id": "strong_500kbps",
+        "kind": "dip_restriction",
+        "description": "Earlier batch (2026-11-06) condition Strong: 60 s unrestricted, 60 s at 0.5 Mbps, 180 s unrestricted.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": 0.5
+          },
+          {
+            "duration_seconds": 180,
+            "bandwidth_mbps": null
+          }
+        ]
+      },
+      {
+        "id": "severe_250kbps",
+        "kind": "dip_restriction",
+        "description": "Earlier batch (2026-11-06) condition Severe: 60 s unrestricted, 60 s at 0.25 Mbps, 180 s unrestricted.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": 0.25
+          },
+          {
+            "duration_seconds": 180,
+            "bandwidth_mbps": null
+          }
+        ]
+      },
+      {
+        "id": "repeated_500kbps",
+        "kind": "dip_restriction",
+        "description": "Earlier batch (2026-11-06) condition Repeated disruption: 500 kbps during 60-90 s and 120-150 s, unrestricted otherwise.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": null
+          },
+          {
+            "duration_seconds": 30,
+            "bandwidth_mbps": 0.5
+          },
+          {
+            "duration_seconds": 30,
+            "bandwidth_mbps": null
+          },
+          {
+            "duration_seconds": 30,
+            "bandwidth_mbps": 0.5
+          },
+          {
+            "duration_seconds": 150,
+            "bandwidth_mbps": null
+          }
+        ]
+      },
+      {
+        "id": "steady_0p5mbps",
+        "kind": "steady_restriction",
+        "description": "Earlier design, not part of the 10-session batch: constant 0.5 Mbps cap.",
+        "epochs": [
+          {
+            "duration_seconds": 180,
+            "bandwidth_mbps": 0.5
+          }
+        ]
+      },
+      {
+        "id": "step_4_0p7_4",
+        "kind": "step_restriction",
+        "description": "Earlier design, not part of the 10-session batch: 4 Mbps for 60 s, 0.7 Mbps for 60 s, 4 Mbps for 60 s.",
+        "epochs": [
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": 4.0
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": 0.7
+          },
+          {
+            "duration_seconds": 60,
+            "bandwidth_mbps": 4.0
+          }
+        ]
+      }
+    ]
+  }
+}

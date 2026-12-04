@@ -1,0 +1,68 @@
+{
+  "batch": "cap_loss_recovery_10_sessions",
+  "seed": 42,
+  "generated_utc": "2026-11-14T17:28:34.355+00:00",
+  "note": "Run the sessions in this order (each block holds every condition once, shuffled). Keep this file with the data.",
+  "sessions": [
+    {
+      "order": 1,
+      "block": 1,
+      "profile_id": "c4_loss_3pct",
+      "label": "c4_loss_3pct_r1"
+    },
+    {
+      "order": 2,
+      "block": 1,
+      "profile_id": "c2_cap_100kbps",
+      "label": "c2_cap_100kbps_r1"
+    },
+    {
+      "order": 3,
+      "block": 1,
+      "profile_id": "c3_loss_1pct",
+      "label": "c3_loss_1pct_r1"
+    },
+    {
+      "order": 4,
+      "block": 1,
+      "profile_id": "c5_loss_5pct",
+      "label": "c5_loss_5pct_r1"
+    },
+    {
+      "order": 5,
+      "block": 1,
+      "profile_id": "c1_cap_250kbps",
+      "label": "c1_cap_250kbps_r1"
+    },
+    {
+      "order": 6,
+      "block": 2,
+      "profile_id": "c4_loss_3pct",
+      "label": "c4_loss_3pct_r2"
+    },
+    {
+      "order": 7,
+      "block": 2,
+      "profile_id": "c3_loss_1pct",
+      "label": "c3_loss_1pct_r2"
+    },
+    {
+      "order": 8,
+      "block": 2,
+      "profile_id": "c1_cap_250kbps",
+      "label": "c1_cap_250kbps_r2"
+    },
+    {
+      "order": 9,
+      "block": 2,
+      "profile_id": "c5_loss_5pct",
+      "label": "c5_loss_5pct_r2"
+    },
+    {
+      "order": 10,
+      "block": 2,
+      "profile_id": "c2_cap_100kbps",
+      "label": "c2_cap_100kbps_r2"
+    }
+  ]
+}

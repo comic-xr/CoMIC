@@ -1,0 +1,188 @@
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{subcaption}
+\usepackage{balance}
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\acmConference{}{}{}
+\acmDOI{}
+\acmISBN{}
+\graphicspath{{figures/}}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\title[Video Conferencing on Smartglasses]{Video Conferencing on Smartglasses:\texorpdfstring{\\}{ }Protocol Structure, Phone Processing, and Adaptation}
+\subtitle{CS692 Project Report Draft --- November 17, 2026}
+\author{Mohammad Fardeen Shaik}
+\affiliation{\institution{George Mason University}\city{Fairfax}\state{Virginia}\country{USA}}
+\email{mshaik20@gmu.edu}
+\author{Tejnath Tummala}
+\affiliation{\institution{George Mason University}\city{Fairfax}\state{Virginia}\country{USA}}
+\email{ttummala@gmu.edu}
+\renewcommand{\shortauthors}{Shaik and Tummala}
+
+\begin{document}
+\begin{abstract}
+Video conferencing on display-equipped smartglasses introduces a local wearable connection in addition to the call's network connection. The companion phone connects these links and can change the video between them. This report studies three questions: which protocols carry the call, what processing the companion phone performs, and how video delivery and encoding settings change during a call. We combine network packet captures, Bluetooth HCI snoop logs, continuous Android logs, and bugreports. Seven controlled calls provide runtime measurements, and six provide packet coverage over the experimental phases. We identify RTP/RTCP over UDP on the network side and Bluetooth RFCOMM or TCP over Wi-Fi Direct on the local video path. A bidirectional session demonstrates HEVC-to-AV1 conversion for the camera uplink and AV1-to-HEVC conversion for the display downlink, with different image dimensions on either side of the phone. Runtime records also show changes in local bitrate, resolution, and frame-rate settings. Under network bandwidth policing, decoded and locally encoded frame rates decrease and subsequently recover toward their respective operating levels. These results establish a measurement framework that separates network delivery, phone processing, and local video production.
+\end{abstract}
+\keywords{Smartglasses, video conferencing, companion phone, network measurement, video adaptation}
+\maketitle
+
+\section{Introduction}
+Display-equipped smartglasses allow a user to share a first-person camera view while receiving video from a remote caller. This interaction involves more than the network connection between conferencing endpoints. A companion phone can receive camera video from the glasses, prepare a stream for the call, receive the remote video, and produce another stream for the glasses display. The resulting pipeline contains two communication links and several media-processing stages. Understanding only the phone's network throughput leaves much of this behavior unexplained.
+
+Prior work has characterized conferencing applications on conventional endpoints~\cite{chang2021see,macmillan2021performance} and examined multimodal applications on smartglasses~\cite{khalaf2026glasses}. These studies motivate a closer examination of the companion phone and the boundary between the network stream and the wearable stream. For example, a resolution reported by the network receiver does not necessarily describe the video encoded for the glasses. Similarly, a reduction in output frame rate may reflect either a changed encoder setting or fewer decoded input frames reaching that encoder. Measurements must distinguish these stages before interpreting their effect on the call.
+
+This project addresses three research questions:
+\begin{enumerate}
+\item \textbf{RQ1: What underlying protocols support smartglasses video conferencing?} We identify the network media transport, local video transport, and separate voice connection.
+\item \textbf{RQ2: What role does the companion phone play?} We examine the camera uplink and display downlink separately, using codec and frame statistics to identify processing between the two links.
+\item \textbf{RQ3: How does video adapt to changing conditions?} We examine local encoder-setting changes and compare video delivery before, during, and after controlled network restrictions.
+\end{enumerate}
+
+We answer these questions using our own packet captures and runtime measurements. The quantitative evaluation focuses on seven calls collected on November 14, 2026. The evidence combines packet structure with application and system runtime records. Our main findings are that the call spans distinct network and wearable transports, the phone performs codec conversion in both directions in the examined bidirectional session, and observed video production depends on both input delivery and local encoding settings. The report describes these behaviors at the level needed to understand and reproduce the measurement study.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.98\textwidth]{conceptual_pipeline.pdf}
+ \caption{Smartglasses conferencing pipeline and measurement points. Both the camera uplink and display downlink pass through the companion phone. The network path may be direct, including a local-network peer, or relayed. HCI snoop and local TCP observations cover different local transports.}
+ \Description{Three connected devices: smartglasses, companion phone, and remote caller. The local connection uses Bluetooth or Wi-Fi Direct; the call connection uses a direct or relayed network path. Measurement labels identify HCI/local TCP, phone runtime logs, and network PCAP.}
+ \label{fig:pipeline}
+\end{figure*}
+
+\section{Background and System Overview}
+\subsection{Two video directions through a companion phone}
+Figure~\ref{fig:pipeline} separates the system into a local wearable link and a network-facing call link. In the \emph{camera uplink}, the glasses provide video to the phone, which sends video toward the remote participant. In the \emph{display downlink}, the phone receives the remote participant's video and supplies a stream to the glasses. The same call can use both directions simultaneously.
+
+We use \emph{network-facing} instead of assuming that every call crosses the public Internet. Some captured calls communicate with a direct local-network peer, whereas others use a service relay. The local link connects the companion phone to the glasses and remains distinct from either network route. This distinction also matters when applying a restriction: limiting incoming traffic on the phone's infrastructure Wi-Fi interface is different from limiting the local glasses connection.
+
+\subsection{Media transport and video settings}
+RTP provides sequence numbers and media timestamps, while RTCP carries associated control and reporting information~\cite{rfc3550}. STUN supports NAT traversal and connectivity checks~\cite{rfc8489}; TURN provides a relayed transport when an endpoint uses a relay~\cite{rfc8656}. These roles are complementary. A single UDP flow can carry connectivity messages and media, so classifying the entire flow by port number would mix different functions.
+
+Video properties describe different stages of the pipeline. \emph{Codec} identifies the compression format, such as HEVC or AV1. \emph{Resolution} gives the dimensions of encoded or decoded frames. An \emph{encoder bitrate target} is a command, whereas measured bitrate is the number of bytes produced or received over time. A configured FPS limit is likewise different from the rate of frames actually decoded or encoded. We retain these distinctions throughout the evaluation. Resolution, FPS, and bitrate characterize delivered media and processing behavior; they do not by themselves provide a perceptual quality score.
+
+\section{Measurement Methodology}
+\subsection{Experimental setup and coverage}
+The setup uses Meta Ray-Ban Display glasses with an Android companion phone. Device records identify the captured handset as a Google Pixel 8a. The November 14 batch contains seven calls: five labeled with a 250~kbps restriction and two with a 100~kbps restriction. Messenger version 587.0.0.54.96 is verified for Runs 2--7. Run 1 occurred before the package-update timestamp retained in the later inventory, so we retain its measurements without assigning that verified version to its call. Meta AI version 298.0.0.28.160 is also verified for Runs 2--7; its recorded package update likewise follows Run 1.
+
+Each bandwidth trial has approximately one minute of baseline, one minute of restriction, and two minutes of recovery. We use the phone's recorded enable/disable events to locate these phases rather than assuming exact transitions from a laptop script. The restriction uses an ingress policer on the infrastructure interface, \texttt{wlan0}: excess traffic is dropped. It therefore combines a rate constraint with the delivery effects of policing, rather than emulating a slower lossless pipe. The local Wi-Fi Direct interface is separate from this configured restriction.
+
+All seven calls have runtime coverage over the scheduled phases. Six have corresponding network and captured-phone HCI coverage. Run 1's PCAP ends before the baseline, so it contributes to runtime comparisons but not phase-aligned packet analysis. Two folders reuse a session label; we distinguish them by folder and time as Runs 3 and 4. Original archives are preserved and overlapping diagnostic snapshots are deduplicated before analysis.
+
+\subsection{Complementary data sources}
+\paragraph{Network packet captures.}
+PCAPdroid records traffic on the Android phone and exports the PCAP over USB. These captures provide packet lengths, timestamps, visible RTP/RTCP headers, connectivity messages, and local TCP traffic when that traffic enters the capture path. PCAPdroid's non-root capture operates through Android's VPN service and a transport proxy~\cite{pcapdroid}. Thus its TCP records are application/proxy observations, not individual over-the-air Wi-Fi frames. We identify call traffic by endpoints, protocol structure, and runtime socket ownership before computing rates.
+
+\paragraph{Bluetooth HCI snoop.}
+Android Bluetooth logging records communication between the phone host and its Bluetooth controller~\cite{androidHci}. We reconstruct L2CAP units from HCI fragments and then interpret RFCOMM data and connection setup. This reveals the local protocol structure and direction of captured data. HCI timestamps describe that host/controller observation point, not the time at which the glasses display a frame. Multiple copies or overlapping rotations of a snoop log are not independent observations.
+
+\paragraph{Continuous logcat and bugreports.}
+Logcat provides timestamped application and system messages~\cite{androidLogcat}. In the measured application build, these include codec initialization, reported frame dimensions, cumulative frame counters, encoder-rate commands, and transport changes. Post-call bugreports retain device/app metadata, codec-instance summaries, and additional diagnostic history. We use these sources to establish media properties that cannot be read reliably from encrypted packet contents. Packet captures and runtime records therefore serve different, complementary purposes.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.98\textwidth]{conceptual_protocol.pdf}
+ \caption{Protocol framework recovered from our captures. Network media and feedback use RTP/RTCP over UDP. The local video/control stream uses either Bluetooth RFCOMM/L2CAP or TCP over Wi-Fi Direct. Voice has a separate Bluetooth hands-free path. STUN checks and TURN routing are shown separately from the media protocol layers.}
+ \Description{Three adjacent protocol stacks for the network call link, local Bluetooth video, and local Wi-Fi video, with a separate Bluetooth voice branch.}
+ \label{fig:protocol}
+\end{figure*}
+
+\subsection{Alignment and metric definitions}
+We align the sources on the captured phone's time axis and associate records with the same call, direction, and stream. Network RTP analysis is performed separately for each source identifier (SSRC), with sequence-number wraparound handled. We distinguish initially missing sequence positions, later repairs, and residual gaps. Local TCP sockets belonging to unrelated background transfers are not automatically counted as call video.
+
+Frame-rate aggregates use differences of cumulative decoder or encoder counters:
+\begin{equation}
+ F=\frac{N(t_2)-N(t_1)}{t_2-t_1}\quad\mathrm{frames/s}.
+\end{equation}
+We exclude resets and intervals crossing a phase boundary. Each phase average is the total frame increment divided by the total elapsed time of its valid intervals. This provides separate rates for network video decoded at the phone and video encoded for the glasses.
+
+The network-adaptation time series uses the receiver's reported video bitrate, converted from bits/s to Mbps, and its recent decoded-FPS statistic. These approximately 10-second snapshots differ from the counter-derived phase averages. The resolution plot holds the latest reported dimensions until the next observation; transitions can occur between samples. Local adaptation plots instead use actual encoder bitrate commands, configured dimensions, and FPS settings. This separation keeps observed delivery rates distinct from control settings. All empirical results in this report come from captured packets and runtime records.
+
+\section{Evaluation}
+\subsection{RQ1: Protocol structure}
+
+
+Figure~\ref{fig:protocol} summarizes the observed framework. On the network side, visible RTP headers identify media streams and provide sequence numbers and timestamps. RTCP records carry feedback, and the captures contain both STUN exchanges and relayed-media encapsulation. This supports a feedback-driven call transport with direct and relay routes. It does not require labeling the application with a particular congestion-control implementation.
+
+The local video path has a different structure. In the Bluetooth calls, reconstructing HCI fragments exposes L2CAP and RFCOMM data that carry application video/control records. During the scheduled phases, this path is observed in Runs 2, 4, 5, and 6. Runs 3 and 7 instead have application TCP streams associated with Wi-Fi Direct, supported by matching phone connection logs. The TCP and Bluetooth observations represent alternative local data transports rather than a change in the network-side RTP protocol.
+
+Voice must also be separated from local video. Hands-free feature and codec negotiation, together with synchronous Bluetooth connection setup, identifies a Bluetooth voice path. That connection remains present in the Wi-Fi Direct video calls. The HCI files reveal voice setup but do not provide voice payload suitable for a perceptual audio-quality measurement. The protocol result is therefore a map of transport roles: network media delivery, local video/control delivery, and local voice each have their own observable structure.
+
+\subsection{RQ2: Processing on the companion phone}
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.98\textwidth]{conceptual_processing.pdf}
+ \caption{Video processing in both directions of Run 7. The camera path uses HEVC input and AV1 network output; the display path uses AV1 network input and HEVC local output. Dimensions come from runtime codec records. Camera FPS is summarized over its stable decoder lifetime; network and display FPS use baseline counters. The two downlink FPS estimates use slightly different counter windows.}
+ \Description{Side-by-side camera uplink and display downlink diagrams, each showing input codec and resolution, a phone decode/resize/encode stage, and output codec and resolution.}
+ \label{fig:processing}
+\end{figure*}
+
+\paragraph{Camera uplink.}
+Run 7 provides a clear example of simultaneous camera and display video. The phone logs an active glasses-camera source and an HEVC decoder operating at $360\times640$. Its codec summary reports 4,242 decoded frames over 282.996 seconds, approximately 15~FPS. The phone initializes an AV1 encoder for the network stream at $720\times1280$. During the measured baseline, its network sender produces approximately 13.97~FPS. The codec and dimension changes in Figure~\ref{fig:processing}(a) establish a decode, resize, and re-encode path through the phone. A description based only on forwarding or repacketization would not account for the codec change.
+
+The larger network dimensions describe enlargement of the camera image, not additional scene detail captured by the glasses. They also explain why comparing packet byte counts alone cannot establish a compression ratio. The two sides use different codecs, image dimensions, and framing, and their rates must be measured over comparable intervals. A larger outgoing byte rate does not, by itself, contradict re-encoding on the phone.
+
+\paragraph{Display downlink.}
+For the opposite direction in the same call, runtime stream negotiation maps the received video to AV1, and baseline receive statistics report $720\times1280$. The local encoder is configured for HEVC at $184\times240$. The phone decodes 14.84~FPS and produces 14.85 locally encoded FPS in their corresponding baseline counter windows. Figure~\ref{fig:processing}(b) shows that the phone produces a separate, smaller stream for the glasses while maintaining approximately the same frame rate in this interval.
+
+These observations support independent encoding configurations on the two links. The resolution arriving at the phone should not be treated as the resolution sent to the glasses. They do not establish the exact crop, padding, or scaling filter applied to each image. The measured properties are codec, dimensions, and frame production; the processing stages follow from those properties and the active codec instances. This example characterizes the recorded configuration rather than a universal behavior of every app or smartglasses model.
+
+\subsection{RQ3: Adaptation and network changes}
+\paragraph{Local encoding settings change during a call.}
+Figure~\ref{fig:local-adaptation} shows a short Run 4 excerpt using actual encoder commands. The target bitrate changes from 147 to 176~kbps, subsequently reaches 200~kbps, and later falls to 100 and 85~kbps. The logged configuration briefly changes from $184\times240$ to $240\times320$, then returns to $184\times240$. A subsequent frame-rate command changes the setting from 15 to 7~FPS. These records show that local adaptation acts on bitrate as well as spatial and temporal settings.
+
+This excerpt occurs before the deliberate network restriction. We use it to demonstrate ordinary local adaptation during a call, not as a response attributed to that restriction. Runtime records link local feedback to rate selection, but the plotted series contains the commands applied to the encoder. This distinction avoids treating a tentative rate proposal as the stream's effective target. The report does not require recovering the controller's internal thresholds to establish that these settings change.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.98\textwidth]{runtime_local_adaptation.pdf}
+ \caption{Local adaptation in Run 4, 18:16:13--18:16:33. Aligned panels show the actual bitrate target, configured resolution, and FPS setting. The excerpt precedes the imposed bandwidth restriction. A target rate is an encoder command, not measured packet throughput.}
+ \Description{Three aligned time-series panels showing encoder bitrate changes, resolution changes, and a frame-rate setting change during a twenty-second excerpt.}
+ \label{fig:local-adaptation}
+\end{figure*}
+
+\paragraph{Network restrictions affect both input and output production.}
+Figure~\ref{fig:phase-fps} compares baseline, restricted, and recovery phases for each call. All seven runs have lower successfully decoded FPS under the restriction. For example, Run 2 changes from 23.64 to 8.06 and then 23.08~FPS, while Run 7 changes from 14.84 to 8.85 and then 14.91~FPS. The different baselines are meaningful: Runs 3 and 7 begin around 15~FPS, whereas the others begin around 23.6~FPS. We therefore show individual runs instead of pooling them into a single baseline.
+
+The phone's local frame production also falls during restriction. Run 7 changes from 14.85 to 8.00 and then 14.76 encoded FPS. Across all calls, restricted local output ranges from approximately 1.62 to 8.00~FPS. These measurements establish an effect on the stream produced for the glasses, while retaining the boundary that encoded frames are not directly observed display refreshes. Differences between the 100 and 250~kbps calls should not be interpreted as a controlled dose-response comparison because their initial modes and paths differ.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.98\textwidth]{runtime_phase_fps.pdf}
+ \caption{Per-run phase comparisons of frame production: network video decoded at the phone (left) and video encoded for the glasses (right). Each run retains its own baseline and cap label. Values come from valid cumulative-counter intervals wholly inside each phase. Run 1 contributes runtime measurements despite incomplete phase-aligned packet coverage.}
+ \Description{Two panels showing baseline, restricted, and recovery frame rates for seven runs, separately for the incoming decoder and local encoder.}
+ \label{fig:phase-fps}
+\end{figure*}
+
+\paragraph{Resolution changes and available frames are separate effects.}
+Figure~\ref{fig:run7} provides a time-series view of the 100~kbps Run 7. The received video rate decreases during restriction, and the reported incoming dimensions change from $720\times1280$ to smaller sizes including $180\times320$ and $134\times240$. After the restriction ends, the incoming dimensions return to $720\times1280$. Thus the observed response includes both smaller images and fewer successfully decoded frames.
+
+The local display encoder in this run retains its $184\times240$ configuration and 15~FPS limit during the scheduled phases, while its actual output FPS decreases. A lower observed output rate therefore need not mean that the local controller selected a lower FPS setting. The phone must first obtain usable decoded frames from the network stream. Reduced input availability can lower local production even when the local settings remain unchanged. Reading both streams and the configuration records is necessary to distinguish these cases.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.98\textwidth]{runtime_run7_network_adaptation.pdf}
+ \caption{Network input during Run 7's 100~kbps restriction. Shading marks the phone-recorded restricted phase. The panels retain their distinct meanings: receiver-reported video bitrate, latest reported incoming resolution, and reported decoded frame rate. Points are approximately 10-second runtime snapshots; resolution transitions can occur between observations. The interface policer drops excess traffic, so the restricted period includes delivery loss as well as a rate constraint.}
+ \Description{Aligned plots of received video bitrate, reported video resolution, and decoded frame rate over baseline, restriction, and recovery.}
+ \label{fig:run7}
+\end{figure*}
+
+\section{Related Work}
+\input{sections/related_work.tex}
+
+\section{Discussion}
+\subsection{Implications for measurement}
+Observing the companion phone is essential. A network-only study can characterize the call's incoming stream but cannot directly establish the codec and dimensions encoded for the glasses. Conversely, a local transport trace does not describe the remote stream's frame availability. The most useful combination is protocol-level packet analysis with codec and frame-counter observations at the phone. This combination also supports interpreting frame-rate changes without assigning every decrease to an encoder-control decision.
+
+The two video directions should be reported separately. The camera uplink in Run 7 enlarges and re-encodes video, while the display downlink generates a smaller stream using another codec. Aggregating bytes across these directions would obscure the phone's role. Future comparisons between devices and applications should record the input source, active codec, dimensions, local transport, and direction alongside throughput measurements.
+
+\subsection{Scope and next experiments}
+The current dataset is a small study of one captured companion-phone model, with several initial call modes and an app-version uncertainty for Run 1. It establishes concrete behaviors in the recorded calls rather than population-wide performance guarantees. The different route and mode choices also prevent attributing every cross-call difference to the configured bandwidth cap. A stronger comparison would repeat each condition with a controlled source video and unchanged device, app, and transport configuration.
+
+The current measurements characterize media settings and production rather than directly measuring perceived display quality. External camera-to-display timing and controlled reference videos would complement the traces with end-to-end delay and visual-quality measurements. Wi-Fi packet capture at an independent observation point would help separate application/proxy delivery from radio transmission. These additions can extend the present framework while preserving its separation of network delivery, phone processing, and local output.
+
+\section{Conclusion}
+Smartglasses video conferencing spans a network call link and a separate wearable link, joined by an actively processing companion phone. Our traces identify RTP/RTCP over UDP on the network side, Bluetooth RFCOMM or TCP over Wi-Fi Direct for local video/control, and a separate Bluetooth voice connection. Runtime evidence in a bidirectional call shows HEVC-to-AV1 conversion on the camera uplink and AV1-to-HEVC conversion on the display downlink. Local encoder commands change bitrate, resolution, and FPS settings, while controlled network restrictions reduce the frame supply and local frame production. These findings show why protocol, encoding state, and observed frame rates must be measured together to explain the behavior of smartglasses conferencing.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
