@@ -1,0 +1,204 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,array,amsmath,url,tikz,microtype}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{tables_gen.tex}
+\input{fig1_architecture.tex}
+\input{fig_policies.tex}
+\input{fig_insertion.tex}
+\hyphenation{Efficient-Det frame-work}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+\begin{document}
+\title{\fontsize{19}{23}\selectfont Preserving Brief Events on Ray-Ban Meta Display:\\A Comparison of Lightweight Frame Scheduling Policies}
+\author{\IEEEauthorblockN{Samay Salveru and Pranav Goriparthi}
+\IEEEauthorblockA{George Mason University\\
+CS 692: Mobile Immersive Computing\\
+Project supervisor: Tingting Yao}}
+\maketitle
+\thispagestyle{empty}\pagestyle{empty}
+
+\begin{abstract}
+A bottle enters the view of a smartglasses video stream for a moment while the paired phone is still busy with an earlier frame. The phone may process hundreds of frames and still skip the moment at which the bottle is recognisable. We built an instrumented Android pipeline for Ray-Ban Meta Display and followed each such sighting through three stages: whether a recognisable frame exists, whether the scheduler dispatches it, and whether the detector reports it in time. Three scheduling policies were compared on the same recorded glasses clips: keep-latest (P0), a bounded FIFO queue (P1) and change-triggered protection (P2). In 33 event-runs per policy (11 held-out events, three replays each), the policies processed frames at almost the same rate, about 3.3 frames/s, yet detected the bottle within one second in 6/33 (P0), 1/33 (P1) and 7/33 (P2) event-runs. A recognisable frame existed in the first second in only 21 of the 33. Paired event-level analysis shows P1 is late; the study did not establish a difference between P0 and P2 (+0.03, 95\% interval $-0.12$ to $+0.21$). Following the sighting through these stages explains each miss, which an average frame rate cannot show.
+\end{abstract}
+
+\begin{IEEEkeywords}
+smart glasses, frame scheduling, on-device object detection, deadline-aware recognition, replay-based evaluation
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+Picture a smartglasses video call in which a bottle drifts into view for a second or two. The glasses stream roughly 24 frames per second to a phone, but the phone's object detector runs far more slowly: in our recorded replays a single inference took about 240~ms (the median in 130 of 144 runs was 239~ms), so about three frames per second were analysed, and in live sessions about ten. Most frames are never analysed, and a scheduler decides which ones are. A system can therefore process many frames and still skip the one moment at which the bottle is recognisable. The summary statistic that engineers usually watch, the processed frame rate, does not say whether that happened.
+
+This paper follows the moment itself. For each annotated appearance of a bottle in recorded glasses video, our experiment asks three questions in order: \emph{frame availability}, did any frame that arrived in the first second after the bottle appeared show the bottle in a way the detector can recognise; \emph{scheduler dispatch}, did the scheduling policy send such a frame to the detector; and \emph{detection}, did the detector report the bottle, and was the result back within one second. We call one replay of one appearance under one policy an \emph{event-run}. Counting event-runs by the last stage they reach separates a scheduler failure from a detector limit and from a late result, and it reveals what a processed frame rate cannot: here the three policies processed frames at almost the same rate (about 3.3 frames/s) while detecting the bottle within the deadline in 6, 1 and 7 of 33 event-runs.
+
+\textbf{Contributions.} (1) An instrumented, memory-bounded Android pipeline for Ray-Ban Meta Display with three interchangeable scheduling policies, a per-frame ledger and a replay tool that re-feeds recorded compressed streams at their original timing. (2) A stage-by-stage method that combines the ledger with an offline reference, the same detector run on every decoded frame, to classify every event-run. (3) A held-out measurement on 24 recorded glasses clips with a paired, event-level analysis that states how strongly the policy differences can be described. (4) Controlled brief events, made by inserting pictures into bottle-free footage, that probe durations the natural clips lack.
+
+\textbf{Findings.} In the first second after a bottle appeared, P0, P1 and P2 produced a correct detection in 6/33, 1/33 and 7/33 event-runs (Table~\ref{tab:main}). In 12 of the 33 event-runs per policy no frame in the first second was recognisable, so no scheduler could have met the deadline. P1's three-slot queue made results late rather than absent. The study did not establish a difference between P0 and P2 on the 11 events.
+
+%=====================================================================
+\section{Related Work}
+Continuous recognition on a phone is usually framed as a choice of which frames deserve costly work. Glimpse keeps a cache of recent frames on the device and chooses trigger frames to send to a server so that recognition keeps up despite network delay~\cite{glimpse}. Reducto filters frames on the camera with cheap low-level features before analytics run~\cite{reducto}, and NoScope places a difference detector in front of an expensive network so that unchanged frames are skipped~\cite{noscope}. These systems are judged mainly by accuracy against the work or bandwidth saved. Our setting has a single local detector, a hardware decoder that can discard frames, a small memory budget, and an object that may be in view for under two seconds, so the quantity of interest is narrower: whether the first frame that the detector could recognise is selected and answered before a deadline. In the sources we reviewed we did not find a measurement that follows individual frames of a short event from the decoder to the detector under several scheduling policies; the contribution here is that measurement and the method behind it, not a new filtering algorithm.
+
+%=====================================================================
+\section{System}
+\begin{figure*}[t]
+\centering
+\archfigure
+\caption{Path of a frame through the Android app: the toolkit callback, a bounded access-unit queue, hardware HEVC decoding, an \texttt{ImageReader}, an owned-frame pool, the scheduler, one detector worker, and the ledger and display coroutines. Frames can be lost before the scheduler (queue overflow, an older image replaced, an empty pool); every frame offered to the scheduler gets a ledger row with its action and timestamps.}
+\label{fig:arch}
+\end{figure*}
+The app extends Meta's Camera Access sample and uses the Wearables Device Access Toolkit 1.0.0~\cite{metarepo,metadisplay} on a Pixel 10a. The toolkit delivers compressed HEVC access units; the app requests a medium-quality stream at 24 frames per second and decodes it with Android's \texttt{MediaCodec} on the hardware decoder, rendering into an \texttt{ImageReader} with three buffers~\cite{mediacodec,imagereader}. The ImageReader is read with \texttt{acquireLatestImage}, which by design discards older queued images, so a decoded frame can disappear before the app copies it~\cite{imagereader}. Copied frames are owned by the app and drawn from a fixed pool; owned pixel memory is capped at eight images or 32~MiB.
+
+The detector is the MediaPipe object detector with EfficientDet-Lite0~\cite{mediapipe,efficientdet}, in synchronous image mode on the CPU, with the class fixed to \texttt{bottle} and a score threshold of 0.5. One worker thread runs at most one inference at a time. A result is written to a ledger and, if a bottle is reported, a short card request is sent to the glasses at most once per second. Logging, dispatch and buffer release happen outside the scheduler's lock, and unit tests check that every owned image is returned exactly once.
+
+Before the status report in week 3, a software HEVC decoder lost 627 of 2,430 inputs in a 114~s glasses run and the hardware decoder produced 4,674 outputs from 4,675 inputs in 201~s, so the hardware decoder is the default. Replaying one recorded 241-frame clip twice delivered 228 and 234 frames to the scheduler, so identical compressed input does not give identical frames; this is why the evaluation relies on per-frame logs and repeated runs.
+
+%=====================================================================
+\section{Scheduling Policies}
+\begin{figure*}[t]
+\centering
+\policiesfigure
+\caption{What each policy does when a new frame arrives while the detector is busy.}
+\label{fig:policies}
+\end{figure*}
+All three policies implement one interface and share the camera, decoder, pool, detector, ledger and display path. If the detector is idle, a new frame is dispatched at once; the policies differ only when it is busy (Fig.~\ref{fig:policies}).
+
+\emph{P0, keep-latest.} One pending slot; a new frame replaces it, and the replaced frame is released and logged as \texttt{latest\_replaced}.
+
+\emph{P1, bounded FIFO.} Three pending slots in arrival order; a new frame is dropped when the queue is full (\texttt{queue\_full}); the oldest frame is dispatched first.
+
+\emph{P2, change-triggered protection.} The luma plane is reduced to a 96$\times$72 thumbnail and a change score $c$ between 0 and 1 is the mean absolute difference from the previous thumbnail divided by 255. A frame with $c>\theta$ (strictly) takes the protected slot if it is free and stays there until dispatched; every other frame replaces the latest-frame fallback slot (\texttt{fallback\_replaced}). When both slots are full, dispatch alternates, protected first. The experimental threshold is $\theta=0.003121$, the 70th percentile of 6,052 scored development frames; the 85th and 95th percentiles (0.006204 and 0.017834) were the other candidates, and the value was frozen on development clips before any held-out run. The saved run records support its use: all 48 P2 rows of the held-out per-run table carry the threshold 0.003121 (the same holds for the other replay sets and the live P2 sessions), and the per-run verification record compares every P2 run with the frozen value. The score measures pixel change, not meaning, so a head turn or a lighting change can also fill the protected slot.
+
+%=====================================================================
+\section{Experimental Method}
+\subsection{Recordings and the 24 clips versus 33 event-runs}
+The app recorded 24 clips of about 30~s from the glasses (17,139 frames, 504$\times$896, about 24 frames/s) in three sessions with one wearer, one bottle and one room. Sixteen clips contain one appearance of the bottle and eight are negative controls with a hand movement or a lighting change. Session S2 (8 clips: 5 events and 3 negative clips) was used for development and the other two sessions (16 clips: 11 events and 5 negative clips) were held out. Annotators marked the first and last frame in which any part of the bottle is visible, to within about one frame. The filming script asked for appearances of 0.5~s and 1.5~s, but the annotated visibility of the 11 held-out events lasted 1.67 to 5.95~s; the cue classes are kept as labels and the annotated durations as the facts.
+
+Every policy was replayed on the same held-out clips, three times each: $16\times3\times3=144$ runs. The 11 clips with an event give $11\times3=33$ \emph{event-runs per policy} (99 over the three policies); the five negative clips give 45 runs used to count false reports. The 33 event-runs per policy are therefore repeats of the same 11 recordings, not 33 independent events, and we treat them as repeated observations of the same clips.
+
+\subsection{Replay and the offline reference}
+The recorder stores compressed access units with their callback offsets. The replay tool feeds them into the same callback at the recorded timing and builds a fresh pipeline for every run, so repeats receive identical compressed input but not identical decoded frames. An \emph{offline reference} decodes every frame of each clip and applies the same model, threshold and conversion to each frame with no scheduling. A frame is \emph{recognisable} if the reference reports the bottle in it and it arrives within one second after the first frame labelled as showing the bottle.
+
+\subsection{Stages, definitions and analysis}
+For each event-run, the timing origin is the replay arrival of the first labelled event frame. The deadline is one second. An event-run is \emph{detected within 1~s} if the first correct detection, on a frame of the event, has its result within one second of the origin. Each event-run is assigned the last stage it reaches: (i) no recognisable frame in the first second; (ii) a recognisable frame existed but none was dispatched; (iii) a recognisable frame was dispatched but the correct result arrived after the deadline; (iv) detected within 1~s. A fifth outcome, a recognisable frame dispatched but not reported by the detector at run time, is also defined so that a skipped frame can be told apart from a selected frame the detector missed.
+
+For comparison across policies we average the three repeats within each event and treat the event as the unit. Differences use a bootstrap interval over events (20,000 resamples, seed 692) and an exact sign test. Runs were shuffled with seed 692 on one Pixel 10a with a fixed detector, class, score threshold and stream settings.
+
+%=====================================================================
+\section{Results}
+\subsection{Main finding}
+\begin{table*}[t]
+\caption{Main finding: correct bottle detection within one second of the first event frame, by policy. Every policy was replayed on the same 11 held-out event clips, three times each, so the denominator is 33 event-runs per policy. Paired differences are in the fraction of repeats detected within 1~s, averaged within the 11 events.}
+\label{tab:main}
+\centering\small
+\tablemain
+\end{table*}
+Table~\ref{tab:main} gives the main finding. P0, P1 and P2 produced a correct detection within one second in 6/33, 1/33 and 7/33 event-runs, and a correct detection at some time in 26/33, 26/33 and 24/33. The paired event-level analysis decides how far these differences can be described. P0 and P2 differ by $+0.03$ with an interval that spans zero ($-0.12$ to $+0.21$): two events favour P2, two favour P0 and seven tie. P1 is below P0 on four events and above it on none, with an interval that excludes zero ($-0.30$ to $-0.03$); P2 is above P1 on five events and below it on none ($+0.18$, interval $+0.06$ to $+0.30$, sign-test $p=0.0625$). With 11 events and so few events that differ, the exact sign test cannot reach conventional significance, and the repeats of one policy vary as much as the policies do (the share of events detected within 1~s by repeat was 0.27, 0.09 and 0.18 for P0 and 0.27, 0.36 and 0.00 for P2). We therefore describe P1 as consistently later than P0 and P2 on these events. The study did not establish a difference between P0 and P2, and we do not rank them.
+
+\subsection{Following the moment: where each event-run ended}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_stages.pdf}
+\caption{(a) The last stage reached by each of the 33 event-runs per policy. (b) Event-runs in which the first inference that started after the event began used a frame captured before the event; the number in each bar is the median age of that frame when its inference started.}
+\label{fig:stages}
+\end{figure*}
+\begin{table}[t]
+\caption{Stage-by-stage counts (event-runs).}
+\label{tab:stages}
+\centering\footnotesize
+\tablestages
+\end{table}
+Fig.~\ref{fig:stages}(a) and Table~\ref{tab:stages} follow the moment through the stages. A recognisable frame arrived in the first second in 21 of the 33 event-runs of every policy (7 of the 11 events); in the other 12 event-runs (four events) no scheduler could have met the deadline. A recognisable frame was dispatched in 13, 14 and 15 event-runs of P0, P1 and P2, and the result was within one second in 6 of 13, 1 of 14 and 7 of 15. Selection misses were close across the policies (8, 7 and 6 event-runs); the large gap is at the last stage, where P1 turns one of its 14 dispatches into a timely result. The ledger shows why: the first inference that started after the event began worked on a frame captured before the event in 20, 33 and 28 of the 33 event-runs, and that frame was a median 147, 1,039 and 215~ms old (Fig.~\ref{fig:stages}(b)). This records what was served and does not by itself show that it caused each miss. The classifier assigned no event-run (0 of the 99 classified) to the outcome ``recognisable frame dispatched but not reported by the detector''. This is a count of event-runs assigned to an outcome, not a count of detector opportunities, and it applies to the held-out clips and the first-second window.
+
+\subsection{What frame rate alone hides}
+Table~\ref{tab:frames} shows the frame accounting. Across 48 runs per policy the replay delivered 32,595 compressed frames; the policies processed 4,750, 5,142 and 5,140 of them, a median of 3.31, 3.39 and 3.33 frames/s. By this measure P1 looks best, yet it is the policy that detected the bottle within the deadline least often. The difference is the age of the work: the median queue wait was 24.3, 874.2 and 36.4~ms, and the first post-onset inference of P1 used a pre-event frame in every event-run. Most frames are removed by the scheduling decision (replaced or dropped: 27,264, 26,906 and 26,549), but 581, 547 and 906 frames never reached the scheduler. All policies stayed inside the eight-image and 32~MiB budget (peak 6.95, 8.70 and 7.83~MiB).
+\begin{table}[t]
+\caption{Frame accounting, 48 held-out runs per policy. $^\dagger$Reported in the saved run summary.}
+\label{tab:frames}
+\centering\footnotesize
+\tableframes
+\end{table}
+
+\subsection{Inference speed during the held-out run}
+The detector's speed was not constant. In 130 of the 144 runs inference stayed slow (median per-run inference time 239~ms); in the other 14 runs the median was 116~ms. Detected within 1~s in slow-state event-runs: 6/31, 0/28 and 4/27 for P0, P1 and P2; in fast-state runs: 0/2, 1/5 and 3/6. Three of P2's seven timely event-runs came from the fast episode. A replay that enforced a common 1,000~ms spacing between inference starts did not remove this effect: on 22 event-runs per policy, detection within 1~s was 1, 0 and 0, and at any time 8, 8 and 6.
+
+\subsection{Controlled brief events}
+\begin{figure}[t]
+\centering
+\insertionfigure
+\caption{Construction of the controlled events: a picture replaces 6, 12, 24 or 36 frames of bottle-free 24 frames/s footage, as a full-frame replacement or a pasted composite, with bottle-free and re-encode-only controls.}
+\label{fig:insert}
+\end{figure}
+Because the natural events lasted at least 1.67~s, a picture replaced 6, 12, 24 or 36 consecutive frames (0.25, 0.5, 1.0, 1.5~s) of three bottle-free development segments (Fig.~\ref{fig:insert}). Each picture set gave 51 clips and 459 replays; one set used stand-in stills, which are frames of an existing development recording and not photographs, and the other used the team's own photographs (Appendix B). With full-frame replacements of 1.0 and 1.5~s, P0 and P2 produced a correct detection within one second in all nine event-runs per condition in both sets and P1 in none. At 0.25 and 0.5~s with stand-in stills, P0 was timely in 15 of 18 event-runs and P2 in 10 of 18; with the photographs, 17 and 14. Composites of the photographs were mostly not recognised by this detector (at most two detections at any time per condition). In the stand-in set, bottle-free control edits admitted the same number of frames to P2's protected slot as bottle edits (12 and 12 for full-frame, 36 and 35 for composite), so the change score responds to the edit, not to the bottle. These constructed events are scene cuts and pasted rectangles, not natural appearances.
+
+\subsection{Live sessions}
+Nine two-minute live sessions (three per policy) ran on the glasses and the phone. Each was checked from the phone's own logs with nine pass/fail checks on the app's frame ledger and on the logged card requests and errors: ledger rows present, the intended policy on every row, unique frame identifiers, all rows finalised, dispatch times set, timestamps in order, queue depth within the policy's capacity, every logged card request matching a processed frame in which the bottle was detected, and no display error logged. All nine checks passed in all nine sessions, with 2,873 to 3,010 frames and a median inference of 82.0 to 83.3~ms per session. The phone's log retained only the last 30 to 97 seconds of each session, so card-request counts are lower bounds. The checks cover phone-side requests and logged errors only; whether the card was visible on the glasses, and how long it took to appear, were outside these measurements.
+
+%=====================================================================
+\section{Discussion}
+\emph{Measure the stages, not only the rate.} A processed frame rate near 3.3 frames/s described all three policies equally, while the stage counts separated them: the policies differ in how old the work is when the sighting begins and in whether a recognisable frame survives until the detector is free. A system designer can use the same stage counts to decide where to invest: in 12 of 33 event-runs the detector, not the scheduler, was the limit, and no policy could fix that.
+
+\emph{Freshness and preservation are different goals.} P1 preserves history and still returns results late; P0 returns fresh results and can lose the frames of a short event; P2 tries to keep a changed frame and a fresh one, but its change score also responds to head motion and to picture edits. The data do not show P2 to be better than P0; they show that P1's queue delays results.
+
+\emph{Constructed events probe mechanisms, not prevalence.} Controlled insertions test duration and onset exactly and show that the P2 trigger reacts to edits; they say little about how often natural brief events are caught.
+
+%=====================================================================
+\section{Limitations and Future Work}
+The natural evaluation has 11 distinct events from two recording sessions, one wearer, one bottle, one room and one phone; repeats are not independent, and the session effects cannot be separated. Natural appearances lasted 1.67 to 5.95~s, so sub-second behaviour rests on constructed insertions. Detector speed switched between two states during the held-out run. Only one object class and one detector were tested, and no energy or thermal measurements were made. The recordings show the wearer's surroundings and are not publicly available; the annotations, the clip inventory with hashes and all result tables used here are provided with the code. Future work includes natural sub-second events across more wearers and rooms, other objects and detectors, a trigger that uses more than pixel change, controlled device state with balanced policy order, and a study of how useful results of different ages are to a wearer.
+
+%=====================================================================
+\section{Conclusion}
+We followed brief bottle sightings in smartglasses video through frame availability, scheduler dispatch and detection. On 11 held-out events (33 event-runs per policy), the policies processed frames at almost the same rate yet detected the bottle within one second in 6/33 (P0), 1/33 (P1) and 7/33 (P2) event-runs. A recognisable frame existed in the first second in only 21 of 33, and P1's queue turned dispatched frames into late results. The paired analysis supports calling P1 later than P0 and P2; the study did not establish a difference between P0 and P2. The contribution is the instrumented pipeline, the stage-by-stage method with an offline reference, and a measurement that explains each miss, which a processed frame rate alone cannot do.
+
+\section*{Acknowledgment}
+We thank Tingting Yao for supervising the project and for feedback on the evaluation.
+
+\begin{thebibliography}{10}\small
+\bibitem{glimpse} T. Y.-H. Chen, L. Ravindranath, S. Deng, P. Bahl, and H. Balakrishnan, ``Glimpse: Continuous, real-time object recognition on mobile devices,'' in \emph{Proc. ACM SenSys}, 2015, doi:10.1145/2809695.2809711.
+\bibitem{reducto} Y. Li, A. Padmanabhan, P. Zhao, Y. Wang, G. H. Xu, and R. Netravali, ``Reducto: On-camera filtering for resource-efficient real-time video analytics,'' in \emph{Proc. ACM SIGCOMM}, 2020, pp. 359--376.
+\bibitem{noscope} D. Kang, J. Emmons, F. Abuzaid, P. Bailis, and M. Zaharia, ``NoScope: Optimizing neural network queries over video at scale,'' \emph{Proc. VLDB Endow.}, 2017, doi:10.14778/3137628.3137664.
+\bibitem{efficientdet} M. Tan, R. Pang, and Q. V. Le, ``EfficientDet: Scalable and efficient object detection,'' in \emph{Proc. IEEE/CVF CVPR}, 2020, pp. 10781--10790.
+\bibitem{mediapipe} Google, ``Object detection guide for Android (MediaPipe Tasks),'' \url{https://developers.google.com/edge/mediapipe/solutions/vision/object_detector/android}.
+\bibitem{metarepo} Meta, ``Wearables Device Access Toolkit for Android,'' \url{https://github.com/facebook/meta-wearables-dat-android}.
+\bibitem{metadisplay} Meta, ``Integrate Display capability into your Android app,'' \url{https://wearables.developer.meta.com/docs/develop/dat/display-android/}.
+\bibitem{mediacodec} Android Developers, ``MediaCodec,'' \url{https://developer.android.com/reference/android/media/MediaCodec}.
+\bibitem{imagereader} Android Developers, ``ImageReader,'' \url{https://developer.android.com/reference/android/media/ImageReader}.
+\end{thebibliography}
+
+%=====================================================================
+\appendices
+\section{Paired Per-Event Results and Definitions}
+Table~\ref{tab:paired} lists the 11 held-out events in clip order. Each count is the number of the event's three repeats with a correct detection within one second or at any time. The last column is the number of frames in the first second that the offline reference recognises; zero means the detector had nothing to recognise in that window.
+\begin{table*}[t]
+\caption{Held-out events: repeats (of three) detected within one second and at any time, with the reference count for the first second.}
+\label{tab:paired}
+\centering\small
+\tablepaired
+\end{table*}
+\emph{Event:} the interval from the first to the last frame with any visible part of the bottle. \emph{Event-run:} one replay of one event under one policy. \emph{Detected within 1~s:} first correct detection on an event frame with its result within 1,000~ms of the first event frame's replay arrival. \emph{Queue wait:} dispatch time minus the time the frame reached the scheduler. \emph{Percentiles:} nearest-rank.
+
+\section{Controlled Insertion Results}
+Table~\ref{tab:insert} gives, for each policy, event-runs detected within one second and at any time (written within-1-s/any-time), out of nine per cell (three base videos, three repeats). Bottle-free controls and re-encode clips gave no false reports in 81 negative-clip runs per policy and set.
+\begin{table}[t]
+\caption{Insertion results by picture set, mode and duration.}
+\label{tab:insert}
+\centering\footnotesize
+\tableinsert
+\end{table}
+
+\section{Saved Outputs Behind the Reported Results}
+\raggedright
+All numbers in this paper come from saved result files in the project repository (commit e7bc665).
+\emph{Table~\ref{tab:main}}: \path{docs/week6-data/test/per_event.csv}, \path{docs/week7-data/paired_stats_week6.json}.
+\emph{Table~\ref{tab:stages}, Fig.~\ref{fig:stages}}: \path{docs/week7-data/failure_analysis/failure_classification.csv}, \path{docs/week7-data/stale_at_onset.json}.
+\emph{Table~\ref{tab:frames}}: \path{per_run.csv} and \path{summary.csv} in \path{docs/week6-data/test/}.
+\emph{Appendix A}: \path{docs/week7-data/paired_clip/per_event_paired.csv}.
+\emph{Appendix B}: \path{pilot_analysis/by_condition.csv} of both picture sets under \path{docs/week7-data/}.
+Slow and fast inference state: \path{docs/week7-data/run_compute_state_week6.json}. Live sessions: \path{docs/week7-data/live/}.
+The clip inventory, annotations and split are in \path{docs/week6-data/} and \path{docs/week5-data/}. Table~\ref{tab:main} can be reproduced from these files with the command \path{python3 tools/final/reproduce_main_table.py} in the project package.
+\end{document}
