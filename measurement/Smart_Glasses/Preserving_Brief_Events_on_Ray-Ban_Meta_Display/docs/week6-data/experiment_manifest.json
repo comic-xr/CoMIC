@@ -1,0 +1,96 @@
+{
+ "experiment": "Week 6 held-out comparison P0 / P1 / P2",
+ "frozen_at": "2026-11-03T17:06:38-05:00",
+ "git_commit": "db36b96",
+ "git_tree_clean": true,
+ "p2_threshold": 0.003121,
+ "p2_threshold_candidate": "p70",
+ "p2_threshold_source": "docs/week5-data/frozen_settings.json (Week 5, development clips only). Case B of the Week 6 rule: no documented supervisor approval of the proposed P95 (0.017834) before the held-out evaluation, so the pre-existing frozen P70 value is the primary setting.",
+ "policies": {
+  "P0": "keep latest, 1 pending slot (latest_replaced)",
+  "P1": "FIFO, 3 pending slots, drop the new arrival when full (queue_full)",
+  "P2": "protected slot (change > threshold, strict) + latest fallback slot, alternate when both"
+ },
+ "change_score": "mean |gray_t - gray_t-1| / 255 over 96x72 luma thumbnails of consecutive delivered frames",
+ "detector": {
+  "model_file": "efficientdet_lite0.tflite",
+  "model_sha256": "0720bf247bd76e6594ea28fa9c6f7c5242be774818997dbbeffc4da460c723bb",
+  "framework": "MediaPipe Tasks ObjectDetector",
+  "running_mode": "IMAGE",
+  "class": "bottle",
+  "score_threshold": 0.5,
+  "delegate": "CPU (XNNPACK)",
+  "workers": 1
+ },
+ "memory_caps": "8 app-owned images / 32 MiB pixels (PixelBudget)",
+ "dataset": {
+  "clips": 24,
+  "sha256_of_clip_hashes": "51635d323ca919c43498a899cc2ad6f247d9d035d1315b7398791cb288ceeca2",
+  "inventory": "docs/week6-data/dataset_inventory.csv"
+ },
+ "split": {
+  "seed": 692,
+  "development": [
+   "live-1793249525029",
+   "live-1793249647592",
+   "live-1793313289553",
+   "live-1793313382488",
+   "live-1793313482775",
+   "live-1793313733313",
+   "live-1793313873475",
+   "live-1793313974103"
+  ],
+  "test": [
+   "live-1793251332461",
+   "live-1793251471408",
+   "live-1793251579538",
+   "live-1793251760849",
+   "live-1793251969317",
+   "live-1793252077256",
+   "live-1793248730999",
+   "live-1793249103018",
+   "live-1793315383314",
+   "live-1793315581044",
+   "live-1793315787325",
+   "live-1793316519085",
+   "live-1793316666124",
+   "live-1793316828518",
+   "live-1793316968101",
+   "live-1793317092711"
+  ],
+  "test_sessions": [
+   "S1",
+   "S3"
+  ],
+  "dev_sessions": [
+   "S2"
+  ]
+ },
+ "annotations": {
+  "file": "docs/week6-data/annotations_frame_exact.csv",
+  "sha256": "f842ec15610c39d349931bcd48b7e58204c77dd6c89d0d8c4bc5e3e289f33fa5",
+  "version": "frame-exact (Week 5 recheck, first/last frame with any part of the bottle visible, +-1 frame); the earlier every-2nd-frame labels stay in docs/week5-data/annotations.csv"
+ },
+ "replay": {
+  "driver": "Week5ReplayTest mode=replay (ClipReplayRunner, recorded callback timing, speed 1.0)",
+  "fresh_pipeline_per_run": true,
+  "repeats_test": 3,
+  "repeats_dev": 1,
+  "run_order": "shuffled, seed 692",
+  "resume": "runs with stats.json are kept; partial runs are deleted and rerun"
+ },
+ "metrics": {
+  "definitions": "tools/week5/event_metrics.py (unchanged) + tools/week6/week6_metrics.py",
+  "deadline_s": 1.0,
+  "deadline_rule": "first correct result_ns <= replay arrival of the first event frame + 1 s",
+  "false_report_grouping_s": 0.5,
+  "percentiles": "nearest rank"
+ },
+ "device": {
+  "model": "Pixel 10a",
+  "android": "16",
+  "build": "CP1A.260305.018",
+  "app_last_update": "2026-11-03 16:51:32",
+  "phone_p2_threshold_file": "0.003121"
+ }
+}

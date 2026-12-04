@@ -1,0 +1,41 @@
+{
+ "clip_id": "ins-974103-full_frame-control-36f",
+ "dataset": "w7_insertion_photo_v1",
+ "base_clip": "live-1793313974103",
+ "base_first_record": 150,
+ "base_record_count": 150,
+ "base_frames_rbf_sha256": "5667f81150b2bb755e609afd3cbbfe433e4ff0ff38eca0641dcb6b36800e9a56",
+ "timing": "regular_24fps",
+ "mode": "full_frame",
+ "content": "control",
+ "replaced_frames": 36,
+ "start_idx": 60,
+ "end_idx": 95,
+ "start_pts_us": 1404533555,
+ "end_pts_us": 1405991733,
+ "interval_ms": 1500.0,
+ "frames_total": 150,
+ "source": {
+  "image": "/Users/pranav/Downloads/week7_work/photos/control4_aligned.png",
+  "box": [
+   208,
+   350,
+   296,
+   580
+  ],
+  "why": "same scene without the bottle, same box Control shifted by (15.6, 46.7) px (ECC translation, score 0.994) to line up with the bottle photograph; nothing else changed.",
+  "source_sha256": "ffd0829d31f655d521faae4663d426ba3ea7099b04a4be252fc8be31d62ff002",
+  "origin": "user-supplied photograph",
+  "fit": "cover-crop to 504x896"
+ },
+ "composite_feather_px": null,
+ "encoder": {
+  "codec": "libx265",
+  "crf": "16",
+  "preset": "fast",
+  "x265_params": "keyint=48:min-keyint=48:scenecut=0:bframes=0:repeat-headers=1:log-level=error",
+  "ffmpeg": "ffmpeg version 8.1 Copyright (c) 2000-2026 the FFmpeg developers"
+ },
+ "output_frames_rbf_sha256": "e899e3f3117106124ace094dfca81988c258b2389e5de7e240f3aabc0c9aaa15",
+ "built_at_commit": "11e3a4c"
+}

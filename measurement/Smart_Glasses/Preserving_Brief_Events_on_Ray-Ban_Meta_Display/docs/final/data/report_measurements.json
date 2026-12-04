@@ -1,0 +1,507 @@
+{
+ "feature_cost_heldout_p2": {
+  "frames": 31689,
+  "feature_cpu_ms_median": 5.753,
+  "feature_cpu_ms_p90": 6.639,
+  "feature_wall_ms_median": 6.493,
+  "admission_under_lock_ms_median": 0.069,
+  "admission_under_lock_ms_p90": 0.186,
+  "by_compute_state_cpu_ms_median": {
+   "slow": 6.41,
+   "fast": 3.267
+  },
+  "by_frame_size_cpu_ms_median": {
+   "504x896": {
+    "frames": 30861,
+    "ms": 5.837
+   },
+   "360x640": {
+    "frames": 828,
+    "ms": 3.691
+   }
+  },
+  "first_50_frames_vs_later_cpu_ms_median": [
+   6.118,
+   5.733
+  ],
+  "isolated_benchmark_wall_ms_504x896": 0.834,
+  "note": "Isolated benchmark = ChangeScoreDeviceTest (synthetic frames, tight loop, wall time); replay values are per-frame thread CPU time during replay."
+ },
+ "ingress_loss_by_dataset": [
+  {
+   "dataset": "week5/calib_dev",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 72,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 19.5,
+   "lost_pct": 2.49
+  },
+  {
+   "dataset": "week5/score_dev",
+   "policy": "P0",
+   "score_on_decoder_thread": true,
+   "runs": 8,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 26.8,
+   "lost_pct": 3.41
+  },
+  {
+   "dataset": "week6/week6_dev",
+   "policy": "P0",
+   "score_on_decoder_thread": false,
+   "runs": 8,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 13.1,
+   "lost_pct": 1.67
+  },
+  {
+   "dataset": "week6/week6_dev",
+   "policy": "P1",
+   "score_on_decoder_thread": false,
+   "runs": 8,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 14.5,
+   "lost_pct": 1.85
+  },
+  {
+   "dataset": "week6/week6_dev",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 8,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 26.8,
+   "lost_pct": 3.41
+  },
+  {
+   "dataset": "week6/week6_test",
+   "policy": "P0",
+   "score_on_decoder_thread": false,
+   "runs": 48,
+   "delivered_per_run": 679.1,
+   "lost_per_run": 12.1,
+   "lost_pct": 1.78
+  },
+  {
+   "dataset": "week6/week6_test",
+   "policy": "P1",
+   "score_on_decoder_thread": false,
+   "runs": 48,
+   "delivered_per_run": 679.1,
+   "lost_per_run": 11.4,
+   "lost_pct": 1.68
+  },
+  {
+   "dataset": "week6/week6_test",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 48,
+   "delivered_per_run": 679.1,
+   "lost_per_run": 18.9,
+   "lost_pct": 2.78
+  },
+  {
+   "dataset": "week7/week7_cap1000_dev",
+   "policy": "P0",
+   "score_on_decoder_thread": false,
+   "runs": 8,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 12.4,
+   "lost_pct": 1.58
+  },
+  {
+   "dataset": "week7/week7_cap1000_dev",
+   "policy": "P1",
+   "score_on_decoder_thread": false,
+   "runs": 8,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 9.9,
+   "lost_pct": 1.26
+  },
+  {
+   "dataset": "week7/week7_cap1000_dev",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 8,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 18.9,
+   "lost_pct": 2.41
+  },
+  {
+   "dataset": "week7/week7_cap1000_test",
+   "policy": "P0",
+   "score_on_decoder_thread": false,
+   "runs": 32,
+   "delivered_per_run": 679.1,
+   "lost_per_run": 10.0,
+   "lost_pct": 1.48
+  },
+  {
+   "dataset": "week7/week7_cap1000_test",
+   "policy": "P1",
+   "score_on_decoder_thread": false,
+   "runs": 32,
+   "delivered_per_run": 679.1,
+   "lost_per_run": 10.3,
+   "lost_pct": 1.52
+  },
+  {
+   "dataset": "week7/week7_cap1000_test",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 32,
+   "delivered_per_run": 679.1,
+   "lost_per_run": 15.4,
+   "lost_pct": 2.27
+  },
+  {
+   "dataset": "week7/week7_insertion_pilot",
+   "policy": "P0",
+   "score_on_decoder_thread": false,
+   "runs": 153,
+   "delivered_per_run": 150.0,
+   "lost_per_run": 0.8,
+   "lost_pct": 0.53
+  },
+  {
+   "dataset": "week7/week7_insertion_pilot",
+   "policy": "P1",
+   "score_on_decoder_thread": false,
+   "runs": 153,
+   "delivered_per_run": 150.0,
+   "lost_per_run": 0.8,
+   "lost_pct": 0.56
+  },
+  {
+   "dataset": "week7/week7_insertion_pilot",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 153,
+   "delivered_per_run": 150.0,
+   "lost_per_run": 0.9,
+   "lost_pct": 0.63
+  },
+  {
+   "dataset": "week7/week7_p2recent_dev",
+   "policy": "P0",
+   "score_on_decoder_thread": false,
+   "runs": 24,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 13.8,
+   "lost_pct": 1.76
+  },
+  {
+   "dataset": "week7/week7_p2recent_dev",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 24,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 22.3,
+   "lost_pct": 2.84
+  },
+  {
+   "dataset": "week7/week7_p2strict_dev",
+   "policy": "P0",
+   "score_on_decoder_thread": false,
+   "runs": 24,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 15.1,
+   "lost_pct": 1.92
+  },
+  {
+   "dataset": "week7/week7_p2strict_dev",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 24,
+   "delivered_per_run": 784.2,
+   "lost_per_run": 22.2,
+   "lost_pct": 2.83
+  },
+  {
+   "dataset": "week7/week7_photo_pilot",
+   "policy": "P0",
+   "score_on_decoder_thread": false,
+   "runs": 153,
+   "delivered_per_run": 150.0,
+   "lost_per_run": 0.9,
+   "lost_pct": 0.61
+  },
+  {
+   "dataset": "week7/week7_photo_pilot",
+   "policy": "P1",
+   "score_on_decoder_thread": false,
+   "runs": 153,
+   "delivered_per_run": 150.0,
+   "lost_per_run": 0.9,
+   "lost_pct": 0.61
+  },
+  {
+   "dataset": "week7/week7_photo_pilot",
+   "policy": "P2",
+   "score_on_decoder_thread": true,
+   "runs": 153,
+   "delivered_per_run": 150.0,
+   "lost_per_run": 1.1,
+   "lost_pct": 0.71
+  }
+ ],
+ "ingress_loss_dev_natural_experiment": {
+  "note": "Week 5 score_dev = P0 with the change score logged on the ImageReader thread (1 run per development clip, build 6ce86e7); Week 6 dev = P0/P1/P2, 1 run per clip, build db36b96. Different sessions and builds: observational, not a controlled test.",
+  "per_clip_lost_frames": {
+   "249525029": {
+    "P0_with_score_w5": 12,
+    "P0_w6": 7,
+    "P1_w6": 10,
+    "P2_w6": 28
+   },
+   "249647592": {
+    "P0_with_score_w5": 21,
+    "P0_w6": 2,
+    "P1_w6": 10,
+    "P2_w6": 14
+   },
+   "313289553": {
+    "P0_with_score_w5": 42,
+    "P0_w6": 26,
+    "P1_w6": 14,
+    "P2_w6": 36
+   },
+   "313382488": {
+    "P0_with_score_w5": 20,
+    "P0_w6": 12,
+    "P1_w6": 23,
+    "P2_w6": 33
+   },
+   "313482775": {
+    "P0_with_score_w5": 40,
+    "P0_w6": 20,
+    "P1_w6": 19,
+    "P2_w6": 29
+   },
+   "313733313": {
+    "P0_with_score_w5": 38,
+    "P0_w6": 14,
+    "P1_w6": 17,
+    "P2_w6": 23
+   },
+   "313873475": {
+    "P0_with_score_w5": 25,
+    "P0_w6": 10,
+    "P1_w6": 14,
+    "P2_w6": 27
+   },
+   "313974103": {
+    "P0_with_score_w5": 16,
+    "P0_w6": 14,
+    "P1_w6": 9,
+    "P2_w6": 24
+   }
+  },
+  "totals": {
+   "P0_with_score_w5": 214,
+   "P0_w6": 105,
+   "P1_w6": 116,
+   "P2_w6": 214
+  },
+  "clips_where_P0_with_score_loses_more_than_P0": 8,
+  "clips": 8
+ },
+ "cap1000_compute_state": {
+  "runs": 96,
+  "runs_with_ge30pct_fast_inferences": 10,
+  "per_run_median_inference_ms": {
+   "min": 87,
+   "median": 280,
+   "max": 305
+  }
+ },
+ "any_time_detection_gap": {
+  "P0": {
+   "event_runs": 33,
+   "not_detected": 7,
+   "no_recognisable_frame_in_whole_event": 3,
+   "recognisable_frames_existed_but_none_detected": 4,
+   "recognisable_frames_in_those_events": [
+    2,
+    6,
+    6,
+    8
+   ]
+  },
+  "P1": {
+   "event_runs": 33,
+   "not_detected": 7,
+   "no_recognisable_frame_in_whole_event": 3,
+   "recognisable_frames_existed_but_none_detected": 4,
+   "recognisable_frames_in_those_events": [
+    2,
+    2,
+    4,
+    6
+   ]
+  },
+  "P2": {
+   "event_runs": 33,
+   "not_detected": 9,
+   "no_recognisable_frame_in_whole_event": 3,
+   "recognisable_frames_existed_but_none_detected": 6,
+   "recognisable_frames_in_those_events": [
+    2,
+    2,
+    4,
+    4,
+    8,
+    8
+   ]
+  },
+  "detected_by_P0_not_P2": 5,
+  "detected_by_P2_not_P0": 3
+ },
+ "heldout_event_visible_seconds": {
+  "head_turn|0.5": [
+   2.28,
+   2.87
+  ],
+  "head_turn|1.5": [
+   1.67,
+   2.67,
+   5.95
+  ],
+  "stationary|0.5": [
+   2.17,
+   2.45,
+   2.47
+  ],
+  "stationary|1.5": [
+   3.08,
+   3.32,
+   3.99
+  ]
+ },
+ "heldout_event_visible_seconds_range": [
+  1.67,
+  5.95
+ ],
+ "strict_p2_dev_on_time": [
+  {
+   "experiment": "Week 5 calibration, labels v1",
+   "event_runs": 15,
+   "p2_on_time": 6,
+   "p0_on_time": null
+  },
+  {
+   "experiment": "same 72 calibration runs, frame-exact labels (R006)",
+   "event_runs": 15,
+   "p2_on_time": 4,
+   "p0_on_time": null,
+   "p2_by_repeat_fraction": "[0.2, 0.2, 0.4]"
+  },
+  {
+   "experiment": "Week 6 dev replay (1 repeat), frame-exact labels",
+   "event_runs": 5,
+   "p2_on_time": 1,
+   "p0_on_time": 2
+  },
+  {
+   "experiment": "R016 strict P2 (new session), frame-exact labels",
+   "event_runs": 15,
+   "p2_on_time": 1,
+   "p0_on_time": 4
+  }
+ ],
+ "p2_slot_of_first_correct_frame": {
+  "fallback|not_on_time": 14,
+  "fallback|on_time": 5,
+  "none|not_on_time": 9,
+  "protected|not_on_time": 3,
+  "protected|on_time": 2
+ },
+ "heldout_worker_timing_median_ms": {
+  "note": "convert_ms = YUV->bitmap; inference_ms = detector call; service = dispatch->result (convert + inference + overhead); queue wait = scheduler arrival->dispatch. 2 processed rows without dispatch_ns skipped.",
+  "by_policy_and_state": {
+   "P0|fast": {
+    "frames": 472,
+    "convert_ms": 43.3,
+    "inference_ms": 138.9,
+    "service_ms": 183.0,
+    "queue_wait_ms": 21.0
+   },
+   "P0|slow": {
+    "frames": 4277,
+    "convert_ms": 69.1,
+    "inference_ms": 238.4,
+    "service_ms": 309.8,
+    "queue_wait_ms": 24.9
+   },
+   "P1|fast": {
+    "frames": 961,
+    "convert_ms": 31.5,
+    "inference_ms": 113.6,
+    "service_ms": 143.8,
+    "queue_wait_ms": 392.5
+   },
+   "P1|slow": {
+    "frames": 4181,
+    "convert_ms": 69.1,
+    "inference_ms": 238.4,
+    "service_ms": 309.7,
+    "queue_wait_ms": 894.1
+   },
+   "P2|fast": {
+    "frames": 1172,
+    "convert_ms": 32.7,
+    "inference_ms": 109.5,
+    "service_ms": 140.9,
+    "queue_wait_ms": 31.8
+   },
+   "P2|slow": {
+    "frames": 3967,
+    "convert_ms": 69.4,
+    "inference_ms": 238.0,
+    "service_ms": 309.6,
+    "queue_wait_ms": 38.2
+   }
+  }
+ },
+ "live_worker_timing_median_ms": {
+  "frames": 10810,
+  "convert_ms": 20.3,
+  "inference_ms": 82.7,
+  "service_ms": 102.9,
+  "queue_wait_ms": 54.8
+ },
+ "heldout_loss_matched_pairs": {
+  "pairs": 48,
+  "P2_more_than_P0": 39,
+  "equal": 2,
+  "P2_fewer": 7,
+  "mean_P2_minus_P0_frames_per_run": 6.8,
+  "mean_P1_minus_P0_frames_per_run": -0.7
+ },
+ "heldout_loss_by_compute_state": {
+  "P0|slow": {
+   "runs": 45,
+   "lost_pct": 1.84
+  },
+  "P0|fast": {
+   "runs": 3,
+   "lost_pct": 0.84
+  },
+  "P1|slow": {
+   "runs": 43,
+   "lost_pct": 1.8
+  },
+  "P1|fast": {
+   "runs": 5,
+   "lost_pct": 0.67
+  },
+  "P2|slow": {
+   "runs": 42,
+   "lost_pct": 2.98
+  },
+  "P2|fast": {
+   "runs": 6,
+   "lost_pct": 1.44
+  }
+ }
+}

@@ -1,0 +1,1125 @@
+{
+ "input_equality": true,
+ "runs": [
+  {
+   "dir": "/private/tmp/claude-501/-Users-pranav-Desktop/debd0546-dc51-4650-9750-5eb2f13419b3/scratchpad/exp/coco-exp/run1-P0",
+   "policy": "P0",
+   "run": 1,
+   "input_frames": 1116,
+   "ledger_rows": 1116,
+   "admitted": 1116,
+   "dispatched": 163,
+   "processed": 163,
+   "outcomes": {
+    "dropped": 953,
+    "processed": 163
+   },
+   "drop_reasons": {
+    "latest_replaced": 953
+   },
+   "latest_replaced": 953,
+   "queue_full": 0,
+   "completion_rate": 1.0,
+   "a2d_median_ms": 23.815227,
+   "a2d_p95_ms": 38.330241,
+   "a2r_median_ms": 316.596395,
+   "a2r_p95_ms": 341.939535,
+   "inference_median_ms": 243.767,
+   "inference_p95_ms": 253.067,
+   "convert_median_ms": 49.472,
+   "depth_hist": {
+    "0": 1,
+    "1": 1115
+   },
+   "depth_max": 1,
+   "depth_mean": 0.9991039426523297,
+   "lateness_max_ms": 25.442602,
+   "lateness_over_10ms": 8,
+   "events": [
+    {
+     "event_id": 1,
+     "duration_class": "0.5s",
+     "image_id": "453302",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 3,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 2,
+     "duration_class": "1.5s",
+     "image_id": "460841",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 6,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 3,
+     "duration_class": "0.5s",
+     "image_id": "157418",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 493.518881,
+     "reference_detected": true
+    },
+    {
+     "event_id": 4,
+     "duration_class": "1.5s",
+     "image_id": "293858",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 580.332723,
+     "reference_detected": true
+    },
+    {
+     "event_id": 5,
+     "duration_class": "0.5s",
+     "image_id": "236914",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 590.102702,
+     "reference_detected": true
+    },
+    {
+     "event_id": 6,
+     "duration_class": "1.5s",
+     "image_id": "536073",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 7,
+     "duration_class": "0.5s",
+     "image_id": "156643",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 551.50883,
+     "reference_detected": true
+    },
+    {
+     "event_id": 8,
+     "duration_class": "1.5s",
+     "image_id": "173091",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 9,
+     "duration_class": "0.5s",
+     "image_id": "284991",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 10,
+     "duration_class": "1.5s",
+     "image_id": "102707",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 4,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 601.035686,
+     "reference_detected": true
+    },
+    {
+     "event_id": 11,
+     "duration_class": "0.5s",
+     "image_id": "346638",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    }
+   ]
+  },
+  {
+   "dir": "/private/tmp/claude-501/-Users-pranav-Desktop/debd0546-dc51-4650-9750-5eb2f13419b3/scratchpad/exp/coco-exp/run2-P0",
+   "policy": "P0",
+   "run": 2,
+   "input_frames": 1116,
+   "ledger_rows": 1116,
+   "admitted": 1116,
+   "dispatched": 159,
+   "processed": 159,
+   "outcomes": {
+    "dropped": 957,
+    "processed": 159
+   },
+   "drop_reasons": {
+    "latest_replaced": 957
+   },
+   "latest_replaced": 957,
+   "queue_full": 0,
+   "completion_rate": 1.0,
+   "a2d_median_ms": 19.8101,
+   "a2d_p95_ms": 40.093994,
+   "a2r_median_ms": 316.611654,
+   "a2r_p95_ms": 342.417928,
+   "inference_median_ms": 246.231,
+   "inference_p95_ms": 254.89,
+   "convert_median_ms": 50.637,
+   "depth_hist": {
+    "0": 1,
+    "1": 1115
+   },
+   "depth_max": 1,
+   "depth_mean": 0.9991039426523297,
+   "lateness_max_ms": 19.010348,
+   "lateness_over_10ms": 6,
+   "events": [
+    {
+     "event_id": 1,
+     "duration_class": "0.5s",
+     "image_id": "453302",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 2,
+     "duration_class": "1.5s",
+     "image_id": "460841",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 3,
+     "duration_class": "0.5s",
+     "image_id": "157418",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 524.628419,
+     "reference_detected": true
+    },
+    {
+     "event_id": 4,
+     "duration_class": "1.5s",
+     "image_id": "293858",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 6,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 319.609823,
+     "reference_detected": true
+    },
+    {
+     "event_id": 5,
+     "duration_class": "0.5s",
+     "image_id": "236914",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 322.866577,
+     "reference_detected": true
+    },
+    {
+     "event_id": 6,
+     "duration_class": "1.5s",
+     "image_id": "536073",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 7,
+     "duration_class": "0.5s",
+     "image_id": "156643",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 383.349894,
+     "reference_detected": true
+    },
+    {
+     "event_id": 8,
+     "duration_class": "1.5s",
+     "image_id": "173091",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 9,
+     "duration_class": "0.5s",
+     "image_id": "284991",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 10,
+     "duration_class": "1.5s",
+     "image_id": "102707",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 361.48234,
+     "reference_detected": true
+    },
+    {
+     "event_id": 11,
+     "duration_class": "0.5s",
+     "image_id": "346638",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    }
+   ]
+  },
+  {
+   "dir": "/private/tmp/claude-501/-Users-pranav-Desktop/debd0546-dc51-4650-9750-5eb2f13419b3/scratchpad/exp/coco-exp/run3-P0",
+   "policy": "P0",
+   "run": 3,
+   "input_frames": 1116,
+   "ledger_rows": 1116,
+   "admitted": 1116,
+   "dispatched": 160,
+   "processed": 160,
+   "outcomes": {
+    "dropped": 956,
+    "processed": 160
+   },
+   "drop_reasons": {
+    "latest_replaced": 956
+   },
+   "latest_replaced": 956,
+   "queue_full": 0,
+   "completion_rate": 1.0,
+   "a2d_median_ms": 19.981771,
+   "a2d_p95_ms": 39.12207,
+   "a2r_median_ms": 316.365275,
+   "a2r_p95_ms": 343.980388,
+   "inference_median_ms": 244.1995,
+   "inference_p95_ms": 255.847,
+   "convert_median_ms": 49.8545,
+   "depth_hist": {
+    "0": 1,
+    "1": 1115
+   },
+   "depth_max": 1,
+   "depth_mean": 0.9991039426523297,
+   "lateness_max_ms": 36.405127,
+   "lateness_over_10ms": 9,
+   "events": [
+    {
+     "event_id": 1,
+     "duration_class": "0.5s",
+     "image_id": "453302",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 2,
+     "duration_class": "1.5s",
+     "image_id": "460841",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 6,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 3,
+     "duration_class": "0.5s",
+     "image_id": "157418",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 533.43453,
+     "reference_detected": true
+    },
+    {
+     "event_id": 4,
+     "duration_class": "1.5s",
+     "image_id": "293858",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 6,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 345.410807,
+     "reference_detected": true
+    },
+    {
+     "event_id": 5,
+     "duration_class": "0.5s",
+     "image_id": "236914",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 359.22583,
+     "reference_detected": true
+    },
+    {
+     "event_id": 6,
+     "duration_class": "1.5s",
+     "image_id": "536073",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 7,
+     "duration_class": "0.5s",
+     "image_id": "156643",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 450.958537,
+     "reference_detected": true
+    },
+    {
+     "event_id": 8,
+     "duration_class": "1.5s",
+     "image_id": "173091",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 4,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 9,
+     "duration_class": "0.5s",
+     "image_id": "284991",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 10,
+     "duration_class": "1.5s",
+     "image_id": "102707",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": true,
+     "on_time": true,
+     "response_ms": 380.253988,
+     "reference_detected": true
+    },
+    {
+     "event_id": 11,
+     "duration_class": "0.5s",
+     "image_id": "346638",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    }
+   ]
+  },
+  {
+   "dir": "/private/tmp/claude-501/-Users-pranav-Desktop/debd0546-dc51-4650-9750-5eb2f13419b3/scratchpad/exp/coco-exp/run1-P1",
+   "policy": "P1",
+   "run": 1,
+   "input_frames": 1116,
+   "ledger_rows": 1116,
+   "admitted": 161,
+   "dispatched": 161,
+   "processed": 161,
+   "outcomes": {
+    "dropped": 955,
+    "processed": 161
+   },
+   "drop_reasons": {
+    "queue_full": 955
+   },
+   "latest_replaced": 0,
+   "queue_full": 955,
+   "completion_rate": 1.0,
+   "a2d_median_ms": 864.979248,
+   "a2d_p95_ms": 906.035808,
+   "a2r_median_ms": 1161.784587,
+   "a2r_p95_ms": 1210.261191,
+   "inference_median_ms": 244.551,
+   "inference_p95_ms": 256.711,
+   "convert_median_ms": 50.806,
+   "depth_hist": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 1113
+   },
+   "depth_max": 3,
+   "depth_mean": 2.9946236559139785,
+   "lateness_max_ms": 22.932261,
+   "lateness_over_10ms": 8,
+   "events": [
+    {
+     "event_id": 1,
+     "duration_class": "0.5s",
+     "image_id": "453302",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 2,
+     "duration_class": "1.5s",
+     "image_id": "460841",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 3,
+     "duration_class": "0.5s",
+     "image_id": "157418",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1444.989625,
+     "reference_detected": true
+    },
+    {
+     "event_id": 4,
+     "duration_class": "1.5s",
+     "image_id": "293858",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1280.139486,
+     "reference_detected": true
+    },
+    {
+     "event_id": 5,
+     "duration_class": "0.5s",
+     "image_id": "236914",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1255.912557,
+     "reference_detected": true
+    },
+    {
+     "event_id": 6,
+     "duration_class": "1.5s",
+     "image_id": "536073",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 7,
+     "duration_class": "0.5s",
+     "image_id": "156643",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1287.856405,
+     "reference_detected": true
+    },
+    {
+     "event_id": 8,
+     "duration_class": "1.5s",
+     "image_id": "173091",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 9,
+     "duration_class": "0.5s",
+     "image_id": "284991",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 10,
+     "duration_class": "1.5s",
+     "image_id": "102707",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1206.825969,
+     "reference_detected": true
+    },
+    {
+     "event_id": 11,
+     "duration_class": "0.5s",
+     "image_id": "346638",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    }
+   ]
+  },
+  {
+   "dir": "/private/tmp/claude-501/-Users-pranav-Desktop/debd0546-dc51-4650-9750-5eb2f13419b3/scratchpad/exp/coco-exp/run2-P1",
+   "policy": "P1",
+   "run": 2,
+   "input_frames": 1116,
+   "ledger_rows": 1116,
+   "admitted": 161,
+   "dispatched": 161,
+   "processed": 161,
+   "outcomes": {
+    "dropped": 955,
+    "processed": 161
+   },
+   "drop_reasons": {
+    "queue_full": 955
+   },
+   "latest_replaced": 0,
+   "queue_full": 955,
+   "completion_rate": 1.0,
+   "a2d_median_ms": 870.365805,
+   "a2d_p95_ms": 908.53593,
+   "a2r_median_ms": 1166.100058,
+   "a2r_p95_ms": 1211.423503,
+   "inference_median_ms": 244.631,
+   "inference_p95_ms": 254.924,
+   "convert_median_ms": 50.807,
+   "depth_hist": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 1113
+   },
+   "depth_max": 3,
+   "depth_mean": 2.9946236559139785,
+   "lateness_max_ms": 35.071998,
+   "lateness_over_10ms": 9,
+   "events": [
+    {
+     "event_id": 1,
+     "duration_class": "0.5s",
+     "image_id": "453302",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 2,
+     "duration_class": "1.5s",
+     "image_id": "460841",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 3,
+     "duration_class": "0.5s",
+     "image_id": "157418",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1364.650799,
+     "reference_detected": true
+    },
+    {
+     "event_id": 4,
+     "duration_class": "1.5s",
+     "image_id": "293858",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1204.060629,
+     "reference_detected": true
+    },
+    {
+     "event_id": 5,
+     "duration_class": "0.5s",
+     "image_id": "236914",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1246.151857,
+     "reference_detected": true
+    },
+    {
+     "event_id": 6,
+     "duration_class": "1.5s",
+     "image_id": "536073",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 7,
+     "duration_class": "0.5s",
+     "image_id": "156643",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1341.090618,
+     "reference_detected": true
+    },
+    {
+     "event_id": 8,
+     "duration_class": "1.5s",
+     "image_id": "173091",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 9,
+     "duration_class": "0.5s",
+     "image_id": "284991",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 10,
+     "duration_class": "1.5s",
+     "image_id": "102707",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1226.79773,
+     "reference_detected": true
+    },
+    {
+     "event_id": 11,
+     "duration_class": "0.5s",
+     "image_id": "346638",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    }
+   ]
+  },
+  {
+   "dir": "/private/tmp/claude-501/-Users-pranav-Desktop/debd0546-dc51-4650-9750-5eb2f13419b3/scratchpad/exp/coco-exp/run3-P1",
+   "policy": "P1",
+   "run": 3,
+   "input_frames": 1116,
+   "ledger_rows": 1116,
+   "admitted": 162,
+   "dispatched": 162,
+   "processed": 162,
+   "outcomes": {
+    "dropped": 954,
+    "processed": 162
+   },
+   "drop_reasons": {
+    "queue_full": 954
+   },
+   "latest_replaced": 0,
+   "queue_full": 954,
+   "completion_rate": 1.0,
+   "a2d_median_ms": 864.970032,
+   "a2d_p95_ms": 905.178101,
+   "a2r_median_ms": 1158.3089810000001,
+   "a2r_p95_ms": 1206.344239,
+   "inference_median_ms": 242.8015,
+   "inference_p95_ms": 252.187,
+   "convert_median_ms": 50.5935,
+   "depth_hist": {
+    "0": 1,
+    "1": 1,
+    "2": 1,
+    "3": 1113
+   },
+   "depth_max": 3,
+   "depth_mean": 2.9946236559139785,
+   "lateness_max_ms": 18.640562,
+   "lateness_over_10ms": 7,
+   "events": [
+    {
+     "event_id": 1,
+     "duration_class": "0.5s",
+     "image_id": "453302",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 2,
+     "duration_class": "1.5s",
+     "image_id": "460841",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 3,
+     "duration_class": "0.5s",
+     "image_id": "157418",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1332.599895,
+     "reference_detected": true
+    },
+    {
+     "event_id": 4,
+     "duration_class": "1.5s",
+     "image_id": "293858",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 6,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1147.795086,
+     "reference_detected": true
+    },
+    {
+     "event_id": 5,
+     "duration_class": "0.5s",
+     "image_id": "236914",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1070.061036,
+     "reference_detected": true
+    },
+    {
+     "event_id": 6,
+     "duration_class": "1.5s",
+     "image_id": "536073",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 7,
+     "duration_class": "0.5s",
+     "image_id": "156643",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1315.815186,
+     "reference_detected": true
+    },
+    {
+     "event_id": 8,
+     "duration_class": "1.5s",
+     "image_id": "173091",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 5,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 9,
+     "duration_class": "0.5s",
+     "image_id": "284991",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 1,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    },
+    {
+     "event_id": 10,
+     "duration_class": "1.5s",
+     "image_id": "102707",
+     "frames": 36,
+     "preserved": true,
+     "frames_reaching_inference": 4,
+     "detected": true,
+     "on_time": false,
+     "response_ms": 1477.653443,
+     "reference_detected": true
+    },
+    {
+     "event_id": 11,
+     "duration_class": "0.5s",
+     "image_id": "346638",
+     "frames": 12,
+     "preserved": true,
+     "frames_reaching_inference": 2,
+     "detected": false,
+     "on_time": false,
+     "response_ms": null,
+     "reference_detected": false
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "P0": {
+   "runs": 3,
+   "all": {
+    "events": 33,
+    "preserved": 33,
+    "detected": 15,
+    "on_time": 15
+   },
+   "0.5s": {
+    "events": 18,
+    "preserved": 18,
+    "detected": 9,
+    "on_time": 9
+   },
+   "1.5s": {
+    "events": 15,
+    "preserved": 15,
+    "detected": 6,
+    "on_time": 6
+   },
+   "reference_detectable": {
+    "events": 15,
+    "preserved": 15,
+    "detected": 15,
+    "on_time": 15
+   },
+   "reference_not_detectable": {
+    "events": 18,
+    "preserved": 18,
+    "detected": 0,
+    "on_time": 0
+   },
+   "per_run_preserved": [
+    11,
+    11,
+    11
+   ],
+   "per_run_detected": [
+    5,
+    5,
+    5
+   ],
+   "pooled_a2d_median_ms": 20.9897865,
+   "pooled_a2d_p95_ms": 39.600545,
+   "pooled_a2r_median_ms": 316.5839845,
+   "pooled_a2r_p95_ms": 342.417928,
+   "pooled_inference_median_ms": 244.978,
+   "pooled_inference_p95_ms": 254.557
+  },
+  "P1": {
+   "runs": 3,
+   "all": {
+    "events": 33,
+    "preserved": 33,
+    "detected": 15,
+    "on_time": 0
+   },
+   "0.5s": {
+    "events": 18,
+    "preserved": 18,
+    "detected": 9,
+    "on_time": 0
+   },
+   "1.5s": {
+    "events": 15,
+    "preserved": 15,
+    "detected": 6,
+    "on_time": 0
+   },
+   "reference_detectable": {
+    "events": 15,
+    "preserved": 15,
+    "detected": 15,
+    "on_time": 0
+   },
+   "reference_not_detectable": {
+    "events": 18,
+    "preserved": 18,
+    "detected": 0,
+    "on_time": 0
+   },
+   "per_run_preserved": [
+    11,
+    11,
+    11
+   ],
+   "per_run_detected": [
+    5,
+    5,
+    5
+   ],
+   "pooled_a2d_median_ms": 866.217204,
+   "pooled_a2d_p95_ms": 906.943197,
+   "pooled_a2r_median_ms": 1162.241028,
+   "pooled_a2r_p95_ms": 1210.261191,
+   "pooled_inference_median_ms": 243.9635,
+   "pooled_inference_p95_ms": 255.053
+  }
+ }
+}

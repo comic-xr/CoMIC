@@ -1,0 +1,5 @@
+round,mode,cpuset_observed,policy,clip,processed_frames,inference_mean_ms,inference_median_ms,inference_p90_ms
+1,background,/foreground,P0,live-1793249525029,128,231.3,234.7,244.4
+1,foreground,/top-app,P0,live-1793249525029,213,139.5,91.7,238.4
+2,background,/foreground,P0,live-1793249525029,134,227.5,233.6,243.8
+2,foreground,/top-app,P0,live-1793249525029,221,137.4,89.9,240.0

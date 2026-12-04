@@ -1,0 +1,58 @@
+{
+ "edit_interval_p2": {
+  "composite_box/bottle": {
+   "edit_frames": 702,
+   "above_threshold": 381,
+   "admitted_protected": 36,
+   "runs": 36,
+   "above_share": 0.543
+  },
+  "composite_box/control": {
+   "edit_frames": 702,
+   "above_threshold": 378,
+   "admitted_protected": 38,
+   "runs": 36,
+   "above_share": 0.538
+  },
+  "full_frame/bottle": {
+   "edit_frames": 702,
+   "above_threshold": 36,
+   "admitted_protected": 12,
+   "runs": 36,
+   "above_share": 0.051
+  },
+  "full_frame/control": {
+   "edit_frames": 702,
+   "above_threshold": 36,
+   "admitted_protected": 12,
+   "runs": 36,
+   "above_share": 0.051
+  }
+ },
+ "false_reports": {
+  "P0/control": {
+   "runs": 72,
+   "false_reports": 0
+  },
+  "P0/none": {
+   "runs": 9,
+   "false_reports": 0
+  },
+  "P1/control": {
+   "runs": 72,
+   "false_reports": 0
+  },
+  "P1/none": {
+   "runs": 9,
+   "false_reports": 0
+  },
+  "P2/control": {
+   "runs": 72,
+   "false_reports": 0
+  },
+  "P2/none": {
+   "runs": 9,
+   "false_reports": 0
+  }
+ }
+}

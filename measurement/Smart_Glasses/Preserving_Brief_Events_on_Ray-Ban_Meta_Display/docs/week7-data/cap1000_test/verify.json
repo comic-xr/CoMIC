@@ -1,0 +1,29 @@
+{
+ "set": "test",
+ "runs": 96,
+ "expected_runs": 96,
+ "git_commits": [
+  "08e3098"
+ ],
+ "frozen_threshold": 0.003121,
+ "recomputed": {
+  "P0": {
+   "e2e_ms_median": 435.068481,
+   "processed": 914,
+   "negative_e2e": 0
+  },
+  "P1": {
+   "e2e_ms_median": 3383.914532,
+   "processed": 914,
+   "negative_e2e": 0
+  },
+  "P2": {
+   "e2e_ms_median": 491.960734,
+   "processed": 914,
+   "negative_e2e": 0
+  }
+ },
+ "problems": [],
+ "warnings": [],
+ "passed": true
+}

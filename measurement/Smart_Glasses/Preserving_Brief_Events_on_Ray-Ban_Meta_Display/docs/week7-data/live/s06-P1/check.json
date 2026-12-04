@@ -1,0 +1,66 @@
+{
+ "policy": "P1",
+ "rows": 2974,
+ "processed": 1226,
+ "detected_processed": 6,
+ "checks": [
+  {
+   "check": "rows present",
+   "ok": true,
+   "detail": "2974 rows"
+  },
+  {
+   "check": "policy",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "unique (session, frame_seq)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "finalized",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "dispatch_ns on every processed row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "timestamps ordered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "depth_after <= capacity (3)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every display_update maps to a processed, detected ledger row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "no display errors logged",
+   "ok": true,
+   "detail": "errors 0, clear failed 0"
+  }
+ ],
+ "log": {
+  "display_updates_attempted": 2,
+  "display_update_errors": 0,
+  "display_cleared_ok": 2,
+  "display_cleared_failed": 0,
+  "session_ended_by_device": 0,
+  "image_size_sequence": [
+   "504x896"
+  ]
+ },
+ "log_first_app_line_s_after_stream_start": 29.9,
+ "log_complete": false,
+ "all_ok": true
+}

@@ -1,0 +1,31 @@
+2026-11-05T16:32:24-0500 label=week7_cap1000_dev cap_ms=1000 clips=8 threshold=0.003121 repeats=1
+2026-11-05T16:33:10-0500 built + installed commit 8a3389f (dirty: 6 entries)
+2026-11-05T16:33:12-0500 start week7_cap1000_dev (resume=1, shuffle_seed=692, battery: 254 dC)
+2026-11-05T16:46:16-0500 instrumentation finished: OK (1 test) (battery: 262 dC)
+2026-11-05T16:46:18-0500 pulled week7_cap1000_dev: 24 of 24 planned runs have stats.json
+2026-11-05T16:46:36-0500 pilot pilot_fg_bg_1 clip=live-1793249525029 policy=P0 start (temp 262 dC)
+2026-11-05T16:46:44-0500 pilot pilot_fg_bg_1 pid=10693 cpuset=/foreground
+pilot pilot_fg_bg_1 processed=65 inference_ms mean=228.5 median=236.0 p90=244.9
+2026-11-05T16:46:58-0500 pilot pilot_fg_fg_1 clip=live-1793249525029 policy=P0 start (temp 262 dC)
+2026-11-05T16:47:08-0500 pilot pilot_fg_fg_1 pid=10808 cpuset=/foreground
+pilot pilot_fg_fg_1 processed=74 inference_ms mean=202.9 median=228.9 p90=243.4
+2026-11-05T16:47:20-0500 pilot pilot_fg_bg_2 clip=live-1793249525029 policy=P0 start (temp 262 dC)
+2026-11-05T16:47:28-0500 pilot pilot_fg_bg_2 pid=11021 cpuset=/foreground
+pilot pilot_fg_bg_2 processed=70 inference_ms mean=219.4 median=233.2 p90=243.5
+2026-11-05T16:47:41-0500 pilot pilot_fg_fg_2 clip=live-1793249525029 policy=P0 start (temp 262 dC)
+2026-11-05T16:47:52-0500 pilot pilot_fg_fg_2 pid=11146 cpuset=/foreground
+pilot pilot_fg_fg_2 processed=75 inference_ms mean=205.3 median=227.8 p90=243.8
+2026-11-05T16:49:24-0500 label=week7_cap1000_test cap_ms=1000 clips=16 threshold=0.003121 repeats=2
+2026-11-05T16:49:46-0500 built + installed commit 08e3098 (dirty: 0 entries)
+2026-11-05T16:49:47-0500 start week7_cap1000_test (resume=1, shuffle_seed=692, battery: 263 dC)
+2026-11-05T17:35:10-0500 instrumentation finished: OK (1 test) (battery: 290 dC)
+2026-11-05T17:35:15-0500 pulled week7_cap1000_test: 96 of 96 planned runs have stats.json
+2026-11-05T18:57:47-0500 label=week7_p2strict_dev p2_variant=strict clips=8 threshold=0.003121 repeats=3
+2026-11-05T18:58:00-0500 built + installed commit 5f46368 (dirty: 0 entries)
+2026-11-05T18:58:02-0500 start week7_p2strict_dev (resume=1, shuffle_seed=692, battery: 246 dC)
+2026-11-05T19:24:37-0500 instrumentation finished: OK (1 test) (battery: 254 dC)
+2026-11-05T19:24:39-0500 pulled week7_p2strict_dev: 48 of 48 planned runs have stats.json
+2026-11-05T19:24:40-0500 label=week7_p2recent_dev p2_variant=recent clips=8 threshold=0.003121 repeats=3
+2026-11-05T19:24:42-0500 start week7_p2recent_dev (resume=1, shuffle_seed=692, battery: 255 dC)
+2026-11-05T19:51:18-0500 instrumentation finished: OK (1 test) (battery: 256 dC)
+2026-11-05T19:51:20-0500 pulled week7_p2recent_dev: 48 of 48 planned runs have stats.json

@@ -1,0 +1,29 @@
+{
+ "clip_id": "ins-974103-reencode",
+ "dataset": "w7_insertion_pilot_v1",
+ "base_clip": "live-1793313974103",
+ "base_first_record": 150,
+ "base_record_count": 150,
+ "base_frames_rbf_sha256": "5667f81150b2bb755e609afd3cbbfe433e4ff0ff38eca0641dcb6b36800e9a56",
+ "timing": "regular_24fps",
+ "mode": "reencode_only",
+ "content": "none",
+ "replaced_frames": 0,
+ "start_idx": null,
+ "end_idx": null,
+ "start_pts_us": null,
+ "end_pts_us": null,
+ "interval_ms": null,
+ "frames_total": 150,
+ "source": null,
+ "composite_feather_px": null,
+ "encoder": {
+  "codec": "libx265",
+  "crf": "16",
+  "preset": "fast",
+  "x265_params": "keyint=48:min-keyint=48:scenecut=0:bframes=0:repeat-headers=1:log-level=error",
+  "ffmpeg": "ffmpeg version 8.1 Copyright (c) 2000-2026 the FFmpeg developers"
+ },
+ "output_frames_rbf_sha256": "c1a9f82f05a2890eba1c6465a03a2efbeb00bbe6f91d7ba28be679436acd26a9",
+ "built_at_commit": "6b534d9"
+}
