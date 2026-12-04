@@ -1,0 +1,61 @@
+{
+ "dataset": "w7_insertion_scene2_v1",
+ "note": "SUPPLEMENTARY dataset, second scene. Stand-in stills are two frames of an existing REAL development recording (S2 head-turn clip live-1793313289553: frame 529 with the bottle, motion-blurred, offline score 0.61; frame 474 a different view of the same room without it), not new photographs. Base footage = the same three bottle-absent DEVELOPMENT segments as w7_insertion_pilot_v1. Held-out clips are not used.",
+ "clips_root": "~/Downloads/week5_work/clips",
+ "timing": "regular_24fps",
+ "start_rel": 60,
+ "frames": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "modes": [
+  "full_frame",
+  "composite_box"
+ ],
+ "bases": [
+  {
+   "clip": "live-1793313733313",
+   "first": 720,
+   "count": 150,
+   "scene": "neg-hand"
+  },
+  {
+   "clip": "live-1793313873475",
+   "first": 80,
+   "count": 150,
+   "scene": "neg-hand"
+  },
+  {
+   "clip": "live-1793313974103",
+   "first": 150,
+   "count": 150,
+   "scene": "neg-lighting"
+  }
+ ],
+ "sources": {
+  "bottle": {
+   "clip": "live-1793313289553",
+   "idx": 529,
+   "box": [
+    338,
+    378,
+    433,
+    674
+   ],
+   "why": "ffmpeg-decodable event frame with the highest offline detector score (0.61) among decodable frames of the other development clips"
+  },
+  "control": {
+   "clip": "live-1793313289553",
+   "idx": 474,
+   "box": [
+    338,
+    378,
+    433,
+    674
+   ],
+   "why": "same recording, same room, shortly before the bottle enters view (a different camera angle); offline detector reports no bottle"
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "clip_id": "ins-974103-composite_box-bottle-12f",
+ "dataset": "w7_insertion_pilot_v1",
+ "base_clip": "live-1793313974103",
+ "base_first_record": 150,
+ "base_record_count": 150,
+ "base_frames_rbf_sha256": "5667f81150b2bb755e609afd3cbbfe433e4ff0ff38eca0641dcb6b36800e9a56",
+ "timing": "regular_24fps",
+ "mode": "composite_box",
+ "content": "bottle",
+ "replaced_frames": 12,
+ "start_idx": 60,
+ "end_idx": 71,
+ "start_pts_us": 1404533555,
+ "end_pts_us": 1404991833,
+ "interval_ms": 500.0,
+ "frames_total": 150,
+ "source": {
+  "clip": "live-1793249525029",
+  "idx": 226,
+  "box": [
+   282,
+   534,
+   386,
+   841
+  ],
+  "why": "ffmpeg-decodable event frame with the highest offline detector score (0.699) in a development clip",
+  "source_sha256": "ec50beb05affbb31a70c0f71900742c2ab1aade8d0b906ceab45862a39059ee9",
+  "origin": "frame of an existing REAL glasses recording (stand-in; NOT a new photograph)",
+  "fit": "none (same resolution as the base footage)"
+ },
+ "composite_feather_px": 12,
+ "encoder": {
+  "codec": "libx265",
+  "crf": "16",
+  "preset": "fast",
+  "x265_params": "keyint=48:min-keyint=48:scenecut=0:bframes=0:repeat-headers=1:log-level=error",
+  "ffmpeg": "ffmpeg version 8.1 Copyright (c) 2000-2026 the FFmpeg developers"
+ },
+ "output_frames_rbf_sha256": "6d5a92ec136a5cc0e2631ef62ad722b353ddf8a37b3300ea22ace201a6a75675",
+ "built_at_commit": "6b534d9"
+}

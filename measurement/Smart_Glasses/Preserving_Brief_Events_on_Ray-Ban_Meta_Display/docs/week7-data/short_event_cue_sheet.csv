@@ -1,0 +1,31 @@
+session,n_in_session,role,target,target_duration_s,view,cue
+S1,1,development,neg,-,hand,no bottle in view
+S1,2,development,neg,-,lighting,no bottle in view
+S1,3,development,pos,1.0,stationary,bottle visible for 1.0 s
+S1,4,development,pos,1.5,stationary,bottle visible for 1.5 s
+S1,5,development,pos,0.25,stationary,bottle visible for 0.25 s
+S1,6,development,pos,0.5,stationary,bottle visible for 0.5 s
+S1,7,development,pos,0.25,head_turn,bottle visible for 0.25 s
+S1,8,development,pos,1.0,head_turn,bottle visible for 1.0 s
+S1,9,development,pos,0.5,head_turn,bottle visible for 0.5 s
+S1,10,development,pos,1.5,head_turn,bottle visible for 1.5 s
+S2,1,held-out,neg,-,lighting,no bottle in view
+S2,2,held-out,pos,1.0,head_turn,bottle visible for 1.0 s
+S2,3,held-out,pos,0.25,stationary,bottle visible for 0.25 s
+S2,4,held-out,neg,-,hand,no bottle in view
+S2,5,held-out,pos,0.5,stationary,bottle visible for 0.5 s
+S2,6,held-out,pos,1.5,stationary,bottle visible for 1.5 s
+S2,7,held-out,pos,0.5,head_turn,bottle visible for 0.5 s
+S2,8,held-out,pos,0.25,head_turn,bottle visible for 0.25 s
+S2,9,held-out,pos,1.0,stationary,bottle visible for 1.0 s
+S2,10,held-out,pos,1.5,head_turn,bottle visible for 1.5 s
+S3,1,held-out,pos,1.5,head_turn,bottle visible for 1.5 s
+S3,2,held-out,pos,0.25,head_turn,bottle visible for 0.25 s
+S3,3,held-out,pos,0.25,stationary,bottle visible for 0.25 s
+S3,4,held-out,pos,1.5,stationary,bottle visible for 1.5 s
+S3,5,held-out,pos,0.5,stationary,bottle visible for 0.5 s
+S3,6,held-out,neg,-,hand,no bottle in view
+S3,7,held-out,pos,1.0,stationary,bottle visible for 1.0 s
+S3,8,held-out,neg,-,lighting,no bottle in view
+S3,9,held-out,pos,0.5,head_turn,bottle visible for 0.5 s
+S3,10,held-out,pos,1.0,head_turn,bottle visible for 1.0 s

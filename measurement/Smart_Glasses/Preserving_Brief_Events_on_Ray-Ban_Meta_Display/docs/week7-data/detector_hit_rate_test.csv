@@ -1,0 +1,12 @@
+clip,view,interval_frames,window_frames,window_detected,window_hit_rate,interval_detected,interval_hit_rate,first_detected_ms
+live-1793251332461,stationary,60,24,5,0.208,14,0.233,433.3
+live-1793251471408,stationary,60,25,8,0.32,26,0.433,366.6
+live-1793251579538,stationary,97,25,14,0.56,75,0.773,200.0
+live-1793251760849,head_turn,65,25,1,0.04,6,0.092,983.2
+live-1793251969317,head_turn,144,25,0,0.0,2,0.014,5866.0
+live-1793252077256,head_turn,56,25,0,0.0,0,0.0,
+live-1793315383314,stationary,53,25,13,0.52,32,0.604,475.0
+live-1793315581044,stationary,81,25,3,0.12,8,0.099,291.6
+live-1793315787325,stationary,75,25,9,0.36,35,0.467,283.3
+live-1793316519085,head_turn,41,25,1,0.04,4,0.098,41.7
+live-1793316666124,head_turn,70,25,0,0.0,8,0.114,1816.5

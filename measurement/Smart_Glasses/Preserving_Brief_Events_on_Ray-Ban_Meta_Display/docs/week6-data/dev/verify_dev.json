@@ -1,0 +1,29 @@
+{
+ "set": "development",
+ "runs": 24,
+ "expected_runs": 24,
+ "git_commits": [
+  "db36b96"
+ ],
+ "frozen_threshold": 0.003121,
+ "recomputed": {
+  "P0": {
+   "e2e_ms_median": 394.007894,
+   "processed": 911,
+   "negative_e2e": 0
+  },
+  "P1": {
+   "e2e_ms_median": 1283.0348115,
+   "processed": 878,
+   "negative_e2e": 0
+  },
+  "P2": {
+   "e2e_ms_median": 428.989909,
+   "processed": 866,
+   "negative_e2e": 0
+  }
+ },
+ "problems": [],
+ "warnings": [],
+ "passed": true
+}

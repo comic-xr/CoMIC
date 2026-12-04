@@ -1,0 +1,6 @@
+clip_id,event,view,duration_class,visible_ms,P0_on_time,P0_preserved,P0_detected,P0_response_ms_median,P0_classes,P1_on_time,P1_preserved,P1_detected,P1_response_ms_median,P1_classes,P2_on_time,P2_preserved,P2_detected,P2_response_ms_median,P2_classes,ref_detected,ref_on_time,ref_response_ms
+live-1793249525029,0,stationary,0.5,2874.7,,,,,,,,,,,0/9,9/9,9/9,2016.5,"late,late,late,late,late,late,late,late,late",True,False,1148.5
+live-1793249647592,0,stationary,1.5,3458.0,,,,,,,,,,,0/9,9/9,9/9,2274.2,"late,late,late,late,late,late,late,late,late",True,False,1470.9
+live-1793313289553,0,head_turn,1.5,1666.5,,,,,,,,,,,5/9,9/9,9/9,981.4,"late,late,late,late,on_time,on_time,on_time,on_time,on_time",True,True,95.2
+live-1793313382488,0,head_turn,0.5,1624.8,,,,,,,,,,,0/9,9/9,9/9,1810.3,"late,late,late,late,late,late,late,late,late",True,True,591.8
+live-1793313482775,0,head_turn,0.5,1291.5,,,,,,,,,,,7/9,9/9,9/9,625.1,"on_time,on_time,on_time,on_time,late,late,on_time,on_time,on_time",True,True,172.1

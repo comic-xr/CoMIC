@@ -1,0 +1,51 @@
+item,reported,recomputed,status,source_file,calculation,unit,denominator
+recorded clips,24,24,MATCH,docs/week6-data/dataset_inventory.csv,row count,clips,-
+clips with a bottle appearance,16,16,MATCH,dataset_inventory.csv,target==pos,clips,24
+negative clips,8,8,MATCH,dataset_inventory.csv,target==neg,clips,24
+total frames,17139,17139,MATCH,dataset_inventory.csv,sum(frames),frames,-
+development clips / events,8 / 5,8 / 5,MATCH,dataset_inventory.csv,set==development,clips / events,-
+held-out clips / events / negative clips,16 / 11 / 5,16 / 11 / 5,MATCH,dataset_inventory.csv,set==test,clips / events / clips,-
+primary held-out replay runs,144,144,MATCH,docs/week6-data/test/per_run.csv,row count (16 clips x 3 policies x 3 repeats),runs,-
+event-runs in total,99,99,MATCH,docs/week6-data/test/per_event.csv,row count = 11 events x 3 policies x 3 repeats,event-runs,-
+unique events,11,11,MATCH,docs/week6-data/test/per_event.csv,distinct clip,events,-
+event-runs per policy (33 = 11 x 3; NOT 24 clips),33/33/33,33/33/33,MATCH,docs/week6-data/test/per_event.csv,rows per policy,event-runs,11 events x 3 repeats
+on time within 1 s,6/1/7,6/1/7,MATCH,docs/week6-data/test/per_event.csv,on_time==True,event-runs,33 per policy
+detected at any time,26/26/24,26/26/24,MATCH,docs/week6-data/test/per_event.csv,detected==True,event-runs,33 per policy
+preserved (>=1 event frame processed),33/33/33,33/33/33,MATCH,docs/week6-data/test/per_event.csv,preserved==True,event-runs,33 per policy
+detected but late,20/25/17,20/25/17,MATCH,docs/week6-data/test/per_event.csv,detected and not on_time,event-runs,33 per policy
+never detected although processed,7/7/9,7/7/9,MATCH,docs/week6-data/test/per_event.csv,detected==False,event-runs,33 per policy
+response time median (detected event-runs),1495/2069/1362,1495/2069/1362,MATCH,docs/week6-data/test/per_event.csv,median(response_ms),ms,26/26/24 detected
+response time p90,2606/3608/2377,2606/3608/2377,MATCH,docs/week6-data/test/per_event.csv,"p90(response_ms), nearest-rank (as in tools/week6/week6_metrics.py)",ms,26/26/24 detected
+compressed frames delivered per policy (48 runs),32595,32595,MATCH,docs/week6-data/test/per_run.csv,sum(frames_delivered),frames,48 runs
+frames offered to scheduler,32014/32048/31689,32014/32048/31689,MATCH,docs/week6-data/test/per_run.csv,sum(offered),frames,"32,595 delivered"
+frames lost before scheduler (ingress),581/547/906,581/547/906,MATCH,docs/week6-data/test/per_run.csv,sum(lost_before_scheduler),frames,"32,595 delivered"
+frames processed,4750/5142/5140,4750/5142/5140,MATCH,docs/week6-data/test/per_run.csv,sum(processed),frames,offered
+frames dropped/replaced by the policy,27264/26906/26549,27264/26906/26549,MATCH,docs/week6-data/test/per_run.csv,sum(dropped),frames,offered
+peak owned pixel memory,6.95/8.70/7.83,6.95/8.70/7.83,MATCH,docs/week6-data/test/per_run.csv,max(max_pixel_bytes)/2^20,MiB,cap 32 MiB
+max replay lateness,15.0/29.3/28.7,15.0/29.3/28.7,MATCH,docs/week6-data/test/per_run.csv,max(max_replay_lateness_ms),ms,-
+P2 threshold used in every P2 run,0.003121,0.003121,MATCH,docs/week6-data/test/per_run.csv + docs/week5-data/frozen_settings.json,distinct threshold,normalised change,-
+incoming frame rate,about 24 fps,24.1,MATCH,docs/week6-data/test/per_run.csv,sum(frames_delivered)/sum(clip_ns),frames/s,144 runs
+failure classes P0: detector-limited/selection/late/on-time,12/8/7/6,12/8/7/6,MATCH,docs/week7-data/failure_analysis/failure_classification.csv,count by class,event-runs,33
+failure classes P1: detector-limited/selection/late/on-time,12/7/13/1,12/7/13/1,MATCH,docs/week7-data/failure_analysis/failure_classification.csv,count by class,event-runs,33
+failure classes P2: detector-limited/selection/late/on-time,12/6/8/7,12/6/8/7,MATCH,docs/week7-data/failure_analysis/failure_classification.csv,count by class,event-runs,33
+classes that would show 'dispatched but detector missed' (reference_runtime_mismatch) and 'uncertain',0 / 0,0 / 0,MATCH,docs/week7-data/failure_analysis/failure_classification.csv,count,event-runs,99
+event-runs with a recognisable frame in first second,21/21/21,21/21/21,MATCH,docs/week7-data/failure_analysis/failure_classification.csv,offline_recognisable_window_frames>0,event-runs,33
+"... of those, a recognisable frame dispatched",13/14/15,13/14/15,MATCH,docs/week7-data/failure_analysis/failure_classification.csv,recognisable_window_frames_dispatched>0,event-runs,21
+... dispatched AND detected at runtime (=dispatched => selected frames were never missed by the detector),13/14/15,13/14/15,MATCH,docs/week7-data/failure_analysis/failure_classification.csv,recognisable_window_frames_detected_at_runtime>0,event-runs,21
+runtime vs offline reference agreement,"15011 frames, 100 %, 21 without reference row","15011 frames, 100 %, 21 without row",COMMITTED OUTPUT ONLY (raw logs absent),docs/week7-data/failure_analysis/failure_summary.json,committed output of failure_classify.py (needs raw to rerun),frames,-
+paired P2-P0 on-time difference,"+0.03 [-0.12,+0.21] p=1.0","+0.03 [-0.12,+0.21] p=1.0",MATCH (script rerun identical),docs/week7-data/paired_stats_week6.json,re-run tools/week7/paired_stats.py -> byte-identical,fraction of events,11 events
+on time in slow-state runs (<30 % fast inferences),"6/31, 0/28, 4/27","6/31, 0/28, 4/27",MATCH,docs/week7-data/run_compute_state_week6.json + per_event.csv,"join on clip,policy,repeat",event-runs,slow-state event-runs
+on time in fast-state runs,"0/2, 1/5, 3/6","0/2, 1/5, 3/6",MATCH,docs/week7-data/run_compute_state_week6.json + per_event.csv,join,event-runs,fast-state event-runs
+slow/fast runs of 144,130 / 14,130 / 14,MATCH,docs/week7-data/run_compute_state_week6.json,frac<0.3,runs,144
+1000 ms cap: on time / detected,1/0/0 ; 8/8/6 of 22,1/0/0 ; 8/8/6 of 22,MATCH,docs/week7-data/cap1000_test/per_event.csv,counts,event-runs,22 per policy
+"insertion stand-in stills, full frame 0.25 s / 0.5 s on time P0/P1/P2",6/0/5 ; 9/0/5,6/0/5 ; 9/0/5,MATCH,docs/week7-data/insertion/pilot_analysis/by_condition.csv,on_time,event-runs,9 per cell
+"insertion stand-in stills, 1.0 s and 1.5 s on time (all cells)","P0 9 9, P1 0 0, P2 9 9","P0 9 9, P1 0 0, P2 9 9",MATCH,docs/week7-data/insertion/pilot_analysis/by_condition.csv,on_time,event-runs,9 per cell
+"insertion own photographs, full frame 0.25 s / 0.5 s on time P0/P1/P2",8/0/7 ; 9/0/7,8/0/7 ; 9/0/7,MATCH,docs/week7-data/photo/pilot_analysis/by_condition.csv,on_time,event-runs,9 per cell
+"insertion own photographs, 1.0 s and 1.5 s on time (all cells)","P0 9 9, P1 0 0, P2 9 9","P0 9 9, P1 0 0, P2 9 9",MATCH,docs/week7-data/photo/pilot_analysis/by_condition.csv,on_time,event-runs,9 per cell
+live sessions,9 (3/3/3),9 (3/3/3),MATCH,docs/week7-data/live/live_sessions_summary.csv,row count,sessions,-
+live: all automatic checks passed,9 of 9,9 of 9,MATCH,docs/week7-data/live/live_sessions_summary.csv,all_checks_passed,sessions,9
+live: frames per session; median inference,2873-3010; 82.0-83.3 ms,2873-3010; 82.0-83.3 ms,MATCH,docs/week7-data/live/live_sessions_summary.csv,min-max,frames; ms,9 sessions
+live: display errors,0,0,MATCH,docs/week7-data/live/live_sessions_summary.csv,sum(display_errors) (logcat covers only last 30-97 s: lower bound),count,9 sessions
+queue wait median/p90 (ms),24.3/71.5 ; 874.2/929.0 ; 36.4/521.1,see summary.csv,NOT RECOMPUTABLE HERE (raw ledgers absent); value in committed summary.csv; raw verification recorded in verify_test.json,docs/week6-data/test/summary.csv,needs frame-level ledgers,ms,dispatched frames
+P2 protected admissions overall / during an event,1328 / 159,1328 / 159,MATCH,docs/week6-data/test/per_run.csv,"sum(protected), sum(protected_in_event) over 48 P2 runs",frames,48 P2 runs
+"P2 first-second blocking: 792 scored, 626 above threshold, 559 found the protected slot occupied (196 pre-event, 363 in-event); 30 of 33 event-runs blocked by a pre-event frame",as reported,see p2_blocking.json,NOT RECOMPUTABLE HERE (raw ledgers absent); committed output only,docs/week7-data/p2_blocking.json,needs frame-level ledgers (change score and slot occupancy per frame),frames; event-runs,scored frames in first second

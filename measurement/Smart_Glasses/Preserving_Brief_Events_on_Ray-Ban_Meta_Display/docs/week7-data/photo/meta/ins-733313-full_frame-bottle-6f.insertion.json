@@ -1,0 +1,41 @@
+{
+ "clip_id": "ins-733313-full_frame-bottle-6f",
+ "dataset": "w7_insertion_photo_v1",
+ "base_clip": "live-1793313733313",
+ "base_first_record": 720,
+ "base_record_count": 150,
+ "base_frames_rbf_sha256": "1ece35f095e413ac9ad9f2057b2a70d667b61aa1eb648289d3ff28958d439e74",
+ "timing": "regular_24fps",
+ "mode": "full_frame",
+ "content": "bottle",
+ "replaced_frames": 6,
+ "start_idx": 60,
+ "end_idx": 65,
+ "start_pts_us": 1299019000,
+ "end_pts_us": 1299227311,
+ "interval_ms": 250.0,
+ "frames_total": 150,
+ "source": {
+  "image": "/Users/pranav/Downloads/week7_work/photos/bottle4.png",
+  "box": [
+   208,
+   350,
+   296,
+   580
+  ],
+  "why": "user photograph with the bottle; box set by hand (camera moved between the photographs)",
+  "source_sha256": "11eb9bcde73ea84d9dbb1a805a5d1246d4ae80abaa8746859c54ea6ae8bd55cd",
+  "origin": "user-supplied photograph",
+  "fit": "cover-crop to 504x896"
+ },
+ "composite_feather_px": null,
+ "encoder": {
+  "codec": "libx265",
+  "crf": "16",
+  "preset": "fast",
+  "x265_params": "keyint=48:min-keyint=48:scenecut=0:bframes=0:repeat-headers=1:log-level=error",
+  "ffmpeg": "ffmpeg version 8.1 Copyright (c) 2000-2026 the FFmpeg developers"
+ },
+ "output_frames_rbf_sha256": "c234ba09c7f99df37c852eda74299d80dfd3cade5e9abcaef3e633e709667480",
+ "built_at_commit": "11e3a4c"
+}

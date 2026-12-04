@@ -1,0 +1,12 @@
+PASS rows present  [3010 rows]
+PASS policy
+PASS unique (session, frame_seq)
+PASS finalized
+PASS dispatch_ns on every processed row
+PASS timestamps ordered
+PASS depth_after <= capacity (2)
+PASS every display_update maps to a processed, detected ledger row
+PASS no display errors logged  [errors 0, clear failed 0]
+rows 3010, processed 1245, detected 29; display attempted 5, errors 0, cleared ok 3, ended by device 0, image sizes ['504x896']
+log reaches back to the stream start: NO (first app line at 45.0 s: card counts are lower bounds)
+SESSION COMPLETE

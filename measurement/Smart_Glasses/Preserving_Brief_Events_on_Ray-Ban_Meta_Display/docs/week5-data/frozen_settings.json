@@ -1,0 +1,88 @@
+{
+ "frozen_at": "2026-10-29T21:59:41-0400",
+ "p2_threshold": 0.003121,
+ "p2_threshold_candidate": "p70",
+ "rule": "max dev on-time recall; tie -> min false reports/neg-min; tie -> fewer protected admissions; tie -> higher threshold",
+ "candidates": {
+  "p70": 0.0031211764705882353,
+  "p85": 0.006203529411764706,
+  "p95": 0.017834117647058823
+ },
+ "candidate_pool": "all",
+ "development_clips": [
+  "live-1793249525029",
+  "live-1793249647592",
+  "live-1793313289553",
+  "live-1793313382488",
+  "live-1793313482775",
+  "live-1793313733313",
+  "live-1793313873475",
+  "live-1793313974103"
+ ],
+ "test_clips": [
+  "live-1793248730999",
+  "live-1793249103018",
+  "live-1793251332461",
+  "live-1793251471408",
+  "live-1793251579538",
+  "live-1793251760849",
+  "live-1793251969317",
+  "live-1793252077256",
+  "live-1793315383314",
+  "live-1793315581044",
+  "live-1793315787325",
+  "live-1793316519085",
+  "live-1793316666124",
+  "live-1793316828518",
+  "live-1793316968101",
+  "live-1793317092711"
+ ],
+ "table": [
+  {
+   "threshold": 0.003121,
+   "events": 15,
+   "on_time": 6,
+   "on_time_recall": 0.4,
+   "missed": 0,
+   "late": 9,
+   "response_ms_median": 1563.1,
+   "false_reports_per_neg_min": 0.0,
+   "protected_admissions": 751,
+   "feature_cpu_ms_median": 6.465048,
+   "runs": 24
+  },
+  {
+   "threshold": 0.017834,
+   "events": 15,
+   "on_time": 5,
+   "on_time_recall": 0.3333333333333333,
+   "missed": 0,
+   "late": 10,
+   "response_ms_median": 1798.6,
+   "false_reports_per_neg_min": 0.0,
+   "protected_admissions": 220,
+   "feature_cpu_ms_median": 6.477173,
+   "runs": 24
+  },
+  {
+   "threshold": 0.006204,
+   "events": 15,
+   "on_time": 5,
+   "on_time_recall": 0.3333333333333333,
+   "missed": 0,
+   "late": 10,
+   "response_ms_median": 1810.3,
+   "false_reports_per_neg_min": 0.0,
+   "protected_admissions": 476,
+   "feature_cpu_ms_median": 6.474202,
+   "runs": 24
+  }
+ ],
+ "fixed_settings": {
+  "detector": "EfficientDet-Lite0, label bottle, score >= 0.5, IMAGE mode, 1 worker",
+  "stream": "MEDIUM 24 fps HEVC",
+  "thumbnail": "96x72 luma, normalized mean abs diff",
+  "deadline_s": 1.0,
+  "false_report_grouping_s": 0.5
+ }
+}
