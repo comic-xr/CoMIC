@@ -1,0 +1,8 @@
+{
+  "data": { "url": "cars-blank.csv", "linked": "true" },
+  "mark": "sphere",
+  "encoding": {
+    "x": { "field": "Horsepower", "type": "quantitative" },
+    "y": { "field": "Miles_per_Gallon", "type": "quantitative" }
+  }
+}

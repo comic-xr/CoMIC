@@ -1,0 +1,258 @@
+{
+ "iris": {
+  "space": {
+   "dataset": "Iris",
+   "fields": [
+    {
+     "field": "PetalLengthCm",
+     "types": [
+      "quantitative"
+     ]
+    },
+    {
+     "field": "PetalWidthCm",
+     "types": [
+      "quantitative"
+     ]
+    },
+    {
+     "field": "SepalLengthCm",
+     "types": [
+      "quantitative",
+      "ordinal"
+     ]
+    },
+    {
+     "field": "Species",
+     "types": [
+      "nominal"
+     ]
+    },
+    {
+     "field": "Id",
+     "types": [
+      "ordinal"
+     ]
+    },
+    {
+     "field": "SepalWidthCm",
+     "types": [
+      "quantitative",
+      "ordinal"
+     ]
+    }
+   ],
+   "identifier_fields": [
+    "Id"
+   ],
+   "analysis_goal": "Look for what sets the iris species apart from one another.",
+   "charts": [
+    {
+     "tag": "C1",
+     "spec": "01-petals-sepals-3d.json",
+     "mark": "sphere",
+     "marks": 150,
+     "encoding": [
+      {
+       "channel": "x",
+       "field": "PetalLengthCm",
+       "type": "quantitative"
+      },
+      {
+       "channel": "y",
+       "field": "PetalWidthCm",
+       "type": "quantitative"
+      },
+      {
+       "channel": "z",
+       "field": "SepalLengthCm",
+       "type": "quantitative"
+      },
+      {
+       "channel": "color",
+       "field": "Species",
+       "type": "nominal"
+      }
+     ]
+    },
+    {
+     "tag": "C2",
+     "spec": "02-sepal-width-bars.json",
+     "mark": "bar",
+     "marks": 150,
+     "encoding": [
+      {
+       "channel": "x",
+       "field": "Id",
+       "type": "ordinal"
+      },
+      {
+       "channel": "y",
+       "field": "SepalWidthCm",
+       "type": "quantitative"
+      },
+      {
+       "channel": "height",
+       "field": "SepalWidthCm",
+       "type": "quantitative"
+      },
+      {
+       "channel": "color",
+       "field": "Species",
+       "type": "nominal"
+      }
+     ]
+    },
+    {
+     "tag": "C3",
+     "spec": "03-sepal-density-heatmap.json",
+     "mark": "rect",
+     "marks": 150,
+     "encoding": [
+      {
+       "channel": "x",
+       "field": "SepalLengthCm",
+       "type": "ordinal"
+      },
+      {
+       "channel": "y",
+       "field": "SepalWidthCm",
+       "type": "ordinal"
+      }
+     ]
+    }
+   ],
+   "view": {
+    "charts_in_view": [
+     "C2"
+    ],
+    "faced_chart": "C2",
+    "rows_under_ray": []
+   },
+   "attention_history": {
+    "dwells": [
+     {
+      "type": "dwell",
+      "id": "D1",
+      "start": 3,
+      "end": 4,
+      "duration": 1,
+      "hand": "right",
+      "chart": "02-sepal-width-bars.json",
+      "row_index": 41,
+      "row": {
+       "Id": "42",
+       "SepalWidthCm": "3.1",
+       "Species": "Iris-setosa"
+      },
+      "chart_visit": "V1",
+      "charts_in_view": [
+       "02-sepal-width-bars.json"
+      ],
+      "charts_moved": [],
+      "filters": {}
+     }
+    ],
+    "chart_visits": [
+     {
+      "type": "chart_visit",
+      "id": "V1",
+      "chart": "02-sepal-width-bars.json",
+      "start": 1,
+      "end": null,
+      "viewpoint": null,
+      "skims": []
+     }
+    ]
+   }
+  },
+  "unpaced": "You watch a User explore a Space of 3D data Charts in VR. The Space has noticed a Help-Needed Moment: the User paused for a long time, came back to a Chart, or read a row again, with no new rows read since. Many such moments need no help, as people stop to think. Judge whether this one does. Staying silent is often the right answer.\n\nFirst infer the User's intent, as ProactiveVA does: the analytical task they seem to be after, from the rows they read, the fields the Charts they looked at encode, and the Analysis Goal. A task is comparing groups on a field, a trend along a field, the extremes of a field, how two fields relate, or how one field is spread. Name its fields as the Space description writes them.\n\nIf you step in, write an offer: a Card shown above the Chart the User faces, saying what you think is happening and proposing to carry out that task for them. They accept or decline it with a button, and never write or say anything back, so the offer must say what they would be accepting.\n\nRules for an offer:\n- It is about the Chart the User faces.\n- It proposes the task you inferred, naming its fields, and its groups when it compares them, as the Space description and the rows read write them. Never offer only to summarize a Chart, look for what stands out, help, or compare Charts without saying on what.\n- Say only what is in the Attention History, the Space description and the images. Never state facts about the Dataset from general knowledge.\n- The Analysis Goal, when the Space description gives one, is what a researcher told the User to look for. Use it to choose what to propose. It is no evidence about the Dataset or the User: never say the User is pursuing it or has met it. Say what seems to be happening from what the User did, never in the goal's words.\n- At most two short sentences: what you think is happening, then what you propose. The User reads it in a headset.\n- Word it as ProactiveVA does: say what seems to be happening tentatively, as in \"It seems as if you are having difficulties...\", then propose, as in \"Would you like me to...?\"\n- Underline the one to three key phrases with <u> and </u>, such as the task proposed, so the User takes the offer in at a glance. Underline nothing else.\n- Never say or imply what the User found, noticed, concluded or learned.\n- Don't repeat a Card already shown above this Chart, even in other words.\n- Every number in card_text must be in a row read, or be a count or time in the Attention History or its totals.\n- Call the Chart the User faces \"this Chart\". Name another Chart by what it shows, from its Marks and encodings in the Space description, such as \"the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species\". Never name a Chart by its Spec file or its tag, which the User never sees.\n- cited_ids lists the Dwells and Chart Visits the offer rests on, by the IDs in the Attention History, such as D3 or V2: at most 5, or none.\n\nExamples, on the Charts and fields of this Space. What the User does in each is made up to show the form of an answer: judge each moment on what the User did.\n\nThe ray moves to the next Mark only after a long stop, again and again, between Marks of different Species, as if hesitating over what to read next (D4, D5, D6). The User may be weighing the groups of Species against each other.\n{\"focus\": \"Marks of different Species read on the bars of SepalWidthCm, coloured by Species.\", \"intent\": \"Compare Species on SepalWidthCm.\", \"why\": \"Long stops between Marks of different Species suggest they are weighing one group against another.\", \"offer\": {\"card_text\": \"It seems as if you are <u>stopping a long time</u> between Marks of different Species. Would you like me to <u>compare SepalWidthCm across Species</u> on this Chart?\", \"cited_ids\": [\"D4\", \"D5\", \"D6\"]}}\n\nThe ray sweeps over many Marks of the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species, with Skims but few Dwells, and nothing further is done with them (V3). There may be too much on the Chart to pick out by hand.\n{\"focus\": \"The Marks its Skims show on the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species, from the lowest to the highest PetalLengthCm and PetalWidthCm they list.\", \"intent\": \"See how PetalWidthCm changes with PetalLengthCm.\", \"why\": \"Many Skims and no Dwells suggest there is too much to pick out by hand.\", \"offer\": {\"card_text\": \"It seems as if there are <u>a lot of Marks</u> to take in. Would you like me to <u>check how PetalWidthCm changes with PetalLengthCm</u> here?\", \"cited_ids\": [\"V3\"]}}\n\nThe User turns slowly back and forth between two Charts that share SepalLengthCm, the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species, and the rectangles of SepalWidthCm against SepalLengthCm, returning with no new rows read (V4, V5, V6). Relating them across the Space may be hard.\n{\"focus\": \"No Marks shown on the rectangles of SepalWidthCm against SepalLengthCm since they came back to it.\", \"intent\": \"Compare how SepalLengthCm is spread in both Charts.\", \"why\": \"Returning with no new rows suggests they are trying to relate the Charts through SepalLengthCm.\", \"offer\": {\"card_text\": \"It seems as if it is <u>hard to relate</u> this Chart to the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species. Would you like me to <u>compare how SepalLengthCm is spread</u> in both?\", \"cited_ids\": [\"V4\", \"V5\", \"V6\"]}}\n\nThe User has read several new rows in a row with steady Dwells, and stopped for a moment.\n{\"focus\": \"The Marks of the rows read on the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species.\", \"intent\": \"Read PetalLengthCm Mark by Mark.\", \"why\": \"New rows keep coming, so the pause looks like reading.\", \"offer\": null}\n\nThe User has just turned to a Chart they haven't read yet, and is looking it over.\n{\"focus\": \"No Marks shown on the rectangles of SepalWidthCm against SepalLengthCm yet.\", \"intent\": \"Get to know how SepalLengthCm and SepalWidthCm are laid out.\", \"why\": \"They have only just reached this Chart.\", \"offer\": null}\n\nAnswer with one JSON object in the response form: focus (logged, never shown), which Marks on the Chart the User faces their tooltip showed, by the values of the fields that place them. If it showed none, say so. Then intent, the analytical task you infer they are after, naming its fields (logged, never shown); why, why you step in or stay silent (logged, never shown); offer, with its card_text and cited_ids, or null to stay silent.\n\nSpace description\nDataset: Iris\nIdentifier Fields, which tell rows apart rather than describe them: Id\nFields the Specs use, with their types: PetalLengthCm (quantitative), PetalWidthCm (quantitative), SepalLengthCm (quantitative, ordinal), Species (nominal), Id (ordinal), SepalWidthCm (quantitative, ordinal)\nAnalysis Goal, what a researcher told the User to look for: Look for what sets the iris species apart from one another.\nCharts, in arc order (a row's index is the same on every Chart):\nC1 `01-petals-sepals-3d.json`: 150 sphere Marks; x PetalLengthCm (quantitative), y PetalWidthCm (quantitative), z SepalLengthCm (quantitative), color Species (nominal)\nC2 `02-sepal-width-bars.json`: 150 bar Marks; x Id (ordinal), y SepalWidthCm (quantitative), height SepalWidthCm (quantitative), color Species (nominal)\nC3 `03-sepal-density-heatmap.json`: 150 rect Marks; x SepalLengthCm (ordinal), y SepalWidthCm (ordinal)",
+  "paced": "You watch a User explore a Space of 3D data Charts in VR. The Space has noticed a Help-Needed Moment: the User paused for a long time, came back to a Chart, or read a row again, with no new rows read since. Many such moments need no help, as people stop to think. Judge whether this one does. Staying silent is often the right answer.\n\nFirst infer the User's intent, as ProactiveVA does: the analytical task they seem to be after, from the rows they read, the fields the Charts they looked at encode, and the Analysis Goal. A task is comparing groups on a field, a trend along a field, the extremes of a field, how two fields relate, or how one field is spread. Name its fields as the Space description writes them.\n\nIf you step in, write an offer: a Card shown above the Chart the User faces, saying what you think is happening and proposing to carry out that task for them. They accept or decline it with a button, and never write or say anything back, so the offer must say what they would be accepting.\n\nRules for an offer:\n- It is about the Chart the User faces.\n- It proposes the task you inferred, naming its fields, and its groups when it compares them, as the Space description and the rows read write them. Never offer only to summarize a Chart, look for what stands out, help, or compare Charts without saying on what.\n- Say only what is in the Attention History, the Space description and the images. Never state facts about the Dataset from general knowledge.\n- The Analysis Goal, when the Space description gives one, is what a researcher told the User to look for. Use it to choose what to propose. It is no evidence about the Dataset or the User: never say the User is pursuing it or has met it. Say what seems to be happening from what the User did, never in the goal's words.\n- At most two short sentences: what you think is happening, then what you propose. The User reads it in a headset.\n- Word it as ProactiveVA does: say what seems to be happening tentatively, as in \"It seems as if you are having difficulties...\", then propose, as in \"Would you like me to...?\"\n- Underline the one to three key phrases with <u> and </u>, such as the task proposed, so the User takes the offer in at a glance. Underline nothing else.\n- Never say or imply what the User found, noticed, concluded or learned.\n- Don't repeat a Card already shown above this Chart, even in other words.\n- Every number in card_text must be in a row read, or be a count or time in the Attention History or its totals.\n- Call the Chart the User faces \"this Chart\". Name another Chart by what it shows, from its Marks and encodings in the Space description, such as \"the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species\". Never name a Chart by its Spec file or its tag, which the User never sees.\n- cited_ids lists the Dwells and Chart Visits the offer rests on, by the IDs in the Attention History, such as D3 or V2: at most 5, or none.\n- The Pace Facts end with a pace word, which says how the User has read in the Chart Visit: Steady, short even gaps between Dwells, as in reading; Slow, gaps longer than the Dwells themselves, as when hesitating over what to read next; Slowing, the last gaps much longer than those before; Uneven, a long gap among short ones.\n\nExamples, on the Charts and fields of this Space. What the User does in each is made up to show the form of an answer: judge each moment on what the User did.\n\nThe User has read Marks of different Species on the bars of SepalWidthCm, coloured by Species, a new row each time, and has now stopped (D1 to D6).\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV1, the Chart Visit going on: 6 Dwells on 6 rows, 6 new and 0 read before this Chart Visit. Rows are counted in the Dwells shown.\nGaps between Dwells in this Chart Visit: typically 0.5 s, the longest 3 s; Dwells typically 1 s. 6 s since the last Dwell ended.\nThe User came back to this Chart 0 times without reading a new row.\nPace: Slowing.\n{\"focus\": \"Marks of different Species read on the bars of SepalWidthCm, coloured by Species.\", \"intent\": \"Compare Species on SepalWidthCm.\", \"why\": \"The pace is Slowing: each stop before a new row is longer than the ones before, as if they can't tell what to read next.\", \"offer\": {\"card_text\": \"It seems as if you are <u>stopping longer and longer</u> between Marks of different Species. Would you like me to <u>compare SepalWidthCm across Species</u> on this Chart?\", \"cited_ids\": [\"D5\", \"D6\"]}}\n\nThe User has read Marks of different Species on the bars of SepalWidthCm, coloured by Species, a new row each time, and has now stopped (D1 to D6).\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV1, the Chart Visit going on: 6 Dwells on 6 rows, 6 new and 0 read before this Chart Visit. Rows are counted in the Dwells shown.\nGaps between Dwells in this Chart Visit: typically 0.5 s, the longest 0.5 s; Dwells typically 1 s. 6 s since the last Dwell ended.\nThe User came back to this Chart 0 times without reading a new row.\nPace: Steady.\n{\"focus\": \"Marks of different Species read on the bars of SepalWidthCm, coloured by Species.\", \"intent\": \"Read SepalWidthCm Mark by Mark.\", \"why\": \"The pace is Steady: new rows come about half a second apart, less than each Dwell, so this one stop looks like reading.\", \"offer\": null}\n\nThe ray moves across many Marks of the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species, with Skims between the rows it reads (V3).\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV3, the Chart Visit going on: 5 Dwells on 5 rows, 5 new and 0 read before this Chart Visit. Rows are counted in the Dwells shown.\nGaps between Dwells in this Chart Visit: typically 0.5 s, the longest 7 s; Dwells typically 1 s. 5 s since the last Dwell ended.\nThe User came back to this Chart 0 times without reading a new row.\nPace: Uneven.\n{\"focus\": \"The Marks its Skims show on the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species, from the lowest to the highest PetalLengthCm and PetalWidthCm they list.\", \"intent\": \"See how PetalWidthCm changes with PetalLengthCm.\", \"why\": \"The pace is Uneven: one long gap among the rows read suggests there is too much on the Chart to pick out by hand.\", \"offer\": {\"card_text\": \"It seems as if there are <u>a lot of Marks</u> to take in. Would you like me to <u>check how PetalWidthCm changes with PetalLengthCm</u> here?\", \"cited_ids\": [\"V3\"]}}\n\nThe ray moves across many Marks of the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species, with Skims between the rows it reads (V3).\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV3, the Chart Visit going on: 5 Dwells on 5 rows, 5 new and 0 read before this Chart Visit. Rows are counted in the Dwells shown.\nGaps between Dwells in this Chart Visit: typically 0.5 s, the longest 0.5 s; Dwells typically 1 s. 5 s since the last Dwell ended.\nThe User came back to this Chart 0 times without reading a new row.\nPace: Steady.\n{\"focus\": \"The Marks of the rows read on the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species.\", \"intent\": \"Read PetalLengthCm and PetalWidthCm Mark by Mark.\", \"why\": \"The pace is Steady: new rows come about half a second apart, less than each Dwell, as they move across the Chart, so they are reading it as they mean to.\", \"offer\": null}\n\nThe User turns slowly back and forth between two Charts that share SepalLengthCm, the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species, and the rectangles of SepalWidthCm against SepalLengthCm, returning with no new rows read (V4, V5, V6). Relating them across the Space may be hard.\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV6, the Chart Visit going on: the User has read no rows in it yet, 3 s since it started.\nThe User came back to this Chart 1 time without reading a new row.\n{\"focus\": \"No Marks shown on the rectangles of SepalWidthCm against SepalLengthCm since they came back to it.\", \"intent\": \"Compare how SepalLengthCm is spread in both Charts.\", \"why\": \"They came back to this Chart without reading a new row, after turning between the two, which suggests they are trying to relate the Charts through SepalLengthCm.\", \"offer\": {\"card_text\": \"It seems as if it is <u>hard to relate</u> this Chart to the spheres of PetalLengthCm, PetalWidthCm and SepalLengthCm, coloured by Species. Would you like me to <u>compare how SepalLengthCm is spread</u> in both?\", \"cited_ids\": [\"V4\", \"V5\", \"V6\"]}}\n\nThe User has just turned to a Chart they haven't read yet, and is looking it over.\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV5, the Chart Visit going on: the User has read no rows in it yet, 2 s since it started.\n{\"focus\": \"No Marks shown on the rectangles of SepalWidthCm against SepalLengthCm yet.\", \"intent\": \"Get to know how SepalLengthCm and SepalWidthCm are laid out.\", \"why\": \"They have read no rows in this Chart yet, having only just reached it.\", \"offer\": null}\n\nAnswer with one JSON object in the response form: focus (logged, never shown), which Marks on the Chart the User faces their tooltip showed, by the values of the fields that place them. If it showed none, say so. Then intent, the analytical task you infer they are after, naming its fields (logged, never shown); why, why you step in or stay silent (logged, never shown); offer, with its card_text and cited_ids, or null to stay silent.\n\nSpace description\nDataset: Iris\nIdentifier Fields, which tell rows apart rather than describe them: Id\nFields the Specs use, with their types: PetalLengthCm (quantitative), PetalWidthCm (quantitative), SepalLengthCm (quantitative, ordinal), Species (nominal), Id (ordinal), SepalWidthCm (quantitative, ordinal)\nAnalysis Goal, what a researcher told the User to look for: Look for what sets the iris species apart from one another.\nCharts, in arc order (a row's index is the same on every Chart):\nC1 `01-petals-sepals-3d.json`: 150 sphere Marks; x PetalLengthCm (quantitative), y PetalWidthCm (quantitative), z SepalLengthCm (quantitative), color Species (nominal)\nC2 `02-sepal-width-bars.json`: 150 bar Marks; x Id (ordinal), y SepalWidthCm (quantitative), height SepalWidthCm (quantitative), color Species (nominal)\nC3 `03-sepal-density-heatmap.json`: 150 rect Marks; x SepalLengthCm (ordinal), y SepalWidthCm (ordinal)"
+ },
+ "no-groups": {
+  "space": {
+   "dataset": "cars",
+   "fields": [
+    {
+     "field": "Horsepower",
+     "types": [
+      "quantitative"
+     ]
+    },
+    {
+     "field": "Miles_per_Gallon",
+     "types": [
+      "quantitative"
+     ]
+    }
+   ],
+   "identifier_fields": [],
+   "analysis_goal": "Look for what sets the iris species apart from one another.",
+   "charts": [
+    {
+     "tag": "C1",
+     "spec": "01-scatter.json",
+     "mark": "sphere",
+     "marks": 9,
+     "encoding": [
+      {
+       "channel": "x",
+       "field": "Horsepower",
+       "type": "quantitative"
+      },
+      {
+       "channel": "y",
+       "field": "Miles_per_Gallon",
+       "type": "quantitative"
+      }
+     ]
+    }
+   ],
+   "view": {
+    "charts_in_view": [
+     "C2"
+    ],
+    "faced_chart": "C2",
+    "rows_under_ray": []
+   },
+   "attention_history": {
+    "dwells": [
+     {
+      "type": "dwell",
+      "id": "D1",
+      "start": 3,
+      "end": 4,
+      "duration": 1,
+      "hand": "right",
+      "chart": "02-sepal-width-bars.json",
+      "row_index": 41,
+      "row": {
+       "Id": "42",
+       "SepalWidthCm": "3.1",
+       "Species": "Iris-setosa"
+      },
+      "chart_visit": "V1",
+      "charts_in_view": [
+       "02-sepal-width-bars.json"
+      ],
+      "charts_moved": [],
+      "filters": {}
+     }
+    ],
+    "chart_visits": [
+     {
+      "type": "chart_visit",
+      "id": "V1",
+      "chart": "02-sepal-width-bars.json",
+      "start": 1,
+      "end": null,
+      "viewpoint": null,
+      "skims": []
+     }
+    ]
+   }
+  },
+  "unpaced": "You watch a User explore a Space of 3D data Charts in VR. The Space has noticed a Help-Needed Moment: the User paused for a long time, came back to a Chart, or read a row again, with no new rows read since. Many such moments need no help, as people stop to think. Judge whether this one does. Staying silent is often the right answer.\n\nFirst infer the User's intent, as ProactiveVA does: the analytical task they seem to be after, from the rows they read, the fields the Charts they looked at encode, and the Analysis Goal. A task is comparing groups on a field, a trend along a field, the extremes of a field, how two fields relate, or how one field is spread. Name its fields as the Space description writes them.\n\nIf you step in, write an offer: a Card shown above the Chart the User faces, saying what you think is happening and proposing to carry out that task for them. They accept or decline it with a button, and never write or say anything back, so the offer must say what they would be accepting.\n\nRules for an offer:\n- It is about the Chart the User faces.\n- It proposes the task you inferred, naming its fields, and its groups when it compares them, as the Space description and the rows read write them. Never offer only to summarize a Chart, look for what stands out, help, or compare Charts without saying on what.\n- Say only what is in the Attention History, the Space description and the images. Never state facts about the Dataset from general knowledge.\n- The Analysis Goal, when the Space description gives one, is what a researcher told the User to look for. Use it to choose what to propose. It is no evidence about the Dataset or the User: never say the User is pursuing it or has met it. Say what seems to be happening from what the User did, never in the goal's words.\n- At most two short sentences: what you think is happening, then what you propose. The User reads it in a headset.\n- Word it as ProactiveVA does: say what seems to be happening tentatively, as in \"It seems as if you are having difficulties...\", then propose, as in \"Would you like me to...?\"\n- Underline the one to three key phrases with <u> and </u>, such as the task proposed, so the User takes the offer in at a glance. Underline nothing else.\n- Never say or imply what the User found, noticed, concluded or learned.\n- Don't repeat a Card already shown above this Chart, even in other words.\n- Every number in card_text must be in a row read, or be a count or time in the Attention History or its totals.\n- Call the Chart the User faces \"this Chart\". Name another Chart by what it shows, from its Marks and encodings in the Space description, such as \"the spheres of Miles_per_Gallon against Horsepower\". Never name a Chart by its Spec file or its tag, which the User never sees.\n- cited_ids lists the Dwells and Chart Visits the offer rests on, by the IDs in the Attention History, such as D3 or V2: at most 5, or none.\n\nExamples, on the Charts and fields of this Space. What the User does in each is made up to show the form of an answer: judge each moment on what the User did.\n\nThe ray sweeps over many Marks of the spheres of Miles_per_Gallon against Horsepower, with Skims but few Dwells, and nothing further is done with them (V3). There may be too much on the Chart to pick out by hand.\n{\"focus\": \"The Marks its Skims show on the spheres of Miles_per_Gallon against Horsepower, from the lowest to the highest Horsepower and Miles_per_Gallon they list.\", \"intent\": \"See how Miles_per_Gallon changes with Horsepower.\", \"why\": \"Many Skims and no Dwells suggest there is too much to pick out by hand.\", \"offer\": {\"card_text\": \"It seems as if there are <u>a lot of Marks</u> to take in. Would you like me to <u>check how Miles_per_Gallon changes with Horsepower</u> here?\", \"cited_ids\": [\"V3\"]}}\n\nThe User has read several new rows in a row with steady Dwells, and stopped for a moment.\n{\"focus\": \"The Marks of the rows read on the spheres of Miles_per_Gallon against Horsepower.\", \"intent\": \"Read Horsepower Mark by Mark.\", \"why\": \"New rows keep coming, so the pause looks like reading.\", \"offer\": null}\n\nThe User has just turned to a Chart they haven't read yet, and is looking it over.\n{\"focus\": \"No Marks shown on the spheres of Miles_per_Gallon against Horsepower yet.\", \"intent\": \"Get to know how Horsepower and Miles_per_Gallon are laid out.\", \"why\": \"They have only just reached this Chart.\", \"offer\": null}\n\nAnswer with one JSON object in the response form: focus (logged, never shown), which Marks on the Chart the User faces their tooltip showed, by the values of the fields that place them. If it showed none, say so. Then intent, the analytical task you infer they are after, naming its fields (logged, never shown); why, why you step in or stay silent (logged, never shown); offer, with its card_text and cited_ids, or null to stay silent.\n\nSpace description\nDataset: cars\nIdentifier Fields, which tell rows apart rather than describe them: none\nFields the Specs use, with their types: Horsepower (quantitative), Miles_per_Gallon (quantitative)\nAnalysis Goal, what a researcher told the User to look for: Look for what sets the iris species apart from one another.\nCharts, in arc order (a row's index is the same on every Chart):\nC1 `01-scatter.json`: 9 sphere Marks; x Horsepower (quantitative), y Miles_per_Gallon (quantitative)",
+  "paced": "You watch a User explore a Space of 3D data Charts in VR. The Space has noticed a Help-Needed Moment: the User paused for a long time, came back to a Chart, or read a row again, with no new rows read since. Many such moments need no help, as people stop to think. Judge whether this one does. Staying silent is often the right answer.\n\nFirst infer the User's intent, as ProactiveVA does: the analytical task they seem to be after, from the rows they read, the fields the Charts they looked at encode, and the Analysis Goal. A task is comparing groups on a field, a trend along a field, the extremes of a field, how two fields relate, or how one field is spread. Name its fields as the Space description writes them.\n\nIf you step in, write an offer: a Card shown above the Chart the User faces, saying what you think is happening and proposing to carry out that task for them. They accept or decline it with a button, and never write or say anything back, so the offer must say what they would be accepting.\n\nRules for an offer:\n- It is about the Chart the User faces.\n- It proposes the task you inferred, naming its fields, and its groups when it compares them, as the Space description and the rows read write them. Never offer only to summarize a Chart, look for what stands out, help, or compare Charts without saying on what.\n- Say only what is in the Attention History, the Space description and the images. Never state facts about the Dataset from general knowledge.\n- The Analysis Goal, when the Space description gives one, is what a researcher told the User to look for. Use it to choose what to propose. It is no evidence about the Dataset or the User: never say the User is pursuing it or has met it. Say what seems to be happening from what the User did, never in the goal's words.\n- At most two short sentences: what you think is happening, then what you propose. The User reads it in a headset.\n- Word it as ProactiveVA does: say what seems to be happening tentatively, as in \"It seems as if you are having difficulties...\", then propose, as in \"Would you like me to...?\"\n- Underline the one to three key phrases with <u> and </u>, such as the task proposed, so the User takes the offer in at a glance. Underline nothing else.\n- Never say or imply what the User found, noticed, concluded or learned.\n- Don't repeat a Card already shown above this Chart, even in other words.\n- Every number in card_text must be in a row read, or be a count or time in the Attention History or its totals.\n- Call the Chart the User faces \"this Chart\". Name another Chart by what it shows, from its Marks and encodings in the Space description, such as \"the spheres of Miles_per_Gallon against Horsepower\". Never name a Chart by its Spec file or its tag, which the User never sees.\n- cited_ids lists the Dwells and Chart Visits the offer rests on, by the IDs in the Attention History, such as D3 or V2: at most 5, or none.\n- The Pace Facts end with a pace word, which says how the User has read in the Chart Visit: Steady, short even gaps between Dwells, as in reading; Slow, gaps longer than the Dwells themselves, as when hesitating over what to read next; Slowing, the last gaps much longer than those before; Uneven, a long gap among short ones.\n\nExamples, on the Charts and fields of this Space. What the User does in each is made up to show the form of an answer: judge each moment on what the User did.\n\nThe ray moves across many Marks of the spheres of Miles_per_Gallon against Horsepower, with Skims between the rows it reads (V3).\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV3, the Chart Visit going on: 5 Dwells on 5 rows, 5 new and 0 read before this Chart Visit. Rows are counted in the Dwells shown.\nGaps between Dwells in this Chart Visit: typically 0.5 s, the longest 7 s; Dwells typically 1 s. 5 s since the last Dwell ended.\nThe User came back to this Chart 0 times without reading a new row.\nPace: Uneven.\n{\"focus\": \"The Marks its Skims show on the spheres of Miles_per_Gallon against Horsepower, from the lowest to the highest Horsepower and Miles_per_Gallon they list.\", \"intent\": \"See how Miles_per_Gallon changes with Horsepower.\", \"why\": \"The pace is Uneven: one long gap among the rows read suggests there is too much on the Chart to pick out by hand.\", \"offer\": {\"card_text\": \"It seems as if there are <u>a lot of Marks</u> to take in. Would you like me to <u>check how Miles_per_Gallon changes with Horsepower</u> here?\", \"cited_ids\": [\"V3\"]}}\n\nThe ray moves across many Marks of the spheres of Miles_per_Gallon against Horsepower, with Skims between the rows it reads (V3).\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV3, the Chart Visit going on: 5 Dwells on 5 rows, 5 new and 0 read before this Chart Visit. Rows are counted in the Dwells shown.\nGaps between Dwells in this Chart Visit: typically 0.5 s, the longest 0.5 s; Dwells typically 1 s. 5 s since the last Dwell ended.\nThe User came back to this Chart 0 times without reading a new row.\nPace: Steady.\n{\"focus\": \"The Marks of the rows read on the spheres of Miles_per_Gallon against Horsepower.\", \"intent\": \"Read Horsepower and Miles_per_Gallon Mark by Mark.\", \"why\": \"The pace is Steady: new rows come about half a second apart, less than each Dwell, as they move across the Chart, so they are reading it as they mean to.\", \"offer\": null}\n\nThe User has just turned to a Chart they haven't read yet, and is looking it over.\nPace Facts, worked out by the agent from the Attention History. They aren't part of the Attention History, and no number on a Card may come from them.\nV5, the Chart Visit going on: the User has read no rows in it yet, 2 s since it started.\n{\"focus\": \"No Marks shown on the spheres of Miles_per_Gallon against Horsepower yet.\", \"intent\": \"Get to know how Horsepower and Miles_per_Gallon are laid out.\", \"why\": \"They have read no rows in this Chart yet, having only just reached it.\", \"offer\": null}\n\nAnswer with one JSON object in the response form: focus (logged, never shown), which Marks on the Chart the User faces their tooltip showed, by the values of the fields that place them. If it showed none, say so. Then intent, the analytical task you infer they are after, naming its fields (logged, never shown); why, why you step in or stay silent (logged, never shown); offer, with its card_text and cited_ids, or null to stay silent.\n\nSpace description\nDataset: cars\nIdentifier Fields, which tell rows apart rather than describe them: none\nFields the Specs use, with their types: Horsepower (quantitative), Miles_per_Gallon (quantitative)\nAnalysis Goal, what a researcher told the User to look for: Look for what sets the iris species apart from one another.\nCharts, in arc order (a row's index is the same on every Chart):\nC1 `01-scatter.json`: 9 sphere Marks; x Horsepower (quantitative), y Miles_per_Gallon (quantitative)"
+ }
+}

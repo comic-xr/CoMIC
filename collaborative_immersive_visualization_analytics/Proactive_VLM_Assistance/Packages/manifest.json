@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "com.unity.inputsystem": "1.14.2",
+    "com.unity.recorder": "4.0.3",
+    "com.unity.test-framework": "1.1.33",
+    "com.unity.test-framework.performance": "3.0.3",
+    "com.unity.ugui": "1.0.0",
+    "com.unity.xr.interaction.toolkit": "2.5.4",
+    "com.unity.xr.management": "4.5.2",
+    "com.unity.xr.openxr": "1.15.1",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.screencapture": "1.0.0",
+    "com.unity.modules.ui": "1.0.0",
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.unity.modules.xr": "1.0.0"
+  },
+  "testables": [
+    "com.unity.inputsystem"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "session_id": "P07",
+  "dataset": "Iris",
+  "condition": "proactive",
+  "sidecar": "http://127.0.0.1:8765",
+  "model": null,
+  "started_utc": "2026-10-23T20:46:05.000000Z",
+  "app_commit": "0f351b1c0ffee",
+  "specs": [
+    {
+      "file": "01-petals-sepals-3d.json",
+      "sha256": "e0c57b18fc47bf7b588a2fedcb72813ea78e97a742088a1b17aa31f92c5cd74c"
+    },
+    {
+      "file": "02-sepal-width-bars.json",
+      "sha256": "88932329cd0e3645e06e58b964b29b6fee202391f250996fe9516366c4b0550e"
+    },
+    {
+      "file": "03-sepal-density-heatmap.json",
+      "sha256": "d6fcf29816b278e51311763e2fd18d7c4be7f28c394455cc50e36ea8bc4d583a"
+    }
+  ],
+  "dataset_settings": null,
+  "identifier_fields": ["Id"],
+  "analysis_goal": "Look for what sets the iris species apart from one another.",
+  "thresholds": {
+    "dwell_seconds": 0.8,
+    "flicker_gap_seconds": 0.3,
+    "chart_visit_seconds": 1.5,
+    "pause_seconds": 3
+  }
+}

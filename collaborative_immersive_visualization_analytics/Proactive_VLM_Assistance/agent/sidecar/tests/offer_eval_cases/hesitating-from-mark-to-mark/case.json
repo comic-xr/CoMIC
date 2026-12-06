@@ -1,0 +1,1 @@
+{"label":"offer","mark_structure":null,"behaviour":"The User moves to the next bar only after a long stop, three times (ProactiveVA's Fig. 2, row 4).","rows_shuffled_by_seed":101,"expected_fields":["SepalWidthCm"]}

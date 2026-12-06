@@ -1,0 +1,4682 @@
+{
+ "o001": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o002": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 2
+ },
+ "o003": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 1
+ },
+ "o004": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o005": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o006": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o007": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o008": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o009": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o010": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o011": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 3
+ },
+ "o012": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o013": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o014": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 2
+ },
+ "o015": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 3
+ },
+ "o016": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 1
+ },
+ "o017": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 2
+ },
+ "o018": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o019": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o020": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o021": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o022": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o023": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o024": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o025": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o026": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o027": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o028": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o029": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 3
+ },
+ "o030": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o031": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 2
+ },
+ "o032": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 2
+ },
+ "o033": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o034": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o035": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o036": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 3
+ },
+ "o037": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o038": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o039": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o040": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o041": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o042": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o043": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o044": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 1
+ },
+ "o045": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o046": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o047": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o048": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o049": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o050": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o051": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o052": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 1
+ },
+ "o053": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 3
+ },
+ "o054": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o055": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o056": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 2
+ },
+ "o057": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o058": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o059": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 1
+ },
+ "o060": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o061": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o062": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o063": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o064": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 1
+ },
+ "o065": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o066": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o067": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 2
+ },
+ "o068": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o069": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o070": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o071": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o072": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o073": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o074": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o075": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o076": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o077": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o078": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o079": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o080": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o081": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o082": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 1
+ },
+ "o083": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o084": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 1
+ },
+ "o085": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 3
+ },
+ "o086": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o087": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o088": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 3
+ },
+ "o089": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o090": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o091": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o092": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 1
+ },
+ "o093": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o094": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o095": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o096": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o097": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 3
+ },
+ "o098": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o099": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o100": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o101": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o102": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o103": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 1
+ },
+ "o104": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o105": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 2
+ },
+ "o106": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o107": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o108": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o109": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o110": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o111": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o112": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o113": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o114": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o115": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 1
+ },
+ "o116": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o117": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o118": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o119": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o120": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o121": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o122": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o123": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o124": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o125": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o126": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o127": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o128": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 2
+ },
+ "o129": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o130": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o131": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o132": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o133": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 2
+ },
+ "o134": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o135": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o136": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o137": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o138": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o139": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o140": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o141": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o142": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o143": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o144": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 3
+ },
+ "o145": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o146": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o147": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o148": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o149": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o150": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o151": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o152": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o153": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o154": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o155": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o156": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o157": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o158": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 3
+ },
+ "o159": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o160": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 2
+ },
+ "o161": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o162": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o163": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o164": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o165": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o166": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o167": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 2
+ },
+ "o168": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o169": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o170": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 2
+ },
+ "o171": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o172": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 2
+ },
+ "o173": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o174": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o175": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o176": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 2
+ },
+ "o177": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o178": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o179": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o180": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o181": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 3
+ },
+ "o182": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 2
+ },
+ "o183": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 1
+ },
+ "o184": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o185": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 2
+ },
+ "o186": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o187": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o188": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o189": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o190": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o191": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o192": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o193": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o194": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o195": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o196": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o197": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 1
+ },
+ "o198": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o199": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o200": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o201": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o202": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o203": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o204": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 1
+ },
+ "o205": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 3
+ },
+ "o206": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o207": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o208": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o209": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o210": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o211": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o212": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 2
+ },
+ "o213": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o214": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o215": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o216": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o217": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o218": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o219": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o220": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o221": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o222": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o223": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o224": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o225": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 3
+ },
+ "o226": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o227": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 1
+ },
+ "o228": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o229": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o230": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o231": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o232": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 3
+ },
+ "o233": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o234": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o235": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o236": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o237": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o238": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o239": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 3
+ },
+ "o240": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 3
+ },
+ "o241": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o242": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o243": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o244": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o245": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 2
+ },
+ "o246": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o247": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o248": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o249": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o250": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o251": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o252": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o253": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 3
+ },
+ "o254": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o255": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o256": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o257": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 2
+ },
+ "o258": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o259": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o260": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o261": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o262": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o263": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o264": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 3
+ },
+ "o265": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o266": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o267": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 1
+ },
+ "o268": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 1
+ },
+ "o269": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o270": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o271": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o272": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o273": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o274": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o275": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o276": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o277": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o278": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o279": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o280": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o281": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 3
+ },
+ "o282": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o283": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o284": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o285": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o286": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 2
+ },
+ "o287": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 3
+ },
+ "o288": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o289": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o290": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o291": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 3
+ },
+ "o292": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o293": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o294": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o295": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o296": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o297": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o298": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 3
+ },
+ "o299": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o300": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o301": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o302": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o303": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o304": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o305": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o306": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o307": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 3
+ },
+ "o308": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o309": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o310": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o311": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o312": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o313": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o314": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 2
+ },
+ "o315": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o316": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o317": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o318": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o319": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o320": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o321": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 1
+ },
+ "o322": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o323": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 1
+ },
+ "o324": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 3
+ },
+ "o325": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 3
+ },
+ "o326": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o327": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o328": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o329": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o330": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o331": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o332": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o333": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o334": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 1
+ },
+ "o335": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o336": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o337": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 3
+ },
+ "o338": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o339": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o340": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o341": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o342": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o343": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 3
+ },
+ "o344": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o345": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o346": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o347": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o348": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o349": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o350": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o351": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o352": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o353": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o354": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 3
+ },
+ "o355": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o356": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o357": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o358": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o359": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 3
+ },
+ "o360": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o361": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 1
+ },
+ "o362": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o363": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 1
+ },
+ "o364": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o365": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o366": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o367": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o368": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o369": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 2
+ },
+ "o370": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o371": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o372": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o373": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 1
+ },
+ "o374": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o375": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o376": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o377": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o378": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 2
+ },
+ "o379": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o380": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o381": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o382": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o383": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o384": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 3
+ },
+ "o385": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o386": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 1
+ },
+ "o387": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 3
+ },
+ "o388": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 3
+ },
+ "o389": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o390": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 1
+ },
+ "o391": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o392": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o393": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o394": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 3
+ },
+ "o395": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o396": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o397": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o398": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 2
+ },
+ "o399": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o400": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 1
+ },
+ "o401": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o402": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 1
+ },
+ "o403": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o404": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o405": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o406": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o407": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o408": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o409": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 1
+ },
+ "o410": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o411": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o412": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o413": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o414": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o415": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 1
+ },
+ "o416": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o417": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o418": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o419": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o420": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o421": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o422": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o423": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o424": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o425": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o426": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o427": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 3
+ },
+ "o428": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 3
+ },
+ "o429": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 1
+ },
+ "o430": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o431": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o432": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o433": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o434": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o435": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o436": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o437": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o438": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 2
+ },
+ "o439": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o440": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o441": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o442": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o443": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o444": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o445": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o446": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o447": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o448": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o449": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o450": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o451": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o452": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o453": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o454": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o455": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o456": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o457": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o458": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o459": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o460": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o461": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o462": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o463": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 2
+ },
+ "o464": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o465": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o466": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o467": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o468": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o469": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 1
+ },
+ "o470": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o471": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o472": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o473": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o474": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o475": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 1
+ },
+ "o476": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o477": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 3
+ },
+ "o478": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o479": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 3
+ },
+ "o480": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 2
+ },
+ "o481": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 1
+ },
+ "o482": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o483": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o484": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 2
+ },
+ "o485": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 1
+ },
+ "o486": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 3
+ },
+ "o487": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 1
+ },
+ "o488": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o489": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 3
+ },
+ "o490": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o491": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o492": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o493": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o494": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o495": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o496": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o497": {
+  "case": "sweeping-over-marks",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o498": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o499": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o500": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 3
+ },
+ "o501": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 1
+ },
+ "o502": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": true,
+  "run": 1
+ },
+ "o503": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 1
+ },
+ "o504": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 2
+ },
+ "o505": {
+  "case": "sweeping-over-a-cluster",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o506": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o507": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o508": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 2
+ },
+ "o509": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 1
+ },
+ "o510": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 2
+ },
+ "o511": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 1
+ },
+ "o512": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o513": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 1
+ },
+ "o514": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 3
+ },
+ "o515": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o516": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o517": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o518": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o519": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o520": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 3
+ },
+ "o521": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o522": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o523": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 3
+ },
+ "o524": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o525": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o526": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 1
+ },
+ "o527": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o528": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o529": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o530": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 1
+ },
+ "o531": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o532": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o533": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o534": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o535": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o536": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 2
+ },
+ "o537": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ },
+ "o538": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 3
+ },
+ "o539": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 6,
+  "row_findings": true,
+  "run": 2
+ },
+ "o540": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": false,
+  "run": 2
+ },
+ "o541": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": false,
+  "run": 2
+ },
+ "o542": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o543": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o544": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o545": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 1
+ },
+ "o546": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 1
+ },
+ "o547": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 2
+ },
+ "o548": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 2
+ },
+ "o549": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 1
+ },
+ "o550": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o551": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 2
+ },
+ "o552": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o553": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 1
+ },
+ "o554": {
+  "case": "sweeping-over-a-separate-group",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 2
+ },
+ "o555": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 9,
+  "row_findings": true,
+  "run": 1
+ },
+ "o556": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 3
+ },
+ "o557": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o558": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 3
+ },
+ "o559": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 3
+ },
+ "o560": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o561": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 2
+ },
+ "o562": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 9,
+  "row_findings": false,
+  "run": 1
+ },
+ "o563": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 8,
+  "row_findings": true,
+  "run": 2
+ },
+ "o564": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 1
+ },
+ "o565": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 3,
+  "row_findings": true,
+  "run": 2
+ },
+ "o566": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o567": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 1
+ },
+ "o568": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 2
+ },
+ "o569": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 1
+ },
+ "o570": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o571": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 7,
+  "row_findings": true,
+  "run": 3
+ },
+ "o572": {
+  "case": "hesitating-from-mark-to-mark",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 3
+ },
+ "o573": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 6,
+  "row_findings": false,
+  "run": 2
+ },
+ "o574": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": false,
+  "run": 3
+ },
+ "o575": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 3
+ },
+ "o576": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 3
+ },
+ "o577": {
+  "case": "rereading-squares-on-the-heatmap-slowly",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 10,
+  "row_findings": false,
+  "run": 2
+ },
+ "o578": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 3,
+  "of_sample": 5,
+  "row_findings": true,
+  "run": 3
+ },
+ "o579": {
+  "case": "turning-back-and-forth",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 1,
+  "row_findings": true,
+  "run": 2
+ },
+ "o580": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 1,
+  "row_findings": false,
+  "run": 3
+ },
+ "o581": {
+  "case": "slowing-on-the-heatmap",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 10,
+  "row_findings": true,
+  "run": 3
+ },
+ "o582": {
+  "case": "hesitating-across-the-scatter",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 1,
+  "of_sample": 4,
+  "row_findings": true,
+  "run": 2
+ },
+ "o583": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 8,
+  "row_findings": false,
+  "run": 3
+ },
+ "o584": {
+  "case": "sweeping-between-reads-on-the-bars",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 2,
+  "row_findings": false,
+  "run": 1
+ },
+ "o585": {
+  "case": "rereading-a-row",
+  "arm": "C + Pace Facts + attended examples",
+  "of_run": 2,
+  "of_sample": 5,
+  "row_findings": false,
+  "run": 1
+ }
+}

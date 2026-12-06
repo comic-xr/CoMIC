@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding eval</title>
+<style>
+:root { --text: #1f2328; --muted: #59636e; --page: #ffffff; --rule: #d1d9e0; --code: #f3f4f6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --text: #e6edf3; --muted: #9198a1; --page: #0d1117; --rule: #3d444d;
+                                    --code: #1f242c; }
+}
+:root[data-theme="dark"] { --text: #e6edf3; --muted: #9198a1; --page: #0d1117; --rule: #3d444d; --code: #1f242c; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 72rem; margin: 0 auto; padding: 1rem 16px 3rem; }
+section { border-top: 1px solid var(--rule); padding-top: 0.5rem; margin-top: 1.5rem; }
+table { border-collapse: collapse; display: block; overflow-x: auto; margin: 0.75rem 0; }
+th, td { border: 1px solid var(--rule); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+td ul { margin: 0; padding-left: 1.1rem; min-width: 24rem; }
+code { background: var(--code); padding: 0 0.2rem; border-radius: 3px; }
+figure { margin: 0.75rem 0; }
+figure img { max-width: 100%; max-height: 32rem; border: 1px solid var(--rule); }
+figcaption, footer { color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Finding eval</h1>
+<section id="rule-findings">
+<h2>The decision rule on row Findings (#212)</h2>
+<ol>
+<li>Each accepted offer is run to its end 3 times under the old step prompt and 3 times with row Findings, interleaved. Each Finding given is graded blind to the prompt on <code>answers_offer</code> and <code>correct</code>, each yes or no.</li>
+<li>Row Findings pass only if all of these hold: &quot;answers the offer&quot;, the share of all runs whose Finding answers the offer, an unfinished run counting as no, is more than 5 points above the old prompt&#x27;s; &quot;correct&quot;, the share of the Findings given graded correct, is no more than 5 points below the old prompt&#x27;s; and the share of unfinished runs is no more than 5 points above the old prompt&#x27;s. Otherwise they fail, listing each condition that failed.</li>
+<li>There&#x27;s no verdict when a setting wasn&#x27;t measured, a Finding given isn&#x27;t graded, or a measure scored nothing.</li>
+<li>Beside each comparison stands the case-level p of the difference, an exact two-sided sign-flip test over each case both arms scored, one&#x27;s rate on it minus the other&#x27;s, and how many cases it rests on, over each offer&#x27;s case. It decides nothing.</li>
+</ol>
+<p>Points are percentage points. The rule was fixed in code with its tests before any live call (#212).</p>
+</section>
+<section id="verdict-findings">
+<h2>The verdict on row Findings</h2>
+<p>The verdict: row Findings fail: row Findings&#x27; share of unfinished runs is 17.7 points above the old prompt&#x27;s.</p>
+<table>
+<tr><th>Prompt</th><th>Runs</th><th>Answers the offer</th><th>Correct</th><th>Unfinished</th><th>Findings not graded</th><th>Step calls timed out</th></tr>
+<tr><td>the old prompt</td><td>570</td><td>3/570 (1%)</td><td>148/343 (43%)</td><td>227/570 (40%)</td><td>0</td><td>0/1696 (0%)</td></tr>
+<tr><td>row Findings</td><td>570</td><td>179/570 (31%)</td><td>167/242 (69%)</td><td>328/570 (58%)</td><td>0</td><td>0/1341 (0%)</td></tr>
+</table>
+<p>Row Findings against the old prompt: &quot;answers the offer&quot; 30.9 points above, p = 0.031 over 10 cases; &quot;correct&quot; 25.9 points above, p = 0.078 over 7 cases; the share of unfinished runs 17.7 points above, p = 0.018 over 10 cases.</p>
+<p>Graded by <code>claude-opus-5-5</code>. Grading by an LLM judge isn&#x27;t yet validated against human raters.</p>
+<p>What each verdict leads to:</p>
+<ul>
+<li>row Findings pass: row Findings stay on by default;</li>
+<li>otherwise: the row Findings default flips off, in the same commit as the verdict, and ADR 0009&#x27;s amendment records it.</li>
+</ul>
+</section>
+<footer><p>Every run is in <code>report.md</code>, beside this page.</p></footer>
+</main>
+</body>
+</html>

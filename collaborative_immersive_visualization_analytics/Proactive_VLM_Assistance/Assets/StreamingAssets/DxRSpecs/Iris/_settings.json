@@ -1,0 +1,4 @@
+{
+  "identifierFields": ["Id"],
+  "analysisGoal": "Look for what sets the iris species apart from one another."
+}

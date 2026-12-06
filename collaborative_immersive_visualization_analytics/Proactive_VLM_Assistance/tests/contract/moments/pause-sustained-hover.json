@@ -1,0 +1,194 @@
+{
+  "moment": {
+    "id": "H1",
+    "kind": "pause",
+    "session_time": 6,
+    "utc": "2026-10-23T20:46:11.000000Z",
+    "chart": "C2",
+    "row_index": 7,
+    "since": 3,
+    "sustained": "hover",
+    "record": null,
+    "earlier_record": null
+  },
+  "space": {
+    "dataset": "Iris",
+    "fields": [
+      {
+        "field": "PetalLengthCm",
+        "types": ["quantitative"]
+      },
+      {
+        "field": "PetalWidthCm",
+        "types": ["quantitative"]
+      },
+      {
+        "field": "SepalLengthCm",
+        "types": ["quantitative", "ordinal"]
+      },
+      {
+        "field": "Species",
+        "types": ["nominal"]
+      },
+      {
+        "field": "Id",
+        "types": ["ordinal"]
+      },
+      {
+        "field": "SepalWidthCm",
+        "types": ["quantitative", "ordinal"]
+      }
+    ],
+    "identifier_fields": ["Id"],
+    "analysis_goal": "Look for what sets the iris species apart from one another.",
+    "charts": [
+      {
+        "tag": "C1",
+        "spec": "01-petals-sepals-3d.json",
+        "mark": "sphere",
+        "marks": 150,
+        "encoding": [
+          {
+            "channel": "x",
+            "field": "PetalLengthCm",
+            "type": "quantitative"
+          },
+          {
+            "channel": "y",
+            "field": "PetalWidthCm",
+            "type": "quantitative"
+          },
+          {
+            "channel": "z",
+            "field": "SepalLengthCm",
+            "type": "quantitative"
+          },
+          {
+            "channel": "color",
+            "field": "Species",
+            "type": "nominal"
+          }
+        ]
+      },
+      {
+        "tag": "C2",
+        "spec": "02-sepal-width-bars.json",
+        "mark": "bar",
+        "marks": 150,
+        "encoding": [
+          {
+            "channel": "x",
+            "field": "Id",
+            "type": "ordinal"
+          },
+          {
+            "channel": "y",
+            "field": "SepalWidthCm",
+            "type": "quantitative"
+          },
+          {
+            "channel": "height",
+            "field": "SepalWidthCm",
+            "type": "quantitative"
+          },
+          {
+            "channel": "color",
+            "field": "Species",
+            "type": "nominal"
+          }
+        ]
+      },
+      {
+        "tag": "C3",
+        "spec": "03-sepal-density-heatmap.json",
+        "mark": "rect",
+        "marks": 150,
+        "encoding": [
+          {
+            "channel": "x",
+            "field": "SepalLengthCm",
+            "type": "ordinal"
+          },
+          {
+            "channel": "y",
+            "field": "SepalWidthCm",
+            "type": "ordinal"
+          }
+        ]
+      }
+    ],
+    "view": {
+      "charts_in_view": [],
+      "faced_chart": "C2",
+      "rows_under_ray": [
+        {
+          "chart": "C2",
+          "row_index": 7,
+          "row": {
+            "Id": "8",
+            "SepalWidthCm": "3.7",
+            "Species": "Iris-setosa"
+          }
+        }
+      ]
+    },
+    "attention_history": {
+      "dwells": [],
+      "chart_visits": [
+        {
+          "type": "chart_visit",
+          "id": "V1",
+          "chart": "02-sepal-width-bars.json",
+          "start": 1,
+          "end": null,
+          "viewpoint": null,
+          "skims": []
+        }
+      ]
+    }
+  },
+  "attention_totals": {
+    "dwells": 0,
+    "chart_visits": 1,
+    "seen_rows": 0,
+    "charts": [
+      {
+        "chart": "C1",
+        "chart_visits": 0,
+        "dwells": 0,
+        "rows": 0,
+        "dwell_seconds": 0
+      },
+      {
+        "chart": "C2",
+        "chart_visits": 1,
+        "dwells": 0,
+        "rows": 0,
+        "dwell_seconds": 0
+      },
+      {
+        "chart": "C3",
+        "chart_visits": 0,
+        "dwells": 0,
+        "rows": 0,
+        "dwell_seconds": 0
+      }
+    ]
+  },
+  "previous_cards": [],
+  "captures": {
+    "view": "captures/H1.jpg",
+    "projections": [
+      {
+        "chart": "C2",
+        "side": "front",
+        "file": "projections/C2-front.jpg"
+      },
+      {
+        "chart": "C2",
+        "side": "side",
+        "file": "projections/C2-side.jpg"
+      }
+    ]
+  }
+}

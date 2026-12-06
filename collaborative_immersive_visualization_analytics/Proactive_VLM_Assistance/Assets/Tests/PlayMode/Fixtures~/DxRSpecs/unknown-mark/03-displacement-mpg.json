@@ -1,0 +1,8 @@
+{
+  "data": { "url": "unknown-mark.csv", "linked": "true" },
+  "mark": "cube",
+  "encoding": {
+    "x": { "field": "Displacement", "type": "quantitative" },
+    "y": { "field": "Miles_per_Gallon", "type": "quantitative" }
+  }
+}

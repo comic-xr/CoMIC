@@ -1,0 +1,1 @@
+{"label":"offer","mark_structure":null,"behaviour":"The User reads three bars, Dwells of 1.4 s, 0.8 and 0.9 s apart, then sweeps the ray over 12 neighbouring bars further left and back, 24 touches, each a Skim, reads one of the swept bars, and stops.","rows_shuffled_by_seed":101,"expected_fields":["SepalWidthCm"]}

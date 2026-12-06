@@ -1,0 +1,10 @@
+{
+  "data": { "url": "Iris.csv", "linked": "true" },
+  "mark": "sphere",
+  "encoding": {
+    "x": { "field": "PetalLengthCm", "type": "quantitative" },
+    "y": { "field": "PetalWidthCm", "type": "quantitative" },
+    "z": { "field": "SepalLengthCm", "type": "quantitative" },
+    "color": { "field": "Species", "type": "nominal" }
+  }
+}
