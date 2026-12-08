@@ -810,11 +810,11 @@ Adaptive controller completed the combined picture-and-audio troubleshooting sce
 
 # Authors
 
-**Bhuvitha Tummala**  
+**Joshitha Keetha**  
 Department of Computer Science  
 George Mason University
 
-**Joshitha Keetha**  
+**Bhuvitha Tummala**  
 Department of Computer Science  
 George Mason University
 
