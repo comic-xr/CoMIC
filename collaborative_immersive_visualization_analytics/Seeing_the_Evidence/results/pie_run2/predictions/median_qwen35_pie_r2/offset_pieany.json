@@ -1,0 +1,10 @@
+{
+ "chart": "pieany",
+ "offset": {
+  "Share_percent": 0.05
+ },
+ "offset_video": {
+  "Share_percent": 0.1
+ },
+ "synthetic_clips": 5
+}
