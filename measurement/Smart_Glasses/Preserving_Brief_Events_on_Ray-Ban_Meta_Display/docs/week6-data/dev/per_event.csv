@@ -1,0 +1,16 @@
+clip,event,duration_class,view,visible_ms,frames_offered,preserved,detected,on_time,response_ms,detected_frames,failure_class,event_frames_processed,event_frames_from_protected,first_event_inference_ms,event_results_by_deadline,miss_cause,repeat,policy,threshold,ref_detected,ref_on_time,ref_response_ms
+live-1793249525029,0,0.5,stationary,2874.7,69,True,True,False,1741.9,1,late,9,,251.1,2,detector,1,P0,,True,False,1148.5
+live-1793249525029,0,0.5,stationary,2874.7,67,True,True,False,2745.0,4,late,9,,1235.6,0,scheduler,1,P1,,True,False,1148.5
+live-1793249525029,0,0.5,stationary,2874.7,66,True,True,False,1556.5,2,late,10,5,380.3,2,detector,1,P2,0.003121,True,False,1148.5
+live-1793249647592,0,1.5,stationary,3458.0,84,True,True,False,1789.7,5,late,23,,110.7,9,detector,1,P0,,True,False,1470.9
+live-1793249647592,0,1.5,stationary,3458.0,82,True,True,False,2850.0,4,late,10,,1129.8,0,scheduler,1,P1,,True,False,1470.9
+live-1793249647592,0,1.5,stationary,3458.0,82,True,True,False,2548.1,2,late,10,5,501.2,1,detector,1,P2,0.003121,True,False,1470.9
+live-1793313289553,0,1.5,head_turn,1666.5,40,True,True,True,514.8,5,on_time,6,,276.6,2,,1,P0,,True,True,95.2
+live-1793313289553,0,1.5,head_turn,1666.5,39,True,True,False,1396.6,5,late,6,,1148.2,0,scheduler,1,P1,,True,True,95.2
+live-1793313289553,0,1.5,head_turn,1666.5,40,True,True,True,538.6,5,on_time,5,2,265.6,1,,1,P2,0.003121,True,True,95.2
+live-1793313382488,0,0.5,head_turn,1624.8,39,True,True,False,1892.9,1,late,5,,418.2,2,detector,1,P0,,True,True,591.8
+live-1793313382488,0,0.5,head_turn,1624.8,40,True,True,False,2591.2,2,late,6,,1143.4,0,scheduler,1,P1,,True,True,591.8
+live-1793313382488,0,0.5,head_turn,1624.8,39,True,True,False,1486.0,2,late,5,2,385.8,1,detector,1,P2,0.003121,True,True,591.8
+live-1793313482775,0,0.5,head_turn,1291.5,32,True,True,True,672.5,3,on_time,5,,182.8,3,,1,P0,,True,True,172.1
+live-1793313482775,0,0.5,head_turn,1291.5,31,True,True,False,2048.9,2,late,4,,1199.7,0,scheduler,1,P1,,True,True,172.1
+live-1793313482775,0,0.5,head_turn,1291.5,32,True,True,False,2038.2,1,late,5,2,257.0,1,detector,1,P2,0.003121,True,True,172.1

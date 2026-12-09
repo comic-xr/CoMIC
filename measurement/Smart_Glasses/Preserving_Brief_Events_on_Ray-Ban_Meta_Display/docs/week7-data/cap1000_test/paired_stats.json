@@ -1,0 +1,107 @@
+{
+ "events": 11,
+ "repeats_per_event": [
+  2
+ ],
+ "bootstrap": 20000,
+ "seed": 692,
+ "per_policy": {
+  "P0": {
+   "mean_on_time_fraction": 0.0455,
+   "ci95": [
+    0.0,
+    0.1364
+   ]
+  },
+  "P1": {
+   "mean_on_time_fraction": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "P2": {
+   "mean_on_time_fraction": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "pairs": {
+  "P1-P0": {
+   "mean_diff": -0.0455,
+   "ci95": [
+    -0.1364,
+    0.0
+   ],
+   "events_better": 0,
+   "events_worse": 1,
+   "events_tied": 10,
+   "sign_test_p": 1.0
+  },
+  "P2-P0": {
+   "mean_diff": -0.0455,
+   "ci95": [
+    -0.1364,
+    0.0
+   ],
+   "events_better": 0,
+   "events_worse": 1,
+   "events_tied": 10,
+   "sign_test_p": 1.0
+  },
+  "P2-P1": {
+   "mean_diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "events_better": 0,
+   "events_worse": 0,
+   "events_tied": 11,
+   "sign_test_p": 1.0
+  }
+ },
+ "event_fractions": {
+  "P0": [
+   0.0,
+   0.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "P1": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "P2": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

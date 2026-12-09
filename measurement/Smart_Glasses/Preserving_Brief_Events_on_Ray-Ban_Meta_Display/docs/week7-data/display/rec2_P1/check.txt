@@ -1,0 +1,12 @@
+PASS rows present  [1746 rows]
+PASS policy
+PASS unique (session, frame_seq)
+PASS finalized
+PASS dispatch_ns on every processed row
+PASS timestamps ordered
+PASS depth_after <= capacity (3)
+PASS every display_update maps to a processed, detected ledger row
+PASS no display errors logged  [errors 0, clear failed 0]
+rows 1746, processed 1051, detected 48; display attempted 3, errors 0, cleared ok 2, ended by device 0, image sizes ['504x896']
+log reaches back to the stream start: yes
+SESSION COMPLETE

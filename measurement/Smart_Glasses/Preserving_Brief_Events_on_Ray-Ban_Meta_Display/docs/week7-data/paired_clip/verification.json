@@ -1,0 +1,45 @@
+{
+ "events": 11,
+ "event_runs_per_policy": {
+  "P0": 33,
+  "P1": 33,
+  "P2": 33
+ },
+ "totals": {
+  "P0": {
+   "on_time": 6,
+   "detected": 26,
+   "preserved": 33,
+   "event_runs": 33
+  },
+  "P1": {
+   "on_time": 1,
+   "detected": 26,
+   "preserved": 33,
+   "event_runs": 33
+  },
+  "P2": {
+   "on_time": 7,
+   "detected": 24,
+   "preserved": 33,
+   "event_runs": 33
+  }
+ },
+ "origin_sensitivity": {
+  "P0": {
+   "on_time_median_origin": 6,
+   "on_time_own_callback_origin": 6
+  },
+  "P1": {
+   "on_time_median_origin": 1,
+   "on_time_own_callback_origin": 1
+  },
+  "P2": {
+   "on_time_median_origin": 7,
+   "on_time_own_callback_origin": 7
+  }
+ },
+ "published_rows": 99,
+ "rows_compared": 99,
+ "mismatches": []
+}

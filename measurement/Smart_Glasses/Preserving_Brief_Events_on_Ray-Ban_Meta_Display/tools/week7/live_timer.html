@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live session timer</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#111;--mut:#667;--card:#fff;--now:#d9480f;--soon:#e8a400;--ok:#2b8a3e}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#f2f3f5;--mut:#9aa;--card:#1e2127}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;text-align:center}
+main{max-width:720px;margin:0 auto;padding:16px}
+#banner{border-radius:16px;padding:28px 12px;margin:12px 0;background:var(--card);font-size:2rem;font-weight:700;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+#banner.soon{background:var(--soon);color:#111}#banner.now{background:var(--now);color:#fff}
+#clock{font-size:6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#phase{font-size:1.3rem;color:var(--mut);margin:6px 0}
+#bar{height:18px;background:var(--card);border-radius:9px;position:relative;margin:18px 0;overflow:hidden}
+#fill{height:100%;width:0;background:var(--ok)}
+.tick{position:absolute;top:0;width:3px;height:100%;background:var(--now)}
+button,select{font-size:1.1rem;padding:12px 22px;border-radius:10px;border:1px solid var(--mut);background:var(--card);color:var(--fg);margin:4px}
+button.go{background:var(--ok);color:#fff;border:0;font-weight:700}
+table{margin:14px auto;border-collapse:collapse;font-size:1rem}td,th{padding:6px 14px;border-bottom:1px solid var(--card)}
+tr.done{opacity:.4}tr.cur{font-weight:800}
+</style></head><body><main>
+<h2>Live glasses session <select id="sel"></select> <span id="pol"></span></h2>
+<div id="phase">Press START when the stream starts</div>
+<div id="clock">0:00</div>
+<div id="bar"><div id="fill"></div></div>
+<div id="banner">Ready</div>
+<button class="go" id="go">START (space)</button><button id="rs">Reset</button>
+<table id="tb"></table>
+<p style="color:var(--mut)">Time 0 = the moment you start the stream. Cue banner turns yellow 3 s before and red at the cue. Sound on.</p>
+</main>
+<script>
+const DATA={"1": {"policy": "P2", "cues": [{"t": 11, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 35, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 52, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 70, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 94, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 111, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "2": {"policy": "P2", "cues": [{"t": 6, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 21, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 46, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 67, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 84, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 100, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "3": {"policy": "P1", "cues": [{"t": 19, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 38, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 51, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 70, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 83, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 99, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "4": {"policy": "P0", "cues": [{"t": 11, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 29, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 54, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 77, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 93, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 115, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "5": {"policy": "P2", "cues": [{"t": 9, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 27, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 40, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 75, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 87, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 114, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "6": {"policy": "P1", "cues": [{"t": 5, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 31, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 54, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 76, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 93, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 108, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "7": {"policy": "P1", "cues": [{"t": 6, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 30, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 42, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 75, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 88, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 110, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "8": {"policy": "P0", "cues": [{"t": 5, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 31, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 50, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 67, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 81, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 98, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "9": {"policy": "P0", "cues": [{"t": 15, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 28, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 52, "cond": "stationary", "text": "lift the bottle into view for about 1 s, then lower it"}, {"t": 81, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 93, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}, {"t": 107, "cond": "head_motion", "text": "turn the head across the bottle on the stand, then back"}]}, "rec": {"policy": "DISPLAY RECORDING", "len": 70, "cues": [{"t": 8, "cond": "hold", "text": "hold"}, {"t": 23, "cond": "hold", "text": "hold"}, {"t": 38, "cond": "hold", "text": "hold"}]}};let LEN=120;
+const sel=document.getElementById('sel'),banner=document.getElementById('banner'),clock=document.getElementById('clock'),phase=document.getElementById('phase'),fill=document.getElementById('fill'),tb=document.getElementById('tb'),bar=document.getElementById('bar');
+Object.keys(DATA).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o)});
+let t0=null,raf=null,last=-1,ctx=null;
+function beep(f,d){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.value=.25;o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+function say(m){try{speechSynthesis.speak(new SpeechSynthesisUtterance(m))}catch(e){}}
+function what(c){if(c.cond==='hold')return 'HOLD THE BOTTLE STEADY in view for 5 s, facing the camera, then lower it';return c.cond==='stationary'?'LIFT THE BOTTLE into view (about 1 s), then lower it':'TURN YOUR HEAD across the bottle, then back'}
+function build(){const s=DATA[sel.value];LEN=s.len||120;document.getElementById('pol').textContent='policy '+s.policy;bar.querySelectorAll('.tick').forEach(x=>x.remove());
+ s.cues.forEach(c=>{const d=document.createElement('div');d.className='tick';d.style.left=(c.t/LEN*100)+'%';bar.appendChild(d)});
+ tb.innerHTML='<tr><th>Time</th><th>Block</th><th>What to do</th></tr>'+s.cues.map((c,i)=>`<tr id="r${i}"><td>${c.t} s</td><td>${c.cond==='hold'?'hold 5 s':c.cond==='stationary'?'sit still':'head motion'}</td><td>${what(c)}</td></tr>`).join('');}
+function tick(){const e=(performance.now()-t0)/1000;const s=DATA[sel.value];LEN=s.len||120;
+ clock.textContent=Math.floor(e/60)+':'+String(Math.floor(e%60)).padStart(2,'0');fill.style.width=Math.min(100,e/LEN*100)+'%';
+ phase.textContent=s.len?(e<LEN?'DISPLAY RECORDING: bottle out of view until told; watch the glasses card':'DONE'):(e<60?'STATIONARY block: sit still, bottle in view on the table':e<LEN?'HEAD MOTION block: bottle on its stand':'DONE');
+ let nxt=s.cues.find(c=>c.t>e-(c.cond==='hold'?5:2));let cls='',msg='Wait for the next cue';
+ s.cues.forEach((c,i)=>{const r=document.getElementById('r'+i);r.className=c.t<e-(c.cond==='hold'?5:2)?'done':(c===nxt?'cur':'')});
+ if(e>=LEN){cls='now';msg='TIME IS UP: stop the stream, then tell Claude "recording done" (or "session done")'}
+ else if(nxt){const d=nxt.t-e;if(d<=0){cls='now';msg='NOW: '+what(nxt)}else if(d<=3){cls='soon';msg='GET READY ('+Math.ceil(d)+')'}else msg='Next cue in '+Math.ceil(d)+' s: '+(nxt.cond==='hold'?'hold the bottle':nxt.cond==='stationary'?'lift the bottle':'turn your head')}
+ banner.className=cls;banner.textContent=msg;
+ const key=Math.floor(e);if(key!==last){last=key;
+  if(s.cues.some(c=>c.t===key)){beep(880,.4);say(s.cues.find(c=>c.t===key).cond==='hold'?'now, hold the bottle steady':s.cues.find(c=>c.t===key).cond==='stationary'?'now, lift the bottle':'now, turn your head')}
+  else if(s.cues.some(c=>c.t-3===key)){beep(520,.15)}
+  if(key===LEN){beep(660,.8);say('Time is up. Stop the stream.')}}
+ if(e<LEN+8)raf=requestAnimationFrame(tick)}
+function start(){if(t0)return;t0=performance.now();last=-1;beep(660,.3);raf=requestAnimationFrame(tick)}
+function reset(){cancelAnimationFrame(raf);t0=null;clock.textContent='0:00';fill.style.width='0';banner.className='';banner.textContent='Ready';phase.textContent='Press START when the stream starts';build()}
+document.getElementById('go').onclick=start;document.getElementById('rs').onclick=reset;sel.onchange=reset;
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();start()}});
+sel.value=new URLSearchParams(location.search).get('s')||sel.value;build();
+</script></body></html>

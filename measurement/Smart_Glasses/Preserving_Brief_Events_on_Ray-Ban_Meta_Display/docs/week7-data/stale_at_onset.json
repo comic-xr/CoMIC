@@ -1,0 +1,54 @@
+{
+ "week6_test": {
+  "P0": {
+   "event_runs": 33,
+   "pre_event": 20,
+   "in_event": 13,
+   "post_event": 0,
+   "age_ms_median": 146.7,
+   "delay_from_onset_ms_median": 87.6
+  },
+  "P1": {
+   "event_runs": 33,
+   "pre_event": 33,
+   "in_event": 0,
+   "post_event": 0,
+   "age_ms_median": 1038.7,
+   "delay_from_onset_ms_median": 135.9
+  },
+  "P2": {
+   "event_runs": 33,
+   "pre_event": 28,
+   "in_event": 5,
+   "post_event": 0,
+   "age_ms_median": 214.7,
+   "delay_from_onset_ms_median": 131.4
+  }
+ },
+ "week7_cap1000_test": {
+  "P0": {
+   "event_runs": 22,
+   "pre_event": 6,
+   "in_event": 16,
+   "post_event": 0,
+   "age_ms_median": 134.0,
+   "delay_from_onset_ms_median": 530.0
+  },
+  "P1": {
+   "event_runs": 22,
+   "pre_event": 22,
+   "in_event": 0,
+   "post_event": 0,
+   "age_ms_median": 3127.4,
+   "delay_from_onset_ms_median": 514.3
+  },
+  "P2": {
+   "event_runs": 22,
+   "pre_event": 18,
+   "in_event": 4,
+   "post_event": 0,
+   "age_ms_median": 913.3,
+   "delay_from_onset_ms_median": 682.3
+  }
+ }
+}

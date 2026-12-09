@@ -1,0 +1,59 @@
+{
+ "dataset": "w7_insertion_photo_v1",
+ "note": "SUPPLEMENTARY dataset. The inserted stills are USER PHOTOGRAPHS (bottle / same scene without the bottle), centre-cropped to the footage size. Base footage = segments of bottle-absent DEVELOPMENT recordings. Held-out clips are not used. Box derived by photo_plan.py: {\"box_source\": \"set by hand after looking at the cropped photograph (camera moved between the photographs)\"}",
+ "clips_root": "~/Downloads/week5_work/clips",
+ "timing": "regular_24fps",
+ "start_rel": 60,
+ "frames": [
+  6,
+  12,
+  24,
+  36
+ ],
+ "modes": [
+  "full_frame",
+  "composite_box"
+ ],
+ "bases": [
+  {
+   "clip": "live-1793313733313",
+   "first": 720,
+   "count": 150,
+   "scene": "neg-hand"
+  },
+  {
+   "clip": "live-1793313873475",
+   "first": 80,
+   "count": 150,
+   "scene": "neg-hand"
+  },
+  {
+   "clip": "live-1793313974103",
+   "first": 150,
+   "count": 150,
+   "scene": "neg-lighting"
+  }
+ ],
+ "sources": {
+  "bottle": {
+   "image": "/Users/pranav/Downloads/week7_work/photos/bottle4.png",
+   "box": [
+    208,
+    350,
+    296,
+    580
+   ],
+   "why": "user photograph with the bottle; box set by hand (camera moved between the photographs)"
+  },
+  "control": {
+   "image": "/Users/pranav/Downloads/week7_work/photos/control4_aligned.png",
+   "box": [
+    208,
+    350,
+    296,
+    580
+   ],
+   "why": "same scene without the bottle, same box Control shifted by (15.6, 46.7) px (ECC translation, score 0.994) to line up with the bottle photograph; nothing else changed."
+  }
+ }
+}

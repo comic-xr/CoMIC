@@ -1,0 +1,14 @@
+11-12 19:58:20.920 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=227 confidence=0.613
+11-12 19:58:21.972 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=255 confidence=0.754
+11-12 19:58:22.989 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=280 confidence=0.719
+11-12 19:58:24.059 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=304 confidence=0.699
+11-12 19:58:25.078 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=327 confidence=0.719
+11-12 19:58:30.203 31506 31506 I CameraAccess:CameraViewModel: live event=display_cleared ok=true after_ms=5000
+11-12 19:58:36.645 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=601 confidence=0.613
+11-12 19:58:38.350 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=639 confidence=0.500
+11-12 19:58:39.438 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=667 confidence=0.523
+11-12 19:58:44.756 31506 31506 I CameraAccess:CameraViewModel: live event=display_cleared ok=true after_ms=5000
+11-12 19:58:51.968 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=963 confidence=0.570
+11-12 19:58:53.021 31506 32459 I CameraAccess:CameraViewModel: live event=display_update session=3 frame_seq=988 confidence=0.637
+11-12 19:58:58.236 31506 31506 I CameraAccess:CameraViewModel: live event=display_cleared ok=true after_ms=5000
+11-12 19:59:24.350 31506 31506 I CameraAccess:CameraViewModel: live event=display_released reason=session_ended

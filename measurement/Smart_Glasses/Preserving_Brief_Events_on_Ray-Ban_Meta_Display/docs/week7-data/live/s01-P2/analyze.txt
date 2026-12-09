@@ -1,0 +1,34 @@
+
+=== policy P2: 2873 frames, sessions [1]
+  outcomes: {'dropped': 1698, 'processed': 1174, 'stale': 1}  drop reasons: {'fallback_replaced': 1697, 'session_stopped': 1}
+  arrival_to_dispatch_ms: n=1174 median=35.90 min=0.00 max=226.18 mean=60.84 p95=190.72
+  arrival_to_inference_start_ms: n=1174 median=55.64 min=9.02 max=247.09 mean=80.39 p95=211.07
+  arrival_to_result_ms: n=1174 median=138.94 min=67.76 max=339.40 mean=162.58 p95=295.06
+  inference_ms: n=1174 median=82.91 min=48.00 max=118.18 mean=82.00 p95=93.08
+  convert_ms: n=1174 median=19.73 min=6.22 max=84.99 mean=18.96 p95=25.31
+  max depth at arrival: 2  detections: 34  confidence: n=34 median=0.55 min=0.50 max=0.70 mean=0.57 p95=0.70
+  callback_to_result_ms: n=1174 median=212.52 min=117.89 max=453.00 mean=238.10 p95=379.39
+  scheduler_admission_us: n=2873 median=84.51 min=12.21 max=4994.39 mean=93.08 p95=176.51
+  p2_feature_us: n=2873 median=4439.05 min=850.42 max=52812.91 mean=4253.24 p95=6772.01
+  p2_feature_cpu_us: n=2873 median=4084.72 min=868.53 max=52664.31 mean=3940.97 p95=6583.74
+  p2_change: n=2872 median=0.00 min=0.00 max=0.08 mean=0.00 p95=0.01
+  pixel_bytes_max: 8214006
+  owned_images_max: 5
+  p2_admission_slots: {'fallback': 2527, 'direct': 35, 'protected': 311}
+  p2_dispatch_slots: {'direct': 35, 'protected': 311, 'fallback': 828}
+  span 120.5s  arrival 23.84/s  processed 9.74/s
+  [PASS] one row per frame
+  [PASS] queue depth at arrival <= 2 - max 2
+  [PASS] arrival <= dispatch <= inference start <= end <= result
+  [PASS] inference intervals never overlap (one worker)
+  [PASS] P2 never reports latest_replaced/queue_full
+  [PASS] P2 occupancy recorded on every admitted row
+  [PASS] P2 protected frame never dropped (except stop)
+  [PASS] P2 change in [0, 1]
+  [PASS] P2 one threshold per file set - ['0.003121']
+  [PASS] P2 protected admissions all have change > threshold
+  [PASS] app-owned pixel bytes <= 32 MiB - max 8214006
+  [PASS] app-owned images in use <= 8 - max 5
+  [PASS] no unfinalized frames
+
+INVARIANT CHECKS: ALL PASS

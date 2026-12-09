@@ -1,0 +1,32 @@
+{
+ "set": "test",
+ "runs": 144,
+ "expected_runs": 144,
+ "git_commits": [
+  "db36b96"
+ ],
+ "frozen_threshold": 0.003121,
+ "recomputed": {
+  "P0": {
+   "e2e_ms_median": 393.3550005,
+   "processed": 4750,
+   "negative_e2e": 0
+  },
+  "P1": {
+   "e2e_ms_median": 1266.686789,
+   "processed": 5142,
+   "negative_e2e": 0
+  },
+  "P2": {
+   "e2e_ms_median": 409.96049,
+   "processed": 5140,
+   "negative_e2e": 0
+  }
+ },
+ "problems": [],
+ "warnings": [
+  "live-1793251760849 P0-r2: 1 processed row(s) without dispatch_ns (ledger race)",
+  "live-1793252077256 P2-t0.003121-r1: 1 processed row(s) without dispatch_ns (ledger race)"
+ ],
+ "passed": true
+}

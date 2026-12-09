@@ -1,0 +1,47 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local / machine-specific config and credentials
+local.properties
+*.jks
+*.keystore
+*.pem
+.env
+.env.*
+secrets.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Native build / captures
+.externalNativeBuild/
+.cxx/
+/captures/
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local tooling config
+.claude/
+
+__pycache__/
+*.pyc
+
+docs/final/report/build/
+docs/final/demo/

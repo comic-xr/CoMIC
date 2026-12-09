@@ -1,0 +1,14 @@
+2026-11-03T16:49:04-0500 set=dev label=week6_dev clips=8 threshold=0.003121 phone_p2_threshold=0.003121 repeats=1
+2026-11-03T16:51:32-0500 built + installed commit db36b96
+2026-11-03T16:51:34-0500 start week6_dev (resume=1, shuffle_seed=692)
+2026-11-03T17:04:56-0500 instrumentation finished: OK (1 test)
+2026-11-03T17:04:58-0500 pulled week6_dev: 24 of 24 planned runs have stats.json
+2026-11-03T17:06:39-0500 manifest frozen (threshold 0.003121, commit db36b96, annotations sha f842ec15610c); dev dry run PASSED
+2026-11-03T17:06:39-0500 set=test label=week6_test clips=16 threshold=0.003121 phone_p2_threshold=0.003121 repeats=3
+2026-11-03T17:06:43-0500 start week6_test (resume=1, shuffle_seed=692)
+2026-11-03T17:07:11-0500 metrics: added lost_before_scheduler (delivered - offered) after the dev dry run, before any test result was read
+2026-11-03T17:19:49-0500 metrics: added first_event_inference_ms and event_frames_from_protected (analysis only) before any test result was read
+2026-11-03T18:16:32-0500 instrumentation finished: OK (1 test)
+2026-11-03T18:16:39-0500 pulled week6_test: 144 of 144 planned runs have stats.json
+2026-11-03T18:18:16-0500 verify: 2 test runs have one processed row each without dispatch_ns (FrameLedger ordering race, logging only); verifier reports them as warnings
+2026-11-03T18:20:17-0500 metrics: added miss_cause attribution and P2 protected/min by view AFTER reading test results (attribution only; on-time/preserved/latency/false-report definitions unchanged)

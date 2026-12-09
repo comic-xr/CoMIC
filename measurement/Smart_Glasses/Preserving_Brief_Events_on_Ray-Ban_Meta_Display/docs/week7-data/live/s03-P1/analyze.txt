@@ -1,0 +1,26 @@
+
+=== policy P1: 2888 frames, sessions [1]
+  outcomes: {'processed': 1179, 'dropped': 1708, 'stale': 1}  drop reasons: {'queue_full': 1706, 'session_stopped': 2}
+  arrival_to_dispatch_ms: n=1179 median=282.79 min=0.00 max=358.31 mean=275.05 p95=320.43
+  arrival_to_inference_start_ms: n=1179 median=302.75 min=77.67 max=374.43 mean=295.46 p95=342.56
+  arrival_to_result_ms: n=1179 median=384.64 min=161.81 max=461.56 mean=378.00 p95=427.69
+  inference_ms: n=1179 median=83.07 min=58.11 max=119.56 mean=82.34 p95=92.31
+  convert_ms: n=1179 median=20.90 min=6.64 max=75.68 mean=19.88 p95=25.88
+  max depth at arrival: 3  detections: 6  confidence: n=6 median=0.56 min=0.50 max=0.57 mean=0.55
+  callback_to_result_ms: n=1179 median=463.95 min=235.75 max=590.38 mean=463.84 p95=523.62
+  scheduler_admission_us: n=2888 median=54.46 min=7.77 max=2242.76 mean=59.77 p95=112.79
+  pixel_bytes_max: 9131508
+  owned_images_max: 6
+  span 121.3s  arrival 23.82/s  processed 9.72/s
+  [PASS] one row per frame
+  [PASS] queue depth at arrival <= 3 - max 3
+  [PASS] arrival <= dispatch <= inference start <= end <= result
+  [PASS] inference intervals never overlap (one worker)
+  [PASS] dispatch order follows frame order
+  [PASS] P1 never replaces (no latest_replaced)
+  [PASS] P1 never reports fallback_replaced
+  [PASS] app-owned pixel bytes <= 32 MiB - max 9131508
+  [PASS] app-owned images in use <= 8 - max 6
+  [PASS] no unfinalized frames
+
+INVARIANT CHECKS: ALL PASS

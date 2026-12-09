@@ -1,0 +1,42 @@
+{
+ "clip_id": "ins-733313-composite_box-control-6f",
+ "dataset": "w7_insertion_scene2_v1",
+ "base_clip": "live-1793313733313",
+ "base_first_record": 720,
+ "base_record_count": 150,
+ "base_frames_rbf_sha256": "1ece35f095e413ac9ad9f2057b2a70d667b61aa1eb648289d3ff28958d439e74",
+ "timing": "regular_24fps",
+ "mode": "composite_box",
+ "content": "control",
+ "replaced_frames": 6,
+ "start_idx": 60,
+ "end_idx": 65,
+ "start_pts_us": 1299019000,
+ "end_pts_us": 1299227311,
+ "interval_ms": 250.0,
+ "frames_total": 150,
+ "source": {
+  "clip": "live-1793313289553",
+  "idx": 474,
+  "box": [
+   338,
+   378,
+   433,
+   674
+  ],
+  "why": "same recording, same room, shortly before the bottle enters view (a different camera angle); offline detector reports no bottle",
+  "source_sha256": "28edbb7e88b3670f374cba95422fe28c2be07b2c4046156ff804f0765092ba18",
+  "origin": "frame of an existing REAL glasses recording (stand-in; NOT a new photograph)",
+  "fit": "none (same resolution as the base footage)"
+ },
+ "composite_feather_px": 12,
+ "encoder": {
+  "codec": "libx265",
+  "crf": "16",
+  "preset": "fast",
+  "x265_params": "keyint=48:min-keyint=48:scenecut=0:bframes=0:repeat-headers=1:log-level=error",
+  "ffmpeg": "ffmpeg version 8.1 Copyright (c) 2000-2026 the FFmpeg developers"
+ },
+ "output_frames_rbf_sha256": "2c23c134caa10091708001b40f1db5b090b015cc1609aeae49a12a688c436fcd",
+ "built_at_commit": "96b2d8d"
+}
