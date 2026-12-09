@@ -1,0 +1,16 @@
+\newcommand{\insertionfigure}{%
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\small, >={Latex[length=2mm]}]
+\draw[fill=gray!15] (0,0) rectangle (3.2,0.9); \draw[fill=orange!35] (3.2,0) rectangle (4.6,0.9); \draw[fill=gray!15] (4.6,0) rectangle (8.2,0.9);
+\node at (1.6,0.45) {original frames}; \node[font=\footnotesize, align=center] at (3.9,0.45) {picture\\N frames};
+\node at (4.1,1.35) {150-frame bottle-absent segment, exact 24\,fps grid};
+\node[font=\footnotesize] at (4.1,-0.45) {N $=$ 6, 12, 24 or 36 frames (0.25, 0.5, 1.0, 1.5\,s)};
+% full-frame
+\draw[fill=orange!35] (0.4,-3.6) rectangle (2.6,-1.4); \node[font=\footnotesize, align=center] at (1.5,-2.5) {whole frame\\= picture};
+\node[font=\footnotesize, align=center] at (1.5,-4.1) {full-frame};
+% composite
+\draw[fill=gray!15] (3.6,-3.6) rectangle (5.8,-1.4); \draw[fill=orange!35] (4.3,-3.0) rectangle (5.1,-1.9); \node[font=\scriptsize] at (4.7,-2.45) {bottle};
+\node[font=\footnotesize, align=center] at (4.7,-4.1) {composite};
+\node[font=\footnotesize, align=center] at (7.3,-2.5) {controls:\\bottle-free\\pictures;\\re-encode only};
+\draw[->, thick] (3.9,-0.8) -- (1.5,-1.3); \draw[->, thick] (3.9,-0.8) -- (4.7,-1.3);
+\end{tikzpicture}}}
