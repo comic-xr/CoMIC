@@ -28,10 +28,10 @@ Each member must create their own pull request. Shared work is credited to both 
 | `RESULTS_SUMMARY.csv` | Call-count accuracy totals recomputed from the saved predictions. |
 | `DATASET_INDEX.csv` | Call-level metadata and Drive links to 100 captures, videos, and timing files. |
 | `TIMING_REVIEW_SUMMARY.md` | Recovered annotation method and known exceptions requiring review. |
-| `FINAL_REPORT.pdf` | Report supplied by the authors on December 2, 2026; unchanged copy. |
+| `FINAL_REPORT.pdf` | Final IEEE-format report: seven main-content pages, followed by references and supplementary appendices. |
 | `FINAL_PRESENTATION.pdf` | Twelve-slide presentation supplied by the authors on December 2, 2026; unchanged PDF copy. |
 
-The authors supplied the final report and presentation PDFs on December 2, 2026. They are included without text changes; the editable PowerPoint can be added if available. The archival code is included as a ZIP to keep this GitHub directory flat under the course's no-new-directories instruction. Extracting it locally for execution is separate from adding new directories to GitHub. Do not commit the extracted `analysis/` directory unless the course staff permits that layout.
+The final report was updated for the December 10 check-in using the recovered expanded advisor-feedback revision. It has seven main-content pages, references on page eight, and supplementary pooled/frozen tests on page nine. Its title matches the official project title, and recording-derived automatic timing is explicitly qualified. The twelve-slide presentation remains the author-supplied December 2 PDF; the editable PowerPoint can be added if available. The archival code is included as a ZIP to keep this GitHub directory flat under the course's no-new-directories instruction. Extracting it locally for execution is separate from adding new directories to GitHub. Do not commit the extracted `analysis/` directory unless the course staff permits that layout.
 
 ## Dataset
 
@@ -169,4 +169,4 @@ Raw extraction scripts remain in the archive for provenance. `extract.py` expect
 
 ## Submission status
 
-Initial resource check-in for Team3_Fall26. The author-supplied report and slides are included, and the raw dataset is linked through Drive. Full model retraining has not been repeated during packaging. No historical-archive evaluation is claimed as a completed validated test. Each teammate remains responsible for their own pull request and submission screenshot.
+Final resource update for Team3_Fall26 on December 10, 2026. The expanded final report and presentation are included, and the raw dataset is linked through Drive. Nithin’s resource submission is PR #97; Sahithi’s heuristic documentation contribution is PR #99. Both README contributions should be retained when integrating the pull requests. Full model retraining has not been repeated during packaging. No historical-archive evaluation is claimed as a completed validated test. Each teammate remains responsible for their own pull request and submission screenshot.
