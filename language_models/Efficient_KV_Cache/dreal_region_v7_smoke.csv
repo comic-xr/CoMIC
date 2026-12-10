@@ -1,0 +1,2 @@
+index,condition,method,question,prediction,references,correct,first_token,original_tokens,retained_tokens,avg_original_region_selected,avg_panel_region_selected
+0,distractor,region_v7_c,what is the brand of this camera?,Dakota Digital.,"[""nous les gosses"", ""dakota"", ""clos culombu"", ""dakota digital"", ""dakota"", ""dakota"", ""dakota digital"", ""dakota digital"", ""dakota"", ""dakota""]",1,D,1352,64,32.49,3.5

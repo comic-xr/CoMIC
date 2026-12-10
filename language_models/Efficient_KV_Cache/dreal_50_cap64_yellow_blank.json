@@ -1,0 +1,17 @@
+{
+  "fullkv_yellow_blank": {
+    "correct": 36,
+    "total": 50,
+    "accuracy_percent": 72.0,
+    "average_original_tokens": 1465.3,
+    "average_retained_kv_mb": 51.514
+  },
+  "compressed_yellow_blank": {
+    "correct": 25,
+    "total": 50,
+    "accuracy_percent": 50.0,
+    "average_original_tokens": 1465.3,
+    "average_retained_kv_mb": 2.25
+  },
+  "notes": "Fifty-example preliminary benchmark. Normalized exact match, not official TextVQA accuracy. Both methods use manual greedy decoding. Images have matched canvas dimensions within each pair."
+}

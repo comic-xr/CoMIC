@@ -1,0 +1,21 @@
+index,question,prediction,references,correct,latency_seconds,peak_allocated_gpu_gb
+0,what is the brand of this camera?,Dakota Digital,"[""nous les gosses"", ""dakota"", ""clos culombu"", ""dakota digital"", ""dakota"", ""dakota"", ""dakota digital"", ""dakota digital"", ""dakota"", ""dakota""]",1,3.133,7.328
+1,what does the small white text spell?,copenhagen,"[""copenhagen"", ""copenhagen"", ""copenhagen"", ""copenhagen"", ""copenhagen"", ""thursday"", ""copenhagen"", ""copenhagen"", ""copenhagen"", ""copenhagen""]",1,0.332,7.328
+2,what kind of beer is this?,self-righteous,"[""ale"", ""sublimely self-righteous ale"", ""stone"", ""ale"", ""self righteous"", ""ale"", ""ale"", ""ale"", ""ale"", ""ale""]",0,0.51,7.498
+3,what brand liquor is on the right?,BOWMORE,"[""bowmore "", ""bowmore"", ""bowmore"", ""bowmore"", ""bowmore"", ""bowmore"", ""bowmore"", ""bowmore islay"", ""dowmore islay"", ""bowmore islay""]",1,0.331,7.288
+4,how long has the drink on the right been aged?,10 years,"[""10 years"", ""10 year"", ""10 years"", ""10 years "", ""10 years"", ""10 years"", ""10 years"", ""10 years"", ""martial arts"", ""10""]",1,0.338,7.29
+5,what number is on the player's jersey?,22,"[""22"", ""22"", ""22"", ""22"", ""22"", ""22"", ""22"", ""22"", ""22"", ""22""]",1,0.33,7.328
+6,what is the time?,10:08,"[""5:41"", ""5:41"", ""8:00"", ""5:41"", ""5:40"", ""5:41"", ""5:42"", ""5:41"", ""8:00"", ""5:41""]",0,0.44,7.353
+7,what brand of watch is that?,ap,"[""ap"", ""unanswerable"", ""unanswerable"", ""ap"", ""af"", ""unanswerable"", ""audemars"", ""unanswerable"", ""unanswerable"", ""ap""]",1,0.309,7.354
+8,who is at the center of all of this?,bryan owens,"[""bryan owens"", ""alexa curtis"", ""bryan owens"", ""bryan owens"", ""bryan owens"", ""bryan owens"", ""bryan owens"", ""bryan owens"", ""mahou"", ""agile experience design makeup""]",1,0.388,7.328
+9,who was the photographer?,philippe molitor,"[""philippe molitor"", ""philippe molitor"", ""philippe molitor"", ""philippe molitor"", ""clardajne"", ""phillipe molida"", ""l"", ""no"", ""phillipe meltow"", ""philippe molitar""]",1,0.411,7.327
+10,are these switches on or off?,off,"[""off"", ""off"", ""off"", ""off"", ""off"", ""off"", ""off"", ""off"", ""off"", ""off""]",1,0.277,7.327
+11,what candy bar is down there on the bottom?,hershey's,"[""hersheys"", ""hershey's"", ""hersheys"", ""hershey's"", ""hershey's"", ""hershey's"", ""hershey's"", ""hershey's"", ""hershey's"", ""hershey's""]",1,0.408,7.368
+12,what does the light sign read on the farthest right window?,bud light,"[""bud light"", ""bud light"", ""bud light"", ""bud light"", ""all 2 liters"", ""bud light"", ""bud light"", ""bud light"", ""bud light"", ""bud light""]",1,0.316,7.329
+13,how much for a can of skoal?,$3.82,"[""3.82"", ""$3.32"", ""3.82"", ""3.82"", ""3.82"", ""3.82"", ""$3.82"", ""3.82"", ""$3.82"", ""$3.82""]",1,0.403,7.328
+14,is this denny's?,yes,"[""yes"", ""yes"", ""yes"", ""yes"", ""yes"", ""pet center"", ""yes"", ""yes"", ""one man show"", ""yes""]",1,0.328,7.367
+15,what color are the letters on this sign?,red,"[""red"", ""red"", ""red"", ""first"", ""red"", ""red"", ""red"", ""reds"", ""red"", ""answering does not require reading text in the image""]",1,0.32,7.368
+16,what brand is the bottle with red label?,jim beam,"[""red label"", ""johnnie walker"", ""jonnie walker"", ""black label"", ""red label"", ""johnny walker"", ""answering does not require reading text in the image"", ""red label"", ""johnnie walker"", ""jonnie walker""]",0,0.351,7.328
+17,how many percent is shown on the poster?,0,"[""5 and 10"", ""0"", ""0%"", ""0"", ""5% and 10% "", ""0"", ""0"", ""0"", ""10"", ""0""]",1,0.274,7.328
+18,how many items can you get for $5?,3,"[""3"", ""3"", ""3"", ""3"", ""3 for $5"", ""3"", ""3"", ""3"", ""3"", ""3""]",1,0.437,7.499
+19,how man price tags are on the bottom shelf?,12,"[""answering does not require reading text in the image"", ""4"", ""4"", ""4"", ""answering does not require reading text in the image"", ""answering does not require reading text in the image"", ""answering does not require reading text in the image"", ""answering does not require reading text in the image"", ""4"", ""4""]",0,0.471,7.499

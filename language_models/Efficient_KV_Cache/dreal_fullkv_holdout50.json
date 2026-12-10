@@ -1,0 +1,10 @@
+{
+  "fullkv_distractor": {
+    "correct": 43,
+    "total": 50,
+    "accuracy_percent": 86.0,
+    "average_original_tokens": 1529.2,
+    "average_retained_kv_mb": 53.761
+  },
+  "notes": "Fifty-example preliminary benchmark. Normalized exact match, not official TextVQA accuracy. Both methods use manual greedy decoding. Images have matched canvas dimensions within each pair."
+}
