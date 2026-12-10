@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000004/f0.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000004/f1.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000004/f2.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000004/f3.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000004/f4.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000004/f5.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000004/f6.jpg",
+  "/content/dxr/finetune_video/data_pie640/clips/val_pie_000004/f7.jpg"
+ ],
+ "answer": "Simulation,25.0\nPuzzle,25.0\nArcade,15.0\nEducational,10.0\nHorror,10.0\nFighting,10.0\nOther,5.0\n",
+ "seconds": 7.5
+}

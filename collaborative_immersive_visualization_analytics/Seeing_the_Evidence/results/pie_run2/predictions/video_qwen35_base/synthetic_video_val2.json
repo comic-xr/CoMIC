@@ -1,0 +1,15 @@
+{
+ "model": "unsloth/Qwen3.5-9B",
+ "frames": [
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000001/f0.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000001/f1.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000001/f2.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000001/f3.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000001/f4.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000001/f5.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000001/f6.jpg",
+  "/content/dxr/finetune_video/data_pieany640/clips/val_pieany_000001/f7.jpg"
+ ],
+ "answer": "Strata,30.0\nQuanta,25.0\nNordia,20.0\nArcadia,15.0\nLumina,5.0\nBrisk,5.0\n",
+ "seconds": 3.6
+}
