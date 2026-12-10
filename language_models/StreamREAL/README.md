@@ -131,6 +131,46 @@ python benchmark_dataset.py \
   --out results_real
 ```
 
-For a quick pipeline check, add `--limit 2`. The runner samples frames at evenly spaced timestamps, streams them through each cache mode, asks the associated question, and writes `results_real/dataset_benchmark.csv` with accuracy, KV-cache memory, compression ratio, frame latency, answer latency, and peak GPU memory (when CUDA is available).
+For a quick pipeline check, add `--limit 2`. Each video is decoded once and then streamed through every cache mode and budget. The runner writes two files to `results_real/`:
 
-**Dataset format note:** Video-MME and other datasets may use different field names and hosted video identifiers. Convert the downloaded/local dataset into this small manifest format and ensure video files are available locally. This runner evaluates a frozen model; use a separate train/validation/test split if fine-tuning is added later. Check each dataset's license before use.
+- `dataset_benchmark.csv`: one row per mode and budget, with question count, number correct, accuracy, `no_answer` (replies where no option could be identified), KV-cache memory, compression ratio, frame latency, answer latency and peak GPU memory (when CUDA is available).
+- `predictions.csv`: one row per question, mode and budget, with the expected answer, the option the scorer read from the reply, and the raw model output. Check this file before trusting an accuracy number.
+
+**Scoring.** For multiple-choice rows the scorer reads which option the model picked: an explicit "answer is B", a reply that starts with the letter ("B", "B.", "(B)"), or else the one option whose text appears in the reply. Option letters are matched as capitals, so the English word "a" is never read as option A. Options may be plain text or already prefixed with their letter, as in Video-MME. Tests are in `tests/test_scoring.py`.
+
+### Video-MME
+
+`convert_videomme.py` turns the Video-MME parquet file (lmms-lab/Video-MME) into a manifest. Download and unzip the videos first; each is looked up as `<videoID>.mp4` in `--video-dir`.
+
+```bash
+python convert_videomme.py --parquet test-00000-of-00001.parquet \
+  --video-dir /content/videomme/data --duration short --max-videos 30 \
+  --out videomme_short.jsonl
+
+python benchmark_dataset.py --manifest videomme_short.jsonl \
+  --video-root /content/videomme/data \
+  --scores head_scores/Qwen2.5-VL-3B-Instruct_video_infsc.json \
+  --frames 16 --budgets 64 128 --modes full uniform real real_stream \
+  --out results_videomme
+```
+
+Each Video-MME video has three questions, so 30 short videos give 90 questions.
+
+**Dataset format note:** Other datasets may use different field names and hosted video identifiers. Convert them into this manifest format and make sure the video files are available locally. This runner evaluates a frozen model; use a separate train/validation/test split if fine-tuning is added later. Check each dataset's license before use.
+
+## Included real-video smoke test
+
+The included run evaluated three questions about one bottle video with Qwen2-VL-2B-Instruct. Each of the three modes answered all three questions correctly. REAL-Stream used 5.04 MB of KV cache, compared with 6.48 MB for uniform eviction at the same 128-token budget and 34.92 MB for the full cache. This is a smoke test of the real-video pipeline.
+
+From the project folder, run:
+
+```bash
+python benchmark_dataset.py \
+  --model Qwen/Qwen2-VL-2B-Instruct \
+  --manifest data/local_video_3_questions.jsonl --video-root data \
+  --scores head_scores/Qwen2-VL-2B-Instruct_smoke.json \
+  --modes full uniform real_stream --budgets 128 --frames 8 \
+  --out results_real_rerun
+```
+
+The original run's CSVs are in `results_real_3_questions/`. The video column in its predictions CSV records the original Colab path.

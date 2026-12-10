@@ -1,0 +1,3 @@
+{"id": "local-01", "video": "example.mp4", "question": "What color is the label wrapped around the water bottle?", "choices": ["Red", "Blue", "Green", "White"], "answer": "B"}
+{"id": "local-02", "video": "example.mp4", "question": "What color is the water bottle's cap?", "choices": ["Black", "Blue", "White", "Red"], "answer": "C"}
+{"id": "local-03", "video": "example.mp4", "question": "What object is visible beside the water bottle?", "choices": ["A laptop", "A plate", "A bowl", "A backpack"], "answer": "A"}

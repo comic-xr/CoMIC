@@ -1,0 +1,10 @@
+id,video,mode,budget,expected,picked,correct,prediction
+local-01,/content/example.mp4,full,all,B,B,True,B
+local-01,/content/example.mp4,uniform,128,B,B,True,B
+local-01,/content/example.mp4,real_stream,128,B,B,True,B
+local-02,/content/example.mp4,full,all,C,C,True,C
+local-02,/content/example.mp4,uniform,128,C,C,True,C
+local-02,/content/example.mp4,real_stream,128,C,C,True,C
+local-03,/content/example.mp4,full,all,A,A,True,A
+local-03,/content/example.mp4,uniform,128,A,A,True,A
+local-03,/content/example.mp4,real_stream,128,A,A,True,A
