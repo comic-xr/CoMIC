@@ -173,6 +173,21 @@ public class FiregroundTwinWorld : MonoBehaviour
 
 
         Debug.Log("Fireground twin created.");
+        BakeNavMesh();
+    }
+
+    void BakeNavMesh()
+    {
+        Unity.AI.Navigation.NavMeshSurface surface =
+            gameObject.AddComponent<Unity.AI.Navigation.NavMeshSurface>();
+
+        surface.collectObjects =
+            Unity.AI.Navigation.CollectObjects.Children;
+        surface.useGeometry =
+            UnityEngine.AI.NavMeshCollectGeometry.RenderMeshes;
+        surface.BuildNavMesh();
+
+        Debug.Log("Fireground NavMesh baked.");
     }
 
     void CreateBlock(
@@ -192,5 +207,17 @@ public class FiregroundTwinWorld : MonoBehaviour
 
         Renderer renderer = block.GetComponent<Renderer>();
         renderer.material = material;
+
+        if (objectName == "BackWall" ||
+            objectName == "LeftWall" ||
+            objectName == "RightWall" ||
+            objectName.StartsWith("InteriorWall"))
+        {
+            Unity.AI.Navigation.NavMeshModifier modifier =
+                block.AddComponent<Unity.AI.Navigation.NavMeshModifier>();
+
+            modifier.overrideArea = true;
+            modifier.area = 1;
+        }
     }
 }
