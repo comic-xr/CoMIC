@@ -1270,13 +1270,6 @@ public class TroubleshootingController : MonoBehaviour
                 }
 
 
-                /*
-                 * We have not established that this fault
-                 * exists yet.
-                 *
-                 * Therefore ContextLens must not jump directly
-                 * to the corrective action.
-                 */
                 return
                     CheckEligibility.MissingPrerequisite;
             }
@@ -1553,10 +1546,6 @@ public class TroubleshootingController : MonoBehaviour
                 .ToLowerInvariant();
 
 
-        // -----------------------------------------------------
-        // ALL CONDITIONS ABSENT
-        // -----------------------------------------------------
-
         if (
             normalized ==
             "all_supported_conditions_absent"
@@ -1566,15 +1555,6 @@ public class TroubleshootingController : MonoBehaviour
                 AreAllSupportedConditionsAbsent();
         }
 
-
-        // -----------------------------------------------------
-        // GENERIC:
-        //
-        // condition_name_present
-        //
-        // Example:
-        // listening_mode_mismatch_present
-        // -----------------------------------------------------
 
         const string presentSuffix =
             "_present";
@@ -1609,15 +1589,6 @@ public class TroubleshootingController : MonoBehaviour
         }
 
 
-        // -----------------------------------------------------
-        // GENERIC:
-        //
-        // condition_name_absent
-        //
-        // Example:
-        // source_not_multichannel_absent
-        // -----------------------------------------------------
-
         const string absentSuffix =
             "_absent";
 
@@ -1650,18 +1621,6 @@ public class TroubleshootingController : MonoBehaviour
             }
         }
 
-
-        // -----------------------------------------------------
-        // GENERIC:
-        //
-        // condition_name_known
-        //
-        // Known means the condition has been determined:
-        // Present OR Absent.
-        //
-        // Example:
-        // source_not_multichannel_known
-        // -----------------------------------------------------
 
         const string knownSuffix =
             "_known";
@@ -1696,12 +1655,6 @@ public class TroubleshootingController : MonoBehaviour
         }
 
 
-        // -----------------------------------------------------
-        // GENERIC:
-        //
-        // condition_name_unknown
-        // -----------------------------------------------------
-
         const string unknownSuffix =
             "_unknown";
 
@@ -1734,14 +1687,6 @@ public class TroubleshootingController : MonoBehaviour
             }
         }
 
-
-        // -----------------------------------------------------
-        // OTHERWISE:
-        //
-        // Treat the prerequisite as a required current
-        // observation key. This preserves the existing
-        // observation-based prerequisites used elsewhere.
-        // -----------------------------------------------------
 
         return
             HasCurrentObservation(
