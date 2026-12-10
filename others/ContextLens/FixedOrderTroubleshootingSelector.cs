@@ -88,20 +88,17 @@ public class FixedOrderTroubleshootingSelector : MonoBehaviour
      * It simply does not reorder currently eligible checks
      * based on diagnostic usefulness.
      */
-
     [Header("Home Theater Fixed Order")]
     [SerializeField]
     private List<string> homeTheaterFixedOrder =
         new List<string>
         {
             "ht_check_incoming_audio_format",
-            "ht_action_restore_multichannel_source",
             "ht_check_projected_image_geometry",
             "ht_action_restore_picture_geometry",
             "ht_check_listening_mode",
             "ht_action_set_multichannel_mode",
             "ht_check_internal_speaker_test",
-            "ht_action_restore_speaker_configuration",
             "ht_verify_original_goal"
         };
 
@@ -589,7 +586,6 @@ public class FixedOrderTroubleshootingSelector : MonoBehaviour
          * If the eligible catalogue contains an ht_ entry,
          * this is clearly the home-theater knowledge set.
          */
-
         if (eligibleEntries != null)
         {
             foreach (
@@ -618,7 +614,6 @@ public class FixedOrderTroubleshootingSelector : MonoBehaviour
         /*
          * Otherwise preserve the Epson benchmark.
          */
-
         return
             epsonFixedOrder;
     }
