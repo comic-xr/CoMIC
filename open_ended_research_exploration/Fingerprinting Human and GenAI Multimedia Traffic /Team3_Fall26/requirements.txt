@@ -1,0 +1,7 @@
+# Fresh execution dependencies; this is not a recovered original environment lock.
+# Python 3.12 recommended. Original saved sklearn artifact reports version 1.9.1.
+# Match that version to load the old pickle, or retrain instead.
+numpy>=1.24,<3
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+torch>=2.2,<3
