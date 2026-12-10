@@ -12,6 +12,9 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
     private TroubleshootingController troubleshootingController;
 
     [SerializeField]
+    private ContextLensKnowledgeRouter knowledgeRouter;
+
+    [SerializeField]
     private EpsonTroubleshootingCatalogue epsonCatalogue;
 
     [SerializeField]
@@ -170,6 +173,18 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         {
             troubleshootingController =
                 GetComponent<TroubleshootingController>();
+        }
+
+        if (knowledgeRouter == null)
+        {
+            knowledgeRouter =
+                GetComponent<ContextLensKnowledgeRouter>();
+        }
+
+        if (knowledgeRouter == null)
+        {
+            knowledgeRouter =
+                FindFirstObjectByType<ContextLensKnowledgeRouter>();
         }
 
         if (epsonCatalogue == null)
@@ -417,43 +432,31 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
 
         if (
             response == null ||
-            !response.success ||
-            string.IsNullOrWhiteSpace(
-                response.selectedCheckId
-            )
+            !response.success
         )
         {
             return null;
         }
 
-        TroubleshootingSelectionResult result =
+        TroubleshootingSelectionResult selection =
             new TroubleshootingSelectionResult();
 
-        result.selectedCheckId =
+        selection.selectedCheckId =
             response.selectedCheckId;
 
-        result.selectedDisplayName =
+        selection.selectedDisplayName =
             response.selectedDisplayName;
 
-        result.selectionReason =
+        selection.selectionReason =
             response.reasoning;
 
-        result.contextVersion =
+        selection.contextVersion =
             response.contextVersion;
 
-        if (
-            string.IsNullOrWhiteSpace(
-                result.selectedDisplayName
-            )
-        )
-        {
-            result.selectedDisplayName =
-                GetCatalogueDisplayName(
-                    result.selectedCheckId
-                );
-        }
+        selection.selectedScore =
+            0f;
 
-        return result;
+        return selection;
     }
 
 
@@ -472,7 +475,7 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         if (connectionStatusText != null)
         {
             connectionStatusText.text =
-                "● Connected";
+                "● CONNECTED";
         }
 
         if (headerSubtitleText != null)
@@ -491,74 +494,29 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         TroubleshootingSessionState session
     )
     {
-        bool isHomeTheater =
-            IsHomeTheaterSession(session);
+        if (session == null)
+        {
+            return;
+        }
 
         if (deviceNameText != null)
         {
-            if (isHomeTheater)
-            {
-                deviceNameText.text =
-                    "Arcam FMJ + Sony SXRD";
-            }
-            else if (
-                string.IsNullOrWhiteSpace(
-                    session.selectedDeviceModel
-                ) ||
-                session.selectedDeviceModel ==
-                    "Unknown device"
-            )
-            {
-                deviceNameText.text =
-                    "Waiting for device";
-            }
-            else
-            {
-                deviceNameText.text =
-                    session.selectedDeviceModel;
-            }
+            deviceNameText.text =
+                session.selectedDeviceModel;
         }
-
 
         if (deviceSubtitleText != null)
         {
-            if (isHomeTheater)
-            {
-                deviceSubtitleText.text =
-                    "Home theater • Picture + surround issue";
-            }
-            else
-            {
-                bool isEpson =
-                    !string.IsNullOrWhiteSpace(
-                        session.selectedDeviceModel
-                    ) &&
-                    session.selectedDeviceModel
-                        .ToLowerInvariant()
-                        .Contains("epson");
-
-                if (isEpson)
-                {
-                    deviceSubtitleText.text =
-                        "Printer • device confirmed";
-                }
-                else
-                {
-                    deviceSubtitleText.text =
-                        "Device • troubleshooting session";
-                }
-            }
+            deviceSubtitleText.text =
+                session.activeTask;
         }
-
 
         if (deviceVerifiedText != null)
         {
             bool hasValidDevice =
                 !string.IsNullOrWhiteSpace(
                     session.selectedDeviceModel
-                ) &&
-                session.selectedDeviceModel !=
-                    "Unknown device";
+                );
 
             deviceVerifiedText.text =
                 hasValidDevice
@@ -737,6 +695,10 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
     }
 
 
+    // =========================================================
+    // WHY
+    // =========================================================
+
     private string GetWhyText(
         string checkId
     )
@@ -819,8 +781,26 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
 
             default:
 
-                specificReason =
-                    "This is the next eligible troubleshooting step.";
+                TroubleshootingCheckDefinition definition =
+                    GetCatalogueDefinition(
+                        checkId
+                    );
+
+                if (
+                    definition != null &&
+                    !string.IsNullOrWhiteSpace(
+                        definition.purpose
+                    )
+                )
+                {
+                    specificReason =
+                        definition.purpose;
+                }
+                else
+                {
+                    specificReason =
+                        "This is the next eligible troubleshooting step.";
+                }
 
                 break;
         }
@@ -864,7 +844,7 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
             case ContextLensExperimentCondition.B_FixedOrder:
 
                 return
-                    "This is the next eligible step in the fixed Home Theater sequence.";
+                    "This is the next eligible step in the active fixed sequence.";
 
 
             case ContextLensExperimentCondition.C_Adaptive:
@@ -951,6 +931,16 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
 
             sourceDescription +=
                 definition.sourceSection;
+        }
+
+        if (
+            string.IsNullOrWhiteSpace(
+                sourceDescription
+            )
+        )
+        {
+            sourceDescription =
+                "ContextLens active troubleshooting knowledge";
         }
 
         sourceText.text =
@@ -1075,22 +1065,19 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         string speakerLine =
             BuildConditionProgressLine(
                 session,
-                "Speaker setup",
+                "Speaker path",
                 "speaker_path_issue",
                 activeConditionId
             );
 
-        string verificationLine =
-            BuildVerificationProgressLine(
-                session
-            );
-
         progressSummaryText.text =
-            pictureLine + "\n" +
-            sourceLine + "\n" +
-            listeningLine + "\n" +
-            speakerLine + "\n" +
-            verificationLine;
+            pictureLine +
+            "\n" +
+            sourceLine +
+            "\n" +
+            listeningLine +
+            "\n" +
+            speakerLine;
     }
 
 
@@ -1107,137 +1094,56 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
                 conditionId
             );
 
-        string status;
-        string color;
-
         if (condition == null)
         {
-            status =
-                "Not tracked";
-
-            color =
-                "#A9B7C4";
+            return
+                "○ " +
+                label +
+                ": Not tracked";
         }
-        else if (
-            condition.presence ==
-            ConditionPresence.Absent
-        )
-        {
-            status =
-                "Resolved";
 
-            color =
-                "#77D7A8";
-        }
-        else if (
-            condition.presence ==
-            ConditionPresence.Present
-        )
-        {
-            status =
-                "Needs correction";
-
-            color =
-                "#F4C75B";
-        }
-        else if (
+        bool isActive =
             conditionId ==
-            activeConditionId
-        )
-        {
-            status =
-                "Check next";
+            activeConditionId;
 
-            color =
-                "#8EDFFF";
-        }
-        else
-        {
-            status =
-                "Not checked";
+        string prefix =
+            isActive
+                ? "→ "
+                : "• ";
 
-            color =
-                "#A9B7C4";
+        string stateText;
+
+        switch (condition.presence)
+        {
+            case ConditionPresence.Present:
+
+                stateText =
+                    "Needs attention";
+
+                break;
+
+
+            case ConditionPresence.Absent:
+
+                stateText =
+                    "Cleared";
+
+                break;
+
+
+            default:
+
+                stateText =
+                    "Not checked";
+
+                break;
         }
 
         return
+            prefix +
             label +
-            "  —  " +
-            "<color=" +
-            color +
-            ">" +
-            status +
-            "</color>";
-    }
-
-
-    private string BuildVerificationProgressLine(
-        TroubleshootingSessionState session
-    )
-    {
-        string status;
-        string color;
-
-        if (
-            session.verificationStatus ==
-            VerificationStatus.VerifiedSuccess
-        )
-        {
-            status =
-                "Verified";
-
-            color =
-                "#77D7A8";
-        }
-        else if (
-            session.verificationStatus ==
-            VerificationStatus.Pending
-        )
-        {
-            status =
-                "Ready";
-
-            color =
-                "#8EDFFF";
-        }
-        else if (
-            session.verificationStatus ==
-            VerificationStatus.VerifiedFailure
-        )
-        {
-            status =
-                "Failed";
-
-            color =
-                "#F4C75B";
-        }
-        else if (
-            session.verificationStatus ==
-            VerificationStatus.Uncertain
-        )
-        {
-            status =
-                "Uncertain";
-
-            color =
-                "#F4C75B";
-        }
-        else
-        {
-            status =
-                "Pending";
-
-            color =
-                "#A9B7C4";
-        }
-
-        return
-            "Final verification  —  " +
-            "<color=" +
-            color +
-            ">" +
-            status +
-            "</color>";
+            ": " +
+            stateText;
     }
 
 
@@ -1275,65 +1181,61 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
                     "speaker_path_issue";
         }
 
+        TroubleshootingCheckDefinition definition =
+            GetCatalogueDefinition(
+                checkId
+            );
+
+        if (
+            definition != null &&
+            definition.possibleResults != null
+        )
+        {
+            foreach (
+                TroubleshootingPossibleResult possibleResult
+                in definition.possibleResults
+            )
+            {
+                if (
+                    possibleResult != null &&
+                    !string.IsNullOrWhiteSpace(
+                        possibleResult.affectedConditionId
+                    )
+                )
+                {
+                    return
+                        possibleResult.affectedConditionId;
+                }
+            }
+        }
+
         return "";
     }
 
 
-    private SupportedConditionState FindCondition(
-        TroubleshootingSessionState session,
-        string conditionId
-    )
-    {
-        if (
-            session == null ||
-            session.supportedConditions == null
-        )
-        {
-            return null;
-        }
-
-        foreach (
-            SupportedConditionState condition
-            in session.supportedConditions
-        )
-        {
-            if (
-                condition != null &&
-                condition.conditionId ==
-                conditionId
-            )
-            {
-                return condition;
-            }
-        }
-
-        return null;
-    }
-
-
     // =========================================================
-    // VERIFICATION CARD
+    // VERIFICATION
     // =========================================================
 
     private void UpdateVerificationCard(
         TroubleshootingSessionState session
     )
     {
-        if (
-            verificationTitleText == null ||
-            verificationBodyText == null
-        )
+        if (verificationTitleText != null)
+        {
+            verificationTitleText.text =
+                "VERIFICATION";
+        }
+
+        if (verificationBodyText == null)
         {
             return;
         }
 
         if (session.isResolved)
         {
-            verificationTitleText.text =
-                "Goal verified successfully";
-
             verificationBodyText.text =
-                "Picture size and surround audio work. Session complete.";
+                "✓ Original troubleshooting goal verified.";
 
             return;
         }
@@ -1342,44 +1244,34 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         {
             case VerificationStatus.Pending:
 
-                verificationTitleText.text =
-                    "Ready for final verification";
-
                 verificationBodyText.text =
-                    "Confirm that full-size picture and surround audio now work together.";
+                    "All tracked issues are clear.\n" +
+                    "Final functional verification is ready.";
 
                 break;
 
 
             case VerificationStatus.VerifiedFailure:
 
-                verificationTitleText.text =
-                    "Verification failed";
-
                 verificationBodyText.text =
-                    "The original Home Theater problem is still present.";
+                    "Verification failed.\n" +
+                    "Continue troubleshooting.";
 
                 break;
 
 
-            case VerificationStatus.Uncertain:
-
-                verificationTitleText.text =
-                    "Verification uncertain";
+            case VerificationStatus.VerifiedSuccess:
 
                 verificationBodyText.text =
-                    "More evidence is required before the session can finish.";
+                    "✓ Original troubleshooting goal verified.";
 
                 break;
 
 
             default:
 
-                verificationTitleText.text =
-                    "Verification pending";
-
                 verificationBodyText.text =
-                    "Complete the remaining troubleshooting checks before final verification.";
+                    "Final verification will become available after the tracked issues are resolved.";
 
                 break;
         }
@@ -1416,52 +1308,48 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
                 : session.remainingSupportedConditions.Count;
 
         evidenceSummaryText.text =
-            GetModeLabel() +
-            "\n" +
             "Evidence: " +
             evidenceCount +
-            "   •   Issues left: " +
-            remainingCount +
-            "\n" +
-            "Verification: " +
-            session.verificationStatus;
+            "  •  Remaining issues: " +
+            remainingCount;
     }
 
 
-    private string GetModeLabel()
+    // =========================================================
+    // WAITING STATE
+    // =========================================================
+
+    private void ShowWaitingForSelection(
+        TroubleshootingSessionState session
+    )
     {
-        if (experimentModeController == null)
+        if (currentStepText != null)
         {
-            return
-                "Mode not selected";
+            currentStepText.text =
+                "CURRENT STEP\n" +
+                "Waiting for next troubleshooting step";
         }
 
-        switch (
-            experimentModeController.ActiveCondition
-        )
+        if (whyText != null)
         {
-            case ContextLensExperimentCondition.A_AI_Baseline:
-
-                return
-                    "Mode A • AI baseline";
-
-
-            case ContextLensExperimentCondition.B_FixedOrder:
-
-                return
-                    "Mode B • Fixed order";
-
-
-            case ContextLensExperimentCondition.C_Adaptive:
-
-                return
-                    "Mode C • Adaptive";
+            whyText.text =
+                "WHY THIS STEP?\n" +
+                "ContextLens is waiting for the active controller to select an eligible step.";
         }
 
-        return
-            experimentModeController
-                .ActiveCondition
-                .ToString();
+        if (sourceText != null)
+        {
+            sourceText.text =
+                "SOURCE\n" +
+                "Waiting for active knowledge";
+        }
+
+        if (statusText != null)
+        {
+            statusText.text =
+                "STATUS\n" +
+                "Waiting";
+        }
     }
 
 
@@ -1476,15 +1364,15 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         if (currentStepText != null)
         {
             currentStepText.text =
-                "COMPLETE\n" +
+                "CURRENT STEP\n" +
                 "Troubleshooting complete";
         }
 
         if (whyText != null)
         {
             whyText.text =
-                "RESULT\n" +
-                "Picture size and surround audio were verified.";
+                "WHY THIS STEP?\n" +
+                "The original troubleshooting goal was explicitly verified.";
         }
 
         if (sourceText != null)
@@ -1498,78 +1386,19 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         {
             statusText.text =
                 "STATUS\n" +
-                "Goal verified successfully\n" +
-                "Session complete";
+                "✓ Verified";
         }
 
-        if (visualContextLabel != null)
+        if (verificationTitleText != null)
         {
-            visualContextLabel.text =
-                "GOAL VERIFIED";
+            verificationTitleText.text =
+                "VERIFICATION";
         }
 
-        UpdateProgressPanel(
-            session,
-            null
-        );
-
-        UpdateVerificationCard(
-            session
-        );
-
-        UpdateSessionFooter(
-            session
-        );
-    }
-
-
-    // =========================================================
-    // WAITING FOR SELECTION
-    // =========================================================
-
-    private void ShowWaitingForSelection(
-        TroubleshootingSessionState session
-    )
-    {
-        if (currentStepText != null)
+        if (verificationBodyText != null)
         {
-            currentStepText.text =
-                "CURRENT STEP\n" +
-                "Selecting the next evidence-based check...";
-        }
-
-        if (whyText != null)
-        {
-            if (
-                experimentModeController != null &&
-                experimentModeController.ActiveCondition ==
-                ContextLensExperimentCondition.A_AI_Baseline
-            )
-            {
-                whyText.text =
-                    "WHY THIS STEP?\n" +
-                    "Waiting for the AI baseline decision.";
-            }
-            else
-            {
-                whyText.text =
-                    "WHY THIS STEP?\n" +
-                    "Waiting for the next experiment decision.";
-            }
-        }
-
-        if (sourceText != null)
-        {
-            sourceText.text =
-                "SOURCE\n" +
-                "Waiting for troubleshooting source.";
-        }
-
-        if (statusText != null)
-        {
-            statusText.text =
-                "STATUS\n" +
-                "Selecting next step...";
+            verificationBodyText.text =
+                "✓ Original troubleshooting goal verified successfully.";
         }
     }
 
@@ -1582,25 +1411,16 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         string message
     )
     {
-        /*
-         * IMPORTANT:
-         *
-         * Clear all stale device-specific text.
-         *
-         * This prevents old Epson development text from
-         * appearing before a real device/session exists.
-         */
-
         if (deviceNameText != null)
         {
             deviceNameText.text =
-                "Waiting for device";
+                "No device selected";
         }
 
         if (deviceSubtitleText != null)
         {
             deviceSubtitleText.text =
-                "Scan a device to begin";
+                "";
         }
 
         if (deviceVerifiedText != null)
@@ -1608,7 +1428,6 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
             deviceVerifiedText.text =
                 "";
         }
-
 
         if (currentStepText != null)
         {
@@ -1621,14 +1440,14 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
         {
             whyText.text =
                 "WHY THIS STEP?\n" +
-                "No active troubleshooting decision.";
+                "Scan a device and start troubleshooting to begin.";
         }
 
         if (sourceText != null)
         {
             sourceText.text =
                 "SOURCE\n" +
-                "No source selected.";
+                "No active knowledge";
         }
 
         if (statusText != null)
@@ -1637,7 +1456,6 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
                 "STATUS\n" +
                 "Waiting";
         }
-
 
         if (progressTitleText != null)
         {
@@ -1651,11 +1469,10 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
                 "No troubleshooting evidence yet.";
         }
 
-
         if (verificationTitleText != null)
         {
             verificationTitleText.text =
-                "Verification pending";
+                "VERIFICATION";
         }
 
         if (verificationBodyText != null)
@@ -1663,7 +1480,6 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
             verificationBodyText.text =
                 "Scan a device and start troubleshooting to begin.";
         }
-
 
         if (evidenceTitleText != null)
         {
@@ -1676,7 +1492,6 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
             evidenceSummaryText.text =
                 "No active session";
         }
-
 
         if (visualContextLabel != null)
         {
@@ -1704,6 +1519,36 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
             return null;
         }
 
+        /*
+         * Prefer the active knowledge router.
+         *
+         * This supports:
+         * - curated Home Theater knowledge
+         * - pre-indexed retrieved knowledge
+         * - future live retrieval
+         *
+         * The UI therefore displays the same definition that the
+         * controller and selector are actually using.
+         */
+        if (knowledgeRouter != null)
+        {
+            TroubleshootingCheckDefinition
+                routerDefinition =
+                    knowledgeRouter
+                        .GetActiveCheckById(
+                            checkId
+                        );
+
+            if (routerDefinition != null)
+            {
+                return routerDefinition;
+            }
+        }
+
+        /*
+         * Preserve direct Home Theater lookup as a compatibility
+         * fallback for the existing validated benchmark UI.
+         */
         if (
             checkId.StartsWith("ht_") &&
             homeTheaterCatalogue != null
@@ -1722,13 +1567,52 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
             }
         }
 
+        /*
+         * Preserve the legacy Epson catalogue fallback.
+         */
         if (epsonCatalogue != null)
         {
-            return
-                epsonCatalogue
-                    .GetCheckById(
-                        checkId
-                    );
+            TroubleshootingCheckDefinition
+                epsonDefinition =
+                    epsonCatalogue
+                        .GetCheckById(
+                            checkId
+                        );
+
+            if (epsonDefinition != null)
+            {
+                return epsonDefinition;
+            }
+        }
+
+        /*
+         * Final generic fallback:
+         * search the controller's active entries.
+         */
+        if (troubleshootingController != null)
+        {
+            System.Collections.Generic.List<
+                TroubleshootingCheckDefinition
+            > activeEntries =
+                troubleshootingController
+                    .GetActiveCatalogueEntries();
+
+            if (activeEntries != null)
+            {
+                foreach (
+                    TroubleshootingCheckDefinition entry
+                    in activeEntries
+                )
+                {
+                    if (
+                        entry != null &&
+                        entry.checkId == checkId
+                    )
+                    {
+                        return entry;
+                    }
+                }
+            }
         }
 
         return null;
@@ -1821,6 +1705,41 @@ public class ContextLensTroubleshootingUI : MonoBehaviour
 
 
         return false;
+    }
+
+
+    private SupportedConditionState FindCondition(
+        TroubleshootingSessionState session,
+        string conditionId
+    )
+    {
+        if (
+            session == null ||
+            session.supportedConditions == null ||
+            string.IsNullOrWhiteSpace(
+                conditionId
+            )
+        )
+        {
+            return null;
+        }
+
+        foreach (
+            SupportedConditionState condition
+            in session.supportedConditions
+        )
+        {
+            if (
+                condition != null &&
+                condition.conditionId ==
+                conditionId
+            )
+            {
+                return condition;
+            }
+        }
+
+        return null;
     }
 
 
