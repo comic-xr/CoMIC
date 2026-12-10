@@ -1,0 +1,34 @@
+{
+  "fullkv_clean": {
+    "correct": 4,
+    "total": 5,
+    "accuracy_percent": 80.0,
+    "average_original_tokens": 1429.4,
+    "average_retained_kv_mb": 50.252
+  },
+  "fullkv_distractor": {
+    "correct": 3,
+    "total": 5,
+    "accuracy_percent": 60.0,
+    "average_original_tokens": 1429.4,
+    "average_retained_kv_mb": 50.252
+  },
+  "compressed_clean": {
+    "correct": 5,
+    "total": 5,
+    "accuracy_percent": 100.0,
+    "average_original_tokens": 1429.4,
+    "average_retained_kv_mb": 4.5
+  },
+  "compressed_distractor": {
+    "correct": 4,
+    "total": 5,
+    "accuracy_percent": 80.0,
+    "average_original_tokens": 1429.4,
+    "average_retained_kv_mb": 4.5
+  },
+  "fullkv_distraction_drop_pp": 20.0,
+  "compressed_distraction_drop_pp": 20.0,
+  "compression_amplification_pp": 0.0,
+  "notes": "Five-example pilot only. Normalized exact match, not official TextVQA accuracy. Both methods use manual greedy decoding. Images have matched canvas dimensions within each pair."
+}

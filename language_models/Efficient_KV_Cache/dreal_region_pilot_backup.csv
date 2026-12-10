@@ -1,0 +1,5 @@
+index,condition,method,question,prediction,references,correct,first_token,original_tokens,retained_tokens,avg_original_region_selected,avg_panel_region_selected
+44,yellow_blank,region_aware_quota24,what is the name of the vodka?,CHASE,"[""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase""]",1,CHASE,1068,64,24.17,0.26
+44,distractor,region_aware_quota24,what is the name of the vodka?,Champagne,"[""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase"", ""chase""]",0,Ch,1068,64,24.08,0.43
+48,yellow_blank,region_aware_quota24,what word does the license plate say?,French,"[""french"", ""french"", ""french"", ""french"", ""french"", ""french"", ""french"", ""french"", ""french"", ""french""]",1,French,1517,64,24.25,0.24
+48,distractor,region_aware_quota24,what word does the license plate say?,French,"[""french"", ""french"", ""french"", ""french"", ""french"", ""french"", ""french"", ""french"", ""french"", ""french""]",1,French,1517,64,24.06,0.24

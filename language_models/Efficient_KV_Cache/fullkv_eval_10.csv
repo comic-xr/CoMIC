@@ -1,0 +1,11 @@
+id,task,expected,prediction,correct,latency_seconds,peak_allocated_gpu_gb
+1,color,red,Red,1,2.615,7.103
+2,color,blue,Blue,1,0.124,7.103
+3,color,green,Green,1,0.122,7.103
+4,color,yellow,Yellow,1,0.122,7.103
+5,color,purple,Purple,1,0.12,7.103
+6,color,orange,Orange,1,0.121,7.103
+7,shape,circle,Circle,1,0.12,7.104
+8,shape,rectangle,Rectangle,1,0.12,7.104
+9,shape,circle,Circle,1,0.12,7.104
+10,shape,rectangle,Rectangle,1,0.121,7.104

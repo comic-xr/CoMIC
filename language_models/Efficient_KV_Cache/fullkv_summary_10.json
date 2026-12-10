@@ -1,0 +1,11 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "method": "FullKV",
+  "dataset": "10 controlled synthetic image QA examples",
+  "samples": 10,
+  "correct": 10,
+  "accuracy_percent": 100.0,
+  "average_latency_seconds": 0.371,
+  "maximum_peak_allocated_gpu_gb": 7.104,
+  "notes": "Synthetic smoke benchmark, not real-world VQA. GPU memory includes model weights, not KV cache alone. Latency excludes image preprocessing."
+}
