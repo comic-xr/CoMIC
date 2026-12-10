@@ -3,10 +3,6 @@ using UnityEngine;
 
 public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
 {
-    // =========================================================
-    // CURATED HOME-THEATER KNOWLEDGE
-    // =========================================================
-
     [Header("ContextLens Curated Home Theater Knowledge")]
     [SerializeField]
     private List<TroubleshootingCheckDefinition> catalogue =
@@ -19,19 +15,11 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
     }
 
 
-    // =========================================================
-    // UNITY
-    // =========================================================
-
     private void Awake()
     {
         BuildCatalogue();
     }
 
-
-    // =========================================================
-    // BUILD CATALOGUE
-    // =========================================================
 
     private void BuildCatalogue()
     {
@@ -207,14 +195,6 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
         // =====================================================
         // HT2
         // FRONT AUDIO WORKS BUT SURROUND DOES NOT
-        //
-        // IMPORTANT:
-        // Do not jump directly to speaker wiring.
-        //
-        // First distinguish:
-        // - source is only stereo
-        // - listening mode mismatch
-        // - actual speaker-path/configuration problem
         // =====================================================
 
         TroubleshootingCheckDefinition checkIncomingFormat =
@@ -261,20 +241,15 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
 
 
         // =====================================================
-        // HT2
-        // SOURCE IS ONLY SUPPLYING STEREO / NON-MULTICHANNEL
-        //
-        // This action is required before listening-mode checks.
-        // The receiver cannot produce true multichannel playback
-        // if the source itself is only supplying stereo.
+        // NEW: RESTORE MULTICHANNEL SOURCE
         // =====================================================
 
-        TroubleshootingCheckDefinition actionRestoreMultichannelSource =
+        TroubleshootingCheckDefinition actionMultichannelSource =
             CreateCheck(
                 "ht_action_restore_multichannel_source",
                 TroubleshootingStepType.CorrectiveAction,
-                "Restore multichannel output from the source",
-                "Use the source device's audio-output or playback settings to send a supported multichannel format to the receiver before checking receiver listening modes or speaker hardware.",
+                "Restore a multichannel source",
+                "If the receiver is only getting stereo or another non-multichannel signal, restore the intended source or source configuration so the receiver receives multichannel audio.",
                 4.0f,
                 "HT2 - Surround audio diagnosis",
                 "source_not_multichannel_present"
@@ -282,25 +257,25 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
 
 
         AddResult(
-            actionRestoreMultichannelSource,
+            actionMultichannelSource,
             "multichannel_source_restored",
-            "The source now supplies a multichannel audio format to the receiver.",
+            "The receiver now reports a supported multichannel input format.",
             "source_not_multichannel",
             ConditionPresence.Absent
         );
 
 
         AddResult(
-            actionRestoreMultichannelSource,
-            "multichannel_source_still_stereo",
-            "The source is still supplying stereo or another non-multichannel format.",
+            actionMultichannelSource,
+            "source_still_not_multichannel",
+            "The receiver still reports stereo or another non-multichannel input format.",
             "source_not_multichannel",
             ConditionPresence.Present
         );
 
 
         catalogue.Add(
-            actionRestoreMultichannelSource
+            actionMultichannelSource
         );
 
 
@@ -466,9 +441,6 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
         // =====================================================
         // HT3
         // PROJECTOR HAS POWER BUT VIDEO DISAPPEARS / NO SIGNAL
-        //
-        // We distinguish projector warning state from
-        // receiver/source routing before blaming hardware.
         // =====================================================
 
         TroubleshootingCheckDefinition checkProjectorWarnings =
@@ -596,8 +568,6 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
         // =====================================================
         // HT4
         // CONTROLLED PROJECTOR DIAGNOSTIC EVIDENCE REPLAY
-        //
-        // Never deliberately overheat or damage the projector.
         // =====================================================
 
         TroubleshootingCheckDefinition checkDiagnosticPattern =
@@ -680,9 +650,6 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
 
         // =====================================================
         // FINAL FUNCTIONAL VERIFICATION
-        //
-        // This is deliberately separate from performing
-        // corrective actions.
         // =====================================================
 
         TroubleshootingCheckDefinition verifyGoal =
@@ -709,10 +676,6 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
         );
     }
 
-
-    // =========================================================
-    // HELPERS
-    // =========================================================
 
     private TroubleshootingCheckDefinition CreateCheck(
         string checkId,
@@ -746,14 +709,6 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
         entry.estimatedEffortSeconds =
             estimatedEffortSeconds;
 
-
-        /*
-         * For the curated hero demonstration we are explicit
-         * that the scenario pack was reviewed and prepared by us.
-         *
-         * Later we will replace/add the exact Arcam and Sony
-         * manual references after confirming the model numbers.
-         */
 
         entry.sourceTitle =
             "ContextLens Curated Home Theater Benchmark";
@@ -846,10 +801,6 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
     }
 
 
-    // =========================================================
-    // LOOKUP
-    // =========================================================
-
     public TroubleshootingCheckDefinition GetCheckById(
         string checkId)
     {
@@ -881,10 +832,6 @@ public class HomeTheaterTroubleshootingCatalogue : MonoBehaviour
         return null;
     }
 
-
-    // =========================================================
-    // DEVELOPMENT
-    // =========================================================
 
     [ContextMenu(
         "DEV - Rebuild Home Theater Catalogue"
