@@ -112,7 +112,7 @@ Note: vtk.js 37 draws points 1 pixel wide on WebGPU; the point-size slider appli
 | **2 Equal zones** | Done automatically. Shows zone count, size range (max − min ≤ 1 point) and WebAssembly timings per stage. *Show zone boxes* draws them |
 | **3 Adaptive loading** | Pick a method (random or AI: the order of loading), bandwidth and chunk size. Point density follows a ViVo-style distance table (nearer zones denser, far and hidden zones sparser; see *How it works*, step 9); it is not shown on the page, and `?density=full` or `?preview=40` in the address change it. Loading starts by itself after a file opens (**Start** after a Pause). It loads what is in view, then idles; turn the view and it loads what came into view. *Pause* stops following the view. **Measure image quality** compares the picture of the loaded points with the picture of all points, as in ViVo: SSIM (1 = identical) and PSNR in dB; it is also measured by itself each time the view is up to date |
 | **4 Goal** | e.g. *temperature above the 95th percentile*: those points' zones get priority |
-| **5 Select** | **Point**, **Zone**, **Box**, **Lasso** (drag on the view), or a **value range**. Selected zones load first. *Rotate* returns to camera control |
+| **5 Select** | **Point**, **Zone**, **Box**, **Lasso** (drag on the view). The selected place lights up at once (also where no point has arrived yet) and loads first and in full; the highlight fades once it has loaded. The **value range** is optional: it narrows the current selection to those values, or with nothing selected picks them from all the data. *Rotate* returns to camera control |
 | **6 Flags** | *Flag selected zones* with a name; *Go to* flies there and highlights the region in cyan (click again to remove the highlight). Save/Open project (`.vpca.json`) |
 | **7 View** | Color by any array, point size, reset view |
 | **8 Settings** | WebAssembly threads (default 8); *Apply and reload*. The other flags keep their defaults and can be set in the address or on the command line |
@@ -165,8 +165,10 @@ list (Go to, delete, save project), colour and point size, VR size and up axis, 
 - **Right controller:** aim at a button and pull the **trigger** to press it.
 - **Right trigger away from the menu**, as set in *Move · pick*: **Still** (default: the data stays fixed in the room, so you
   walk around and through it to inspect it; pick *8 m* under Size for a walk-in view), **Fly** (hold to fly where you point),
-  **Point / Zone** (select what the ray hits). Box and lasso are on the desktop only (in VR they made the Quest lag).
-  Small selections (up to 64 zones) load first and in full, also when they are outside the view.
+  **Point / Zone** (select what the ray hits), **Box / Lasso** (hold the trigger and drag or draw, let go to select).
+  The selected part turns yellow at once and pulses, the box or lasso outline stays, and the menu's status line shows
+  *loading selected part first… %* until it has loaded; then the highlight goes. It loads first and in full, also outside
+  the view (unless it is bigger than the point budget or memory limit).
 - **Left trigger (or X):** opens or folds the menu, in front of you.
 
 ## 5c. Zone streaming: download only what is seen
@@ -183,7 +185,8 @@ node tools/prepare_stream.mjs samples            # every .vtp in samples (Waldec
 node tools/prepare_stream.mjs D:\scans\site.vtp  # one file; writes D:\scans\site.vpcs next to it
 ```
 Each prepared file gets a folder `<name>.vpcs` (`meta.json`, `index.bin`, `points.bin`: about the
-size of the uncompressed points). In the sample list such files say **streams by zone** and open
+size of the uncompressed points; above 384 MB the points are split into `points.0.bin`, `points.1.bin`, ...,
+change with `--partMB`). In the sample list such files say **streams by zone** and open
 that way by themselves (in the browser, the desktop app and the Quest). `?stream=off` reads the
 whole file as before.
 
@@ -196,8 +199,8 @@ whole file as before.
 - **Image quality** in stream mode compares with every point, so the first *Measure image quality*
   downloads the whole dataset once (not counted in the loading figures); it is not measured by itself.
 - **Goals** in stream mode use the per-zone histograms in the index (marked *estimated*); points are
-  checked exactly as they arrive. A **value range** selects the loaded points, the points that
-  arrive later and, for priority, the zones whose value range overlaps it.
+  checked exactly as they arrive. A selection (point, zone, box, lasso, value range) covers the
+  points that arrive later too: the zone samples in the index show where it is at once, and arriving points are checked.
 
 ## 6. Feature flags
 

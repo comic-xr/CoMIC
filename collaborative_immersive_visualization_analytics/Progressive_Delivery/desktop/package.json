@@ -1,0 +1,27 @@
+{
+  "name": "vpca-desktop",
+  "productName": "VPCA Viewer",
+  "version": "3.0.0",
+  "description": "VPCA: equal-zone progressive loading of VTP point data with a WebGPU AI ranker",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --dir",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "44.10.2",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "edu.gmu.vpca",
+    "productName": "VPCA Viewer",
+    "files": ["main.js", "preload.js", "package.json"],
+    "extraResources": [{ "from": "../app/dist", "to": "app" }, { "from": "../samples", "to": "samples", "filter": ["*.vtp", "*.density.json", "*.vpcs/**"] }, { "from": "../server", "to": "server" }],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg" }
+  }
+}
