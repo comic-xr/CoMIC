@@ -13,12 +13,17 @@ const openai = new OpenAI({
 const app = express();
 const PORT = 3000;
 
+// ============================================================
+// JSON REQUEST SUPPORT
+// ============================================================
+
 /*
- * Allow Unity to send JSON requests to the
- * Condition A AI baseline endpoint.
+ * Unity sends JSON requests to:
  *
- * This does not interfere with the multipart/form-data
- * image uploads used by /scan.
+ * POST /retrieve-knowledge
+ * POST /ai-baseline
+ *
+ * Image uploads to /scan still use multipart/form-data.
  */
 app.use(
     express.json({
@@ -26,44 +31,923 @@ app.use(
     })
 );
 
-// Create uploads folder automatically if it does not exist
-const uploadsDir = path.join(__dirname, "uploads");
+// ============================================================
+// UPLOAD STORAGE
+// ============================================================
+
+const uploadsDir =
+    path.join(
+        __dirname,
+        "uploads"
+    );
 
 if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir);
 }
 
-// Configure how uploaded images are stored
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, uploadsDir);
-    },
+const storage =
+    multer.diskStorage({
+        destination: (
+            req,
+            file,
+            cb
+        ) => {
+            cb(
+                null,
+                uploadsDir
+            );
+        },
 
-    filename: (req, file, cb) => {
-        const uniqueName =
-            Date.now() + "-" + file.originalname;
+        filename: (
+            req,
+            file,
+            cb
+        ) => {
+            const uniqueName =
+                Date.now() +
+                "-" +
+                file.originalname;
 
-        cb(null, uniqueName);
+            cb(
+                null,
+                uniqueName
+            );
+        }
+    });
+
+const upload =
+    multer({
+        storage: storage,
+
+        limits: {
+            fileSize:
+                10 *
+                1024 *
+                1024
+        }
+    });
+
+// ============================================================
+// CONTEXTLENS KNOWLEDGE BASE
+// ============================================================
+
+const knowledgeBasePath =
+    path.join(
+        __dirname,
+        "knowledge-base.json"
+    );
+
+let knowledgeBase = {
+    version: "",
+    description: "",
+    entries: []
+};
+
+/*
+ * Load the retrieval corpus when the backend starts.
+ *
+ * This keeps the retrieval layer separate from the
+ * troubleshooting controller.
+ *
+ * The backend retrieves relevant knowledge.
+ * Unity/controller decides what is eligible and what happens next.
+ */
+function loadKnowledgeBase() {
+
+    try {
+
+        if (
+            !fs.existsSync(
+                knowledgeBasePath
+            )
+        ) {
+            console.warn(
+                "ContextLens Retrieval: knowledge-base.json was not found."
+            );
+
+            knowledgeBase = {
+                version: "",
+                description: "",
+                entries: []
+            };
+
+            return;
+        }
+
+        const rawKnowledge =
+            fs.readFileSync(
+                knowledgeBasePath,
+                "utf8"
+            );
+
+        const parsedKnowledge =
+            JSON.parse(
+                rawKnowledge
+            );
+
+        knowledgeBase = {
+            version:
+                parsedKnowledge.version ||
+                "",
+
+            description:
+                parsedKnowledge.description ||
+                "",
+
+            entries:
+                Array.isArray(
+                    parsedKnowledge.entries
+                )
+                    ? parsedKnowledge.entries
+                    : []
+        };
+
+        console.log(
+            "=========================================="
+        );
+
+        console.log(
+            "CONTEXTLENS KNOWLEDGE BASE LOADED"
+        );
+
+        console.log(
+            "Version:",
+            knowledgeBase.version
+        );
+
+        console.log(
+            "Entries:",
+            knowledgeBase.entries.length
+        );
+
+        console.log(
+            "=========================================="
+        );
     }
-});
+    catch (error) {
 
-const upload = multer({
-    storage: storage,
-    limits: {
-        fileSize: 10 * 1024 * 1024
+        console.error(
+            "ContextLens Retrieval: Could not load knowledge-base.json."
+        );
+
+        console.error(
+            error
+        );
+
+        knowledgeBase = {
+            version: "",
+            description: "",
+            entries: []
+        };
     }
-});
+}
+
+loadKnowledgeBase();
+
+// ============================================================
+// RETRIEVAL HELPERS
+// ============================================================
+
+function normalizeText(value) {
+
+    if (
+        value === undefined ||
+        value === null
+    ) {
+        return "";
+    }
+
+    return String(value)
+        .toLowerCase()
+        .replace(
+            /[^a-z0-9+.\- ]/g,
+            " "
+        )
+        .replace(
+            /\s+/g,
+            " "
+        )
+        .trim();
+}
+
+function flattenToSearchText(value) {
+
+    if (
+        value === undefined ||
+        value === null
+    ) {
+        return "";
+    }
+
+    if (Array.isArray(value)) {
+
+        return value
+            .map(
+                item =>
+                    flattenToSearchText(
+                        item
+                    )
+            )
+            .join(" ");
+    }
+
+    if (
+        typeof value ===
+        "object"
+    ) {
+
+        return Object.values(value)
+            .map(
+                item =>
+                    flattenToSearchText(
+                        item
+                    )
+            )
+            .join(" ");
+    }
+
+    return String(value);
+}
+
+function textContainsKeyword(
+    normalizedText,
+    keyword
+) {
+
+    const normalizedKeyword =
+        normalizeText(
+            keyword
+        );
+
+    if (
+        !normalizedText ||
+        !normalizedKeyword
+    ) {
+        return false;
+    }
+
+    return normalizedText.includes(
+        normalizedKeyword
+    );
+}
+
+function findMatches(
+    normalizedText,
+    keywords
+) {
+
+    const matchedTerms = [];
+
+    if (
+        !Array.isArray(
+            keywords
+        )
+    ) {
+        return matchedTerms;
+    }
+
+    for (
+        const keyword
+        of keywords
+    ) {
+
+        if (
+            textContainsKeyword(
+                normalizedText,
+                keyword
+            )
+        ) {
+            matchedTerms.push(
+                keyword
+            );
+        }
+    }
+
+    return matchedTerms;
+}
+
+function scoreKnowledgeEntry(
+    entry,
+    requestContext
+) {
+
+    const deviceText =
+        requestContext.deviceText;
+
+    const problemText =
+        requestContext.problemText;
+
+    const evidenceText =
+        requestContext.evidenceText;
+
+    const allText =
+        requestContext.allText;
+
+    const deviceMatches =
+        findMatches(
+            deviceText,
+            entry.deviceKeywords
+        );
+
+    const problemMatches =
+        findMatches(
+            problemText,
+            entry.problemKeywords
+        );
+
+    const evidenceMatches =
+        findMatches(
+            evidenceText,
+            entry.evidenceKeywords
+        );
+
+    const generalDeviceMatches =
+        findMatches(
+            allText,
+            entry.deviceKeywords
+        );
+
+    const generalProblemMatches =
+        findMatches(
+            allText,
+            entry.problemKeywords
+        );
+
+    const generalEvidenceMatches =
+        findMatches(
+            allText,
+            entry.evidenceKeywords
+        );
+
+    let score = 0;
+
+    /*
+     * Strong direct matches.
+     */
+    score +=
+        deviceMatches.length *
+        6;
+
+    score +=
+        problemMatches.length *
+        4;
+
+    score +=
+        evidenceMatches.length *
+        3;
+
+    /*
+     * Smaller fallback contribution.
+     */
+    score +=
+        generalDeviceMatches.length *
+        1;
+
+    score +=
+        generalProblemMatches.length *
+        1;
+
+    score +=
+        generalEvidenceMatches.length *
+        1;
+
+    /*
+     * Device-family phrase match.
+     */
+    const normalizedFamily =
+        normalizeText(
+            entry.deviceFamily
+        );
+
+    if (
+        normalizedFamily &&
+        allText.includes(
+            normalizedFamily
+        )
+    ) {
+        score += 8;
+    }
+
+    const matchedTerms =
+        Array.from(
+            new Set([
+                ...deviceMatches,
+                ...problemMatches,
+                ...evidenceMatches,
+                ...generalDeviceMatches,
+                ...generalProblemMatches,
+                ...generalEvidenceMatches
+            ])
+        );
+
+    return {
+        score:
+            score,
+
+        matchedTerms:
+            matchedTerms,
+
+        deviceMatches:
+            deviceMatches,
+
+        problemMatches:
+            problemMatches,
+
+        evidenceMatches:
+            evidenceMatches
+    };
+}
+
+function buildRetrievedKnowledgeEntry(
+    entry,
+    retrievalInfo
+) {
+
+    return {
+        id:
+            entry.id ||
+            "",
+
+        deviceFamily:
+            entry.deviceFamily ||
+            "",
+
+        conditionId:
+            entry.conditionId ||
+            "",
+
+        conditionDisplayName:
+            entry.conditionDisplayName ||
+            "",
+
+        checkId:
+            entry.checkId ||
+            "",
+
+        stepType:
+            entry.stepType ||
+            "",
+
+        displayName:
+            entry.displayName ||
+            "",
+
+        purpose:
+            entry.purpose ||
+            "",
+
+        instruction:
+            entry.instruction ||
+            "",
+
+        expectedEvidence:
+            entry.expectedEvidence ||
+            "",
+
+        estimatedEffortSeconds:
+            Number(
+                entry.estimatedEffortSeconds ??
+                0
+            ),
+
+        utility:
+            Number(
+                entry.utility ??
+                0
+            ),
+
+        prerequisites:
+            Array.isArray(
+                entry.prerequisites
+            )
+                ? entry.prerequisites
+                : [],
+
+        sourceTitle:
+            entry.sourceTitle ||
+            "",
+
+        sourceType:
+            entry.sourceType ||
+            "",
+
+        sourceSection:
+            entry.sourceSection ||
+            "",
+
+        sourceUrl:
+            entry.sourceUrl ||
+            "",
+
+        retrievalScore:
+            retrievalInfo.score,
+
+        matchedTerms:
+            retrievalInfo.matchedTerms
+    };
+}
 
 // ============================================================
 // HEALTH
 // ============================================================
 
-app.get("/health", (req, res) => {
-    res.json({
-        status: "ok",
-        message: "ContextLens backend is running"
-    });
-});
+app.get(
+    "/health",
+    (
+        req,
+        res
+    ) => {
+
+        res.json({
+            status:
+                "ok",
+
+            message:
+                "ContextLens backend is running",
+
+            retrievalKnowledgeEntries:
+                knowledgeBase.entries.length,
+
+            knowledgeBaseVersion:
+                knowledgeBase.version
+        });
+    }
+);
+
+// ============================================================
+// KNOWLEDGE RETRIEVAL ENDPOINT
+// ============================================================
+
+app.post(
+    "/retrieve-knowledge",
+    (
+        req,
+        res
+    ) => {
+
+        const requestId =
+            crypto.randomUUID();
+
+        try {
+
+            const request =
+                req.body ||
+                {};
+
+            const deviceId =
+                request.deviceId ||
+                "";
+
+            const deviceModel =
+                request.deviceModel ||
+                request.objectName ||
+                "";
+
+            const category =
+                request.category ||
+                "";
+
+            const userProblem =
+                request.userProblem ||
+                request.activeTask ||
+                request.problem ||
+                "";
+
+            const evidence =
+                request.evidence ||
+                request.description ||
+                request.currentEvidence ||
+                "";
+
+            let topK =
+                Number(
+                    request.topK ??
+                    8
+                );
+
+            if (
+                !Number.isFinite(
+                    topK
+                )
+            ) {
+                topK = 8;
+            }
+
+            topK =
+                Math.max(
+                    1,
+                    Math.min(
+                        topK,
+                        20
+                    )
+                );
+
+            if (
+                !deviceModel &&
+                !deviceId &&
+                !userProblem &&
+                !evidence
+            ) {
+
+                return res
+                    .status(400)
+                    .json({
+                        success:
+                            false,
+
+                        requestId:
+                            requestId,
+
+                        query:
+                            {},
+
+                        retrievedCount:
+                            0,
+
+                        results:
+                            [],
+
+                        errorMessage:
+                            "Retrieval requires a device, problem, or evidence description."
+                    });
+            }
+
+            if (
+                !Array.isArray(
+                    knowledgeBase.entries
+                ) ||
+                knowledgeBase.entries.length ===
+                    0
+            ) {
+
+                return res
+                    .status(500)
+                    .json({
+                        success:
+                            false,
+
+                        requestId:
+                            requestId,
+
+                        query:
+                            {},
+
+                        retrievedCount:
+                            0,
+
+                        results:
+                            [],
+
+                        errorMessage:
+                            "ContextLens knowledge base is empty or unavailable."
+                    });
+            }
+
+            const deviceText =
+                normalizeText(
+                    [
+                        deviceId,
+                        deviceModel,
+                        category
+                    ].join(" ")
+                );
+
+            const problemText =
+                normalizeText(
+                    userProblem
+                );
+
+            const evidenceText =
+                normalizeText(
+                    flattenToSearchText(
+                        evidence
+                    )
+                );
+
+            const allText =
+                normalizeText(
+                    [
+                        deviceId,
+                        deviceModel,
+                        category,
+                        userProblem,
+                        flattenToSearchText(
+                            evidence
+                        )
+                    ].join(" ")
+                );
+
+            const requestContext = {
+                deviceText:
+                    deviceText,
+
+                problemText:
+                    problemText,
+
+                evidenceText:
+                    evidenceText,
+
+                allText:
+                    allText
+            };
+
+            const scoredEntries =
+                knowledgeBase.entries
+                    .map(
+                        entry => {
+
+                            const retrievalInfo =
+                                scoreKnowledgeEntry(
+                                    entry,
+                                    requestContext
+                                );
+
+                            return {
+                                entry:
+                                    entry,
+
+                                retrievalInfo:
+                                    retrievalInfo
+                            };
+                        }
+                    )
+
+                    /*
+                     * IMPORTANT:
+                     *
+                     * A minimum score of 10 prevents weak accidental
+                     * keyword matches from unrelated device families.
+                     *
+                     * Example:
+                     * the word "display" from an AV receiver should
+                     * not cause monitor troubleshooting entries to
+                     * appear unless there is stronger supporting context.
+                     */
+                    .filter(
+                        item =>
+                            item
+                                .retrievalInfo
+                                .score >=
+                            10
+                    )
+
+                    .sort(
+                        (
+                            a,
+                            b
+                        ) =>
+                            b
+                                .retrievalInfo
+                                .score -
+                            a
+                                .retrievalInfo
+                                .score
+                    )
+
+                    .slice(
+                        0,
+                        topK
+                    );
+
+            const results =
+                scoredEntries.map(
+                    item =>
+                        buildRetrievedKnowledgeEntry(
+                            item.entry,
+                            item.retrievalInfo
+                        )
+                );
+
+            console.log(
+                "\n=========================================="
+            );
+
+            console.log(
+                "CONTEXTLENS KNOWLEDGE RETRIEVAL"
+            );
+
+            console.log(
+                "Request ID:",
+                requestId
+            );
+
+            console.log(
+                "Device:",
+                deviceModel ||
+                deviceId
+            );
+
+            console.log(
+                "Problem:",
+                userProblem
+            );
+
+            console.log(
+                "Evidence:",
+                flattenToSearchText(
+                    evidence
+                )
+            );
+
+            console.log(
+                "Retrieved entries:",
+                results.length
+            );
+
+            for (
+                const result
+                of results
+            ) {
+
+                console.log(
+                    result.checkId +
+                    " | score=" +
+                    result.retrievalScore +
+                    " | matched=" +
+                    result.matchedTerms.join(
+                        ", "
+                    )
+                );
+            }
+
+            console.log(
+                "==========================================\n"
+            );
+
+            return res.json({
+                success:
+                    true,
+
+                requestId:
+                    requestId,
+
+                knowledgeBaseVersion:
+                    knowledgeBase.version,
+
+                query: {
+                    deviceId:
+                        deviceId,
+
+                    deviceModel:
+                        deviceModel,
+
+                    category:
+                        category,
+
+                    userProblem:
+                        userProblem,
+
+                    evidence:
+                        evidence,
+
+                    topK:
+                        topK
+                },
+
+                retrievedCount:
+                    results.length,
+
+                results:
+                    results,
+
+                errorMessage:
+                    ""
+            });
+        }
+        catch (error) {
+
+            console.error(
+                "ContextLens retrieval error:"
+            );
+
+            console.error(
+                error
+            );
+
+            return res
+                .status(500)
+                .json({
+                    success:
+                        false,
+
+                    requestId:
+                        requestId,
+
+                    query:
+                        {},
+
+                    retrievedCount:
+                        0,
+
+                    results:
+                        [],
+
+                    errorMessage:
+                        "ContextLens knowledge retrieval failed."
+                });
+        }
+    }
+);
 
 // ============================================================
 // IMAGE SCAN ENDPOINT
@@ -72,43 +956,67 @@ app.get("/health", (req, res) => {
 app.post(
     "/scan",
     upload.single("image"),
-    async (req, res) => {
+    async (
+        req,
+        res
+    ) => {
 
         if (!req.file) {
-            return res.status(400).json({
-                status: "error",
-                message: "No image was uploaded"
-            });
+
+            return res
+                .status(400)
+                .json({
+                    status:
+                        "error",
+
+                    message:
+                        "No image was uploaded"
+                });
         }
 
         try {
-            console.log("ContextLens received image:");
-            console.log(req.file.path);
 
-            // Read the uploaded JPEG
+            console.log(
+                "ContextLens received image:"
+            );
+
+            console.log(
+                req.file.path
+            );
+
             const imageBuffer =
-                fs.readFileSync(req.file.path);
+                fs.readFileSync(
+                    req.file.path
+                );
 
             const base64Image =
-                imageBuffer.toString("base64");
+                imageBuffer.toString(
+                    "base64"
+                );
 
             console.log(
                 "ContextLens: Sending image to AI..."
             );
 
             const response =
-                await openai.responses.create({
-                    model: "gpt-5.6-luna",
+                await openai
+                    .responses
+                    .create({
+                        model:
+                            "gpt-5.6-luna",
 
-                    input: [
-                        {
-                            role: "user",
+                        input: [
+                            {
+                                role:
+                                    "user",
 
-                            content: [
-                                {
-                                    type: "input_text",
+                                content: [
+                                    {
+                                        type:
+                                            "input_text",
 
-                                    text: `
+                                        text:
+`
 You are the visual evidence component of ContextLens,
 a mobile AR assistant for consumer technology troubleshooting.
 
@@ -215,20 +1123,22 @@ If you cannot confidently identify a technology device, use:
   "description": "The device could not be identified clearly."
 }
 `
-                                },
+                                    },
 
-                                {
-                                    type: "input_image",
+                                    {
+                                        type:
+                                            "input_image",
 
-                                    image_url:
-                                        `data:image/jpeg;base64,${base64Image}`,
+                                        image_url:
+                                            `data:image/jpeg;base64,${base64Image}`,
 
-                                    detail: "high"
-                                }
-                            ]
-                        }
-                    ]
-                });
+                                        detail:
+                                            "high"
+                                    }
+                                ]
+                            }
+                        ]
+                    });
 
             console.log(
                 "ContextLens AI response:"
@@ -241,24 +1151,30 @@ If you cannot confidently identify a technology device, use:
             let analysis;
 
             try {
+
                 analysis =
                     JSON.parse(
                         response.output_text
                     );
             }
             catch {
+
                 analysis = {
                     rawResponse:
                         response.output_text
                 };
             }
 
-            res.json({
-                status: "success",
+            return res.json({
+                status:
+                    "success",
+
                 message:
                     "Image analyzed successfully",
+
                 filename:
                     req.file.filename,
+
                 analysis:
                     analysis
             });
@@ -269,12 +1185,19 @@ If you cannot confidently identify a technology device, use:
                 "ContextLens AI error:"
             );
 
-            console.error(error);
+            console.error(
+                error
+            );
 
-            res.status(500).json({
-                status: "error",
-                message: "AI analysis failed"
-            });
+            return res
+                .status(500)
+                .json({
+                    status:
+                        "error",
+
+                    message:
+                        "AI analysis failed"
+                });
         }
     }
 );
@@ -285,12 +1208,16 @@ If you cannot confidently identify a technology device, use:
 
 app.post(
     "/ai-baseline",
-    async (req, res) => {
+    async (
+        req,
+        res
+    ) => {
 
         const requestId =
             crypto.randomUUID();
 
         try {
+
             const baselineRequest =
                 req.body;
 
@@ -307,49 +1234,87 @@ app.post(
                 requestId
             );
 
-            /*
-             * Basic request validation.
-             */
             if (
                 !baselineRequest ||
                 !baselineRequest.deviceId ||
                 !baselineRequest.activeTask ||
                 !baselineRequest.currentGoal
             ) {
-                return res.status(400).json({
-                    selectedCheckId: "",
-                    selectedDisplayName: "",
-                    reasoning: "",
-                    userFacingInstruction: "",
-                    contextVersion:
-                        baselineRequest?.contextVersion ?? 0,
-                    requestId: requestId,
-                    success: false,
-                    errorMessage:
-                        "AI baseline request is missing required troubleshooting fields."
-                });
+
+                return res
+                    .status(400)
+                    .json({
+                        selectedCheckId:
+                            "",
+
+                        selectedDisplayName:
+                            "",
+
+                        reasoning:
+                            "",
+
+                        userFacingInstruction:
+                            "",
+
+                        contextVersion:
+                            baselineRequest
+                                ?.contextVersion ??
+                            0,
+
+                        requestId:
+                            requestId,
+
+                        success:
+                            false,
+
+                        errorMessage:
+                            "AI baseline request is missing required troubleshooting fields."
+                    });
             }
 
             const eligibleCandidates =
                 Array.isArray(
-                    baselineRequest.eligibleCandidates
+                    baselineRequest
+                        .eligibleCandidates
                 )
-                    ? baselineRequest.eligibleCandidates
+                    ? baselineRequest
+                        .eligibleCandidates
                     : [];
 
-            if (eligibleCandidates.length === 0) {
-                return res.status(400).json({
-                    selectedCheckId: "",
-                    selectedDisplayName: "",
-                    reasoning: "",
-                    userFacingInstruction: "",
-                    contextVersion:
-                        baselineRequest.contextVersion ?? 0,
-                    requestId: requestId,
-                    success: false,
-                    errorMessage:
-                        "No eligible troubleshooting candidates were supplied."
-                });
+            if (
+                eligibleCandidates.length ===
+                0
+            ) {
+
+                return res
+                    .status(400)
+                    .json({
+                        selectedCheckId:
+                            "",
+
+                        selectedDisplayName:
+                            "",
+
+                        reasoning:
+                            "",
+
+                        userFacingInstruction:
+                            "",
+
+                        contextVersion:
+                            baselineRequest
+                                .contextVersion ??
+                            0,
+
+                        requestId:
+                            requestId,
+
+                        success:
+                            false,
+
+                        errorMessage:
+                            "No eligible troubleshooting candidates were supplied."
+                    });
             }
 
             const allowedCheckIds =
@@ -378,21 +1343,8 @@ app.post(
                 allowedCheckIds
             );
 
-            /*
-             * IMPORTANT FOR EXPERIMENT FAIRNESS
-             *
-             * Condition A receives the same current
-             * troubleshooting information made available
-             * by Unity.
-             *
-             * The model is explicitly instructed to use
-             * only the supplied information.
-             *
-             * The adaptive ContextLens usefulness score,
-             * effort penalty, and final score are NOT
-             * supplied.
-             */
-            const prompt = `
+            const prompt =
+`
 You are Condition A in a controlled troubleshooting experiment.
 
 You are an equally informed AI troubleshooting baseline.
@@ -439,23 +1391,22 @@ ${JSON.stringify(
             );
 
             const aiResponse =
-                await openai.responses.create({
-                    /*
-                     * Current efficient Luna model.
-                     *
-                     * If necessary later, we can put this
-                     * in .env so the exact experiment model
-                     * is frozen/configurable.
-                     */
-                    model: "gpt-6-luna",
+                await openai
+                    .responses
+                    .create({
+                        model:
+                            "gpt-6-luna",
 
-                    input: [
-                        {
-                            role: "user",
-                            content: prompt
-                        }
-                    ]
-                });
+                        input: [
+                            {
+                                role:
+                                    "user",
+
+                                content:
+                                    prompt
+                            }
+                        ]
+                    });
 
             console.log(
                 "Condition A raw AI response:"
@@ -468,6 +1419,7 @@ ${JSON.stringify(
             let aiDecision;
 
             try {
+
                 aiDecision =
                     JSON.parse(
                         aiResponse.output_text
@@ -479,86 +1431,114 @@ ${JSON.stringify(
                     "Condition A returned invalid JSON."
                 );
 
-                return res.status(500).json({
-                    selectedCheckId: "",
-                    selectedDisplayName: "",
-                    reasoning: "",
-                    userFacingInstruction: "",
-                    contextVersion:
-                        baselineRequest.contextVersion,
-                    requestId: requestId,
-                    success: false,
-                    errorMessage:
-                        "AI baseline returned invalid JSON."
-                });
+                return res
+                    .status(500)
+                    .json({
+                        selectedCheckId:
+                            "",
+
+                        selectedDisplayName:
+                            "",
+
+                        reasoning:
+                            "",
+
+                        userFacingInstruction:
+                            "",
+
+                        contextVersion:
+                            baselineRequest
+                                .contextVersion,
+
+                        requestId:
+                            requestId,
+
+                        success:
+                            false,
+
+                        errorMessage:
+                            "AI baseline returned invalid JSON."
+                    });
             }
 
-            /*
-             * Security / experimental-validity check:
-             *
-             * The model is not allowed to invent a new
-             * troubleshooting action.
-             */
             if (
                 !allowedCheckIds.includes(
-                    aiDecision.selectedCheckId
+                    aiDecision
+                        .selectedCheckId
                 )
             ) {
+
                 console.error(
                     "Condition A selected an invalid candidate:",
                     aiDecision.selectedCheckId
                 );
 
-                return res.status(500).json({
-                    selectedCheckId: "",
-                    selectedDisplayName: "",
-                    reasoning:
-                        aiDecision.reasoning || "",
-                    userFacingInstruction:
-                        aiDecision.userFacingInstruction || "",
-                    contextVersion:
-                        baselineRequest.contextVersion,
-                    requestId: requestId,
-                    success: false,
-                    errorMessage:
-                        "AI selected a check that was not in the eligible candidate list."
-                });
+                return res
+                    .status(500)
+                    .json({
+                        selectedCheckId:
+                            "",
+
+                        selectedDisplayName:
+                            "",
+
+                        reasoning:
+                            aiDecision
+                                .reasoning ||
+                            "",
+
+                        userFacingInstruction:
+                            aiDecision
+                                .userFacingInstruction ||
+                            "",
+
+                        contextVersion:
+                            baselineRequest
+                                .contextVersion,
+
+                        requestId:
+                            requestId,
+
+                        success:
+                            false,
+
+                        errorMessage:
+                            "AI selected a check that was not in the eligible candidate list."
+                    });
             }
 
-            /*
-             * Get the authoritative display name from
-             * Unity's supplied candidate instead of
-             * allowing the AI to invent one.
-             */
             const selectedCandidate =
                 eligibleCandidates.find(
                     candidate =>
                         candidate.checkId ===
-                        aiDecision.selectedCheckId
+                        aiDecision
+                            .selectedCheckId
                 );
 
             const finalResponse = {
+
                 selectedCheckId:
-                    aiDecision.selectedCheckId,
+                    aiDecision
+                        .selectedCheckId,
 
                 selectedDisplayName:
-                    selectedCandidate?.displayName || "",
+                    selectedCandidate
+                        ?.displayName ||
+                    "",
 
                 reasoning:
-                    aiDecision.reasoning || "",
+                    aiDecision
+                        .reasoning ||
+                    "",
 
                 userFacingInstruction:
-                    aiDecision.userFacingInstruction || "",
+                    aiDecision
+                        .userFacingInstruction ||
+                    "",
 
-                /*
-                 * Return exactly the context version that
-                 * produced this request.
-                 *
-                 * Unity will compare this against its
-                 * current context and reject stale results.
-                 */
                 contextVersion:
-                    baselineRequest.contextVersion,
+                    baselineRequest
+                        .contextVersion,
 
                 requestId:
                     requestId,
@@ -592,20 +1572,39 @@ ${JSON.stringify(
                 "Condition A AI baseline error:"
             );
 
-            console.error(error);
+            console.error(
+                error
+            );
 
-            return res.status(500).json({
-                selectedCheckId: "",
-                selectedDisplayName: "",
-                reasoning: "",
-                userFacingInstruction: "",
-                contextVersion:
-                    req.body?.contextVersion ?? 0,
-                requestId: requestId,
-                success: false,
-                errorMessage:
-                    "Condition A AI baseline request failed."
-            });
+            return res
+                .status(500)
+                .json({
+                    selectedCheckId:
+                        "",
+
+                    selectedDisplayName:
+                        "",
+
+                    reasoning:
+                        "",
+
+                    userFacingInstruction:
+                        "",
+
+                    contextVersion:
+                        req.body
+                            ?.contextVersion ??
+                        0,
+
+                    requestId:
+                        requestId,
+
+                    success:
+                        false,
+
+                    errorMessage:
+                        "Condition A AI baseline request failed."
+                });
         }
     }
 );
@@ -618,6 +1617,7 @@ app.listen(
     PORT,
     "0.0.0.0",
     () => {
+
         console.log(
             `ContextLens backend running on port ${PORT}`
         );
@@ -628,6 +1628,10 @@ app.listen(
 
         console.log(
             "GET  /health"
+        );
+
+        console.log(
+            "POST /retrieve-knowledge"
         );
 
         console.log(
