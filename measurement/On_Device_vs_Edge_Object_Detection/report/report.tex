@@ -1,0 +1,214 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[left=0.625in,right=0.625in,top=0.75in,bottom=1in,columnsep=0.25in]{geometry}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,xcolor,titlesec,caption,url,microtype,array}
+\usepackage[colorlinks=true,allcolors=black]{hyperref}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\titleformat{\section}{\centering\normalfont\small\scshape}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\setlength{\parindent}{1em}\setlength{\parskip}{0pt}
+\renewcommand{\arraystretch}{1.05}
+\newcommand{\ph}[1]{\textbf{\textcolor{red}{[FILL: #1]}}}
+\pagestyle{plain}
+\begin{document}
+\twocolumn[{\centering
+{\Large\bfseries Accuracy--Latency Trade-offs in On-Device vs.\ Edge-Offloaded\\[2pt] Object Detection for Mobile Augmented Reality\par}
+\vspace{6pt}
+{\large Greeshma Vasudeva Sagar (G01589341)\par}
+{\small Department of Computer Science, George Mason University\par}
+{\small CS 692: Mobile Immersive Computing, Prof.\ Bo Han \quad Final Project Report (individual submission)\par}
+{\small Team: Greeshma Vasudeva Sagar and Aliya Kouser Rafiulla\par}
+\vspace{8pt}
+\begin{minipage}{0.92\textwidth}\small
+\textbf{\textit{Abstract}---}Mobile augmented reality (AR) needs object detection that is both accurate and fast, but a phone can only run a small detector, while a large detector on an edge server must be reached over a network whose latency is unpredictable. We study when a phone should detect objects itself and when it should offload the frame. We build a benchmark with an on-device YOLOv8n detector (mAP 0.447, 82 ms), an edge YOLOv8x detector (mAP 0.647), and a network simulator with three profiles (stable WiFi, jittery WiFi, LTE-like cellular). We score every policy by \emph{on-time mAP}: a frame whose result misses the deadline counts as no detection. Across 750 runs we find that (i) always offloading is best on stable WiFi but falls to 0.306 on cellular, below the phone-only baseline of 0.447; (ii) a switching policy beats both fixed strategies on both degraded networks; (iii) a depth-5 decision tree beats a one-signal latency rule by at most 1.3 mAP points and fails when it is tested on a network it was not trained on (0.432); and (iv) the remaining gap to an oracle comes from latency spikes that cannot be predicted from history. We conclude that, for a single detection task, a well-tuned latency rule is a strong default.
+\end{minipage}\par\vspace{10pt}}]
+
+\section{Introduction}
+Mobile AR overlays virtual content on the physical world, and many AR features start with recognising what the camera sees. Object detection is therefore a core service of an AR pipeline. It is also one of the most demanding: accurate detectors are large neural networks, and AR applications must produce a result before the user has moved on. A detection that arrives late is not just less useful than a timely one; the overlay it would drive is already misplaced, so it is effectively useless.
+
+A phone has two options. It can run a small detector locally, which needs no network and has a predictable delay but a limited accuracy ceiling. Or it can send the frame to an edge server that runs a much larger and more accurate model, paying for the trip across a network. If the network were stable, the choice would be easy. Real mobile networks are not stable: delay varies from frame to frame, has bursts (jitter), occasional large spikes, and bandwidth and loss that change over time. The best choice therefore changes during a session.
+
+This report studies one question: \emph{how should a phone decide, frame by frame, between local and edge detection, and how much does a smart decision actually help?} We deliberately isolate one task (object detection) and change only the network. This makes our work complementary to multitask systems, which study how to share one server among several tasks.
+
+This report makes the following contributions.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item A reproducible benchmark that pairs a small on-device and a large edge detector with a network simulator and a deadline-aware metric, \emph{on-time mAP}.
+\item An evaluation of five policies (always-local, always-offload, a rule, a learned decision tree, and an oracle) in 750 runs over three network profiles and five deadlines.
+\item An analysis showing that switching helps exactly when the network degrades, that a learned policy adds little over a simple rule and generalises poorly, and that unpredictable spikes, not the policy, bound the achievable accuracy.
+\end{itemize}
+
+\section{Background and Related Work}
+\subsection{Pre-status-report work}
+Our proposal established the question above. By the status report (October 8) we had built three pieces: an on-device pipeline running YOLOv8n, an edge-offloaded pipeline in which a client sends a frame to a server that returns detections, and a software delay-and-throttling layer on the offload path that lets us vary latency and bandwidth in a repeatable way. We connected them in a shared harness so that identical frames pass through both paths under identical simulated conditions, which keeps the comparison fair. At that stage both paths used the same small model (YOLOv8n), so the comparison isolated where computation happens but offloading could not buy any accuracy. The challenges we reported were calibrating a realistic delay model rather than a fixed delay, choosing an on-device model that is feasible on a phone, and integrating two independently developed pipelines. Everything in Sections~3 to~6 is work done \emph{after} the status report.
+
+\subsection{Related work}
+\textbf{Multitask offloading.} AccuMO (MobiCom 2023) balances several AR tasks that share one edge server, using multitask model-predictive control to decide how to allocate frames and server capacity. MARVEL, Frugal Following and OverLay address related problems in continuous AR sensing and tracking, where the system must keep tracking objects while limiting energy and bandwidth. These systems optimise across tasks or across a tracking loop. Our setting differs: we study one detection task and ask how its accuracy responds to \emph{network volatility alone}, and we compare a simple rule with a learned policy, a comparison these systems do not isolate.
+
+\textbf{Offloading deep networks.} Offloading neural-network inference between a mobile device and the cloud is a long-standing idea. Neurosurgeon, for example, chooses a layer at which to split a network between the device and a server based on measured latency and energy. Those systems decide \emph{how much} of one model to run where; we instead choose, per frame, \emph{which whole model} to run, because AR detection typically pairs a small on-device model with a much larger edge model rather than partitioning one network. The decision signals are similar (observed network delay), which is why we expect our findings about reactive rules to be relevant there too.
+
+\textbf{Remote rendering and caching for AR/VR.} Furion and Coterie split rendering between the device and a server and use prefetching and caching to hide network latency for mobile VR. They share our premise that the device and the edge should divide the work, but they target rendering rather than perception and attack latency by changing what is computed ahead of time, not by choosing per frame where to compute.
+
+\textbf{Metric.} Standard mAP measures accuracy without regard to time. Because AR results are only useful if they are timely, we adopt a deadline-aware metric (Section~3.4) in which late results count as misses. Our results show that the choice of metric changes the conclusion.
+
+\section{System Design and Methodology}
+\subsection{Pipeline}
+Figure~\ref{fig:pipe} shows the benchmark. A camera frame arrives at 10 Hz. A \emph{policy} on the phone decides whether to run the frame locally or offload it. A local frame is processed by YOLOv8n on the phone. An offloaded frame crosses the network simulator, is processed by YOLOv8x on an edge GPU, and returns. A final deadline check marks any result that arrives after the budget as a miss.
+\begin{figure*}[t]\centering\includegraphics[width=0.86\textwidth]{../figures/pipeline.png}
+\caption{Benchmark pipeline. Only the network simulator and the policy change between experiments.}\label{fig:pipe}\end{figure*}
+
+\subsection{Detectors}
+Table~\ref{tab:models} summarises the two detectors. YOLOv8n is a nano model chosen because it is small enough to be realistic on a phone; it reaches 0.447 mAP and takes about 82 ms per frame with no network. The main change since the status report is that the edge now runs YOLOv8x, the largest YOLOv8 variant, at 0.647 mAP, so offloading buys 20 points of accuracy. YOLOv8x took 1.65 s per frame on our CPU, so in the benchmark it is modelled on an edge GPU at 25 ms per frame. The 82 ms on-device figure and the 25 ms edge figure are the compute costs; the network adds to the offload path.
+\begin{table}[t]\centering\small\caption{Detectors used in the benchmark.}\label{tab:models}
+\begin{tabular}{@{}llccc@{}}\toprule Role&Model&mAP&Latency&Needs net\\\midrule
+Phone&YOLOv8n&0.447&82 ms&No\\Edge&YOLOv8x&0.647&25 ms (GPU)&Yes\\\bottomrule\end{tabular}\end{table}
+
+\subsection{Network profiles}
+We implemented a network simulator with three profiles that include correlated jitter, latency spikes, bandwidth drops and packet loss: \emph{stable WiFi}, \emph{jittery WiFi}, and \emph{LTE-like cellular}. Correlated jitter matters because real delay is bursty: a slow frame is usually followed by another slow frame. The profiles differ strongly in how often an offloaded frame is still useful. At the default 150 ms deadline, offloaded results arrive on time 99.9\% of the time on stable WiFi, 84\% on jittery WiFi, and 47\% on cellular (Table~\ref{tab:net}).
+\begin{table}[t]\centering\small\caption{Network profiles. On-time share is for always-offload at a 150 ms budget.}\label{tab:net}
+\begin{tabular}{@{}lc@{}}\toprule Profile&Offloads on time\\\midrule Stable WiFi&99.9\%\\Jittery WiFi&84\%\\Cellular (LTE-like)&47\%\\\bottomrule\end{tabular}\end{table}
+
+\subsection{Metric: on-time mAP}
+For a deadline budget $B$, a frame is scored with its detector's output only if the result is available within $B$ of capture; otherwise it counts as no detection. We report mAP over all frames with this rule. Our default is $B=150$ ms, and we sweep $B\in\{100,125,150,200,250\}$ ms. Under this metric, offloading is beneficial only to the extent that its results arrive in time; a policy that offloads everything on a bad network is penalised for every late frame.
+
+\subsection{Policies}
+We compare five policies.
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+\item \textbf{Always-local} runs YOLOv8n on every frame. Its accuracy does not depend on the network.
+\item \textbf{Always-offload} sends every frame to the edge.
+\item \textbf{Rule-based} offloads when the most recent round-trip time (RTT) suggests an offloaded frame will meet the deadline, and otherwise runs locally. It uses a single signal and one tuned threshold.
+\item \textbf{Learned} is a depth-5 decision tree trained to choose between local and offload from recent network observations (last RTT, throughput, frame size, among others).
+\item \textbf{Oracle} knows, for each frame, which choice would have met the deadline and picks the better one. It is an upper bound, not a deployable policy.
+\end{itemize}
+The rule threshold and the tree were tuned on traces separate from those used for evaluation.
+
+\subsection{Policy details}
+The rule-based policy keeps the RTT of the most recent offloaded frame. If that RTT, plus the edge compute time, is within the deadline by a margin, the next frame is offloaded; otherwise it runs locally. A frame that is run locally produces no new RTT measurement, so the rule must decide when to probe the network again. The threshold was tuned on training traces. The decision tree has depth 5, and its inputs are summaries of recent network observations: last RTT, recent throughput, and frame size, among others. It is trained to predict whether an offloaded frame would meet the deadline, and is then used to choose the path. The oracle chooses, for each frame, the path that gives the better on-time result.
+
+\subsection{Experiment matrix}
+We evaluate 3 networks $\times$ 5 policies $\times$ 5 budgets $\times$ 10 seeds $=$ 750 runs, each of 1{,}024 frames at 10 Hz. Seeds change the network realisation, so results are averages over ten different network traces per setting. The mAP and latency figures for the two detectors are those measured in our harness; the 25 ms edge compute time is the modelled GPU time.
+
+\subsection{Implementation and evaluation protocol}
+Each run replays 1{,}024 consecutive frames at 10 Hz (about 102 s of video). For every frame the policy sees only information available at decision time: the outcome of previous offloads (RTT, throughput, whether a frame was lost or late) and the frame size, never the future. The chosen path then produces a detection result and a completion time; the deadline check compares the completion time with the budget. The simulator seeds the random processes (jitter, spikes, bandwidth drops, loss), so a given seed produces the same network trace for every policy. This pairing is important: all five policies face exactly the same network in a given seed, so differences between policies are not caused by luck in the trace. The rule threshold and the tree are fit on separate training traces; the oracle is computed from the evaluation trace itself.
+
+\subsection{Time budget arithmetic}
+It is useful to see how the 150 ms budget is divided. The local path costs about 82 ms of compute, leaving roughly 68 ms of slack. The edge path costs 25 ms on the GPU, leaving about 125 ms for the network round trip, including uplink transfer of the frame, queueing and the return of the detections. At a 100 ms budget the offload path has only about 75 ms for the network, which is why cellular offloading nearly vanishes (0.066), whereas at 250 ms it has about 225 ms and most spikes are absorbed. The local path is also not immune to the deadline: local latency in Figure~\ref{fig:tl} varies between roughly 50 and 130 ms, so at a 100 ms budget a share of local frames is late, which is why always-local drops from 0.447 to about 0.404--0.406 at that budget.
+
+\section{Results}
+\subsection{Main result at a 150 ms budget}
+Figure~\ref{fig:bars} and Table~\ref{tab:main} give on-time mAP for every policy and network at 150 ms.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/bars.png}
+\caption{On-time mAP at a 150 ms budget. Switching policies match always-offload on stable WiFi and beat both fixed strategies on degraded networks.}\label{fig:bars}\end{figure}
+\begin{table}[t]\centering\small\caption{On-time mAP at a 150 ms budget (mean over 10 seeds).}\label{tab:main}
+\begin{tabular}{@{}lccc@{}}\toprule Policy&Stable&Jittery&Cellular\\\midrule
+Always-local&0.447&0.447&0.447\\Always-offload&0.647&0.550&0.306\\Rule-based&0.647&0.584&0.473\\Learned&0.647&\textbf{0.597}&\textbf{0.479}\\\midrule Oracle&0.647&0.618&0.548\\\bottomrule\end{tabular}\end{table}
+
+\textbf{Stable WiFi.} Almost every offloaded frame is on time (99.9\%), so always-offload reaches the full 0.647 of the edge model, 20 points above the phone. Both switching policies learn to offload essentially every frame and match it, and the oracle cannot do better. Here switching is neither needed nor harmful.
+
+\textbf{Jittery WiFi.} Always-offload misses 16\% of its deadlines and drops to 0.550. The switching policies fall back to the phone when a spike appears: the rule reaches 0.584 and the learned tree 0.597, 3.4 and 4.7 points above the best fixed strategy, always-offload. Always-local (0.447) is much worse, so here the right behaviour is to offload most of the time and fall back only during bad periods.
+
+\textbf{Cellular.} Always-offload collapses to 0.306, \emph{below} the phone-only baseline of 0.447, because more than half of the offloaded frames (53\%) are late. Switching policies still beat the phone, reaching 0.473 (rule) and 0.479 (learned), by 2.6 and 3.2 points. In both degraded networks, switching beats both fixed strategies, which was the success criterion we set in our proposal.
+
+\subsection{Sensitivity to the deadline}
+Figure~\ref{fig:sweep} sweeps the budget from 100 to 250 ms. The best fixed strategy depends on the deadline as well as on the network.
+\begin{figure*}[t]\centering\includegraphics[width=0.9\textwidth]{../figures/sweep.png}
+\caption{On-time mAP versus deadline budget for (a) jittery WiFi and (b) cellular. The hybrids stay at or near the better fixed strategy across the range.}\label{fig:sweep}\end{figure*}
+On cellular at 100 ms, almost nothing offloaded arrives in time: always-offload scores 0.066 while always-local scores 0.406. The hybrids stay local (0.399 for the rule, 0.404 for the learned policy), correctly avoiding offloading. At 250 ms the picture reverses: offloading pays off (0.454 always-offload versus 0.447 always-local) and the learned policy reaches 0.561 and the rule 0.552, 10 points above the best fixed strategy. In between, at 150 ms, the best fixed strategy is the phone, and at 200 ms always-offload (0.423) is still below always-local (0.447) while the hybrids reach 0.529 and 0.542. On jittery WiFi the picture is gentler: always-offload beats always-local at every budget (0.496 versus 0.404 at 100 ms), but it still loses to the hybrids, which stay above both fixed strategies at every budget, from 0.531 (rule) and 0.544 (learned) at 100 ms to 0.615 and 0.618 at 250 ms. The full numbers are in Table~\ref{tab:sweep}.
+
+\begin{table*}[t]\centering\small\caption{On-time mAP versus deadline budget for all policies (mean over 10 seeds).}\label{tab:sweep}
+\begin{tabular}{@{}l ccccc c ccccc@{}}\toprule
+&\multicolumn{5}{c}{Jittery WiFi}&&\multicolumn{5}{c}{Cellular (LTE)}\\\cmidrule{2-6}\cmidrule{8-12}
+Policy&100&125&150&200&250&&100&125&150&200&250\\\midrule
+Always-local&0.404&0.445&0.447&0.447&0.447&&0.406&0.445&0.447&0.447&0.447\\
+Always-offload&0.496&0.539&0.550&0.575&0.608&&0.066&0.186&0.306&0.423&0.454\\
+Rule-based&0.531&0.576&0.584&0.595&0.615&&0.399&0.449&0.473&0.529&0.552\\
+Learned&0.544&0.585&0.597&0.605&0.618&&0.404&0.445&0.479&0.542&0.561\\
+Oracle&0.591&0.614&0.618&0.626&0.636&&0.430&0.505&0.548&0.583&0.590\\\bottomrule\end{tabular}\end{table*}
+
+\textbf{Reading the sweep.} Three patterns stand out. First, the oracle gap is widest at short budgets on cellular, where an oracle can still find the occasional fast offload (0.430 versus 0.404 for the learned policy at 100 ms) while any reactive policy is better off staying local. Second, the gap narrows as the budget grows: on jittery WiFi the learned policy is within 1.8 points of the oracle at 250 ms, because most offloads now arrive in time and there is less to predict. Third, the hybrids never fall meaningfully below the better fixed strategy: the largest shortfall is 0.7 points (rule on cellular at 100 ms, 0.399 versus 0.406). Switching is therefore close to a safe default, with the downside bounded and the upside up to about 10 points.
+
+\subsection{Rule-based versus learned}
+\textbf{Small gain.} The learned tree beats the rule by 0.3 to 1.3 mAP points across the degraded settings; the difference is statistically significant in 8 of 10 settings but small in size.
+
+\textbf{Same signal.} 78\% of the tree's feature importance is the last round-trip time, which is the signal the rule already uses. Throughput and frame size account for most of the remainder. The tree is effectively a slightly better-tuned version of the rule.
+
+\textbf{Fragile.} When we trained the tree only on WiFi traces and tested it on cellular, it scored 0.432 on-time mAP, worse than never offloading (0.447). It offloaded 65\% of frames and hit only 77\% of its deadlines: it learned that offloading is usually safe and carried that belief to a network where it is not. Table~\ref{tab:gen} summarises.
+\begin{table}[t]\centering\small\caption{Learned policy under distribution shift (cellular, 150 ms).}\label{tab:gen}
+\begin{tabular}{@{}lccc@{}}\toprule Policy&mAP&Offloaded&Deadlines met\\\midrule
+Always-local&0.447&0\%&--\\Learned (trained on cellular)&0.479&--&--\\Learned (trained on WiFi)&0.432&65\%&77\%\\\bottomrule\end{tabular}\end{table}
+
+\textbf{Gain over the best fixed strategy.} Table~\ref{tab:gain} makes the comparison explicit by subtracting the best fixed strategy (always-offload on WiFi, always-local on cellular) from each policy at 150 ms.
+\begin{table}[t]\centering\small\caption{Gain in on-time mAP points over the best fixed strategy (150 ms), and share of the oracle's gain captured.}\label{tab:gain}
+\begin{tabular}{@{}lcccc@{}}\toprule&\multicolumn{2}{c}{Jittery WiFi}&\multicolumn{2}{c}{Cellular}\\\cmidrule(r){2-3}\cmidrule(l){4-5}Policy&Gain&Share&Gain&Share\\\midrule Rule-based&+3.4&50\%&+2.6&26\%\\Learned&+4.7&69\%&+3.2&32\%\\Oracle&+6.8&100\%&+10.1&100\%\\\bottomrule\end{tabular}\end{table}
+\textbf{Distance to the oracle.} Measuring the gain over the best fixed strategy, the rule captures 50\% of the possible gain on jittery WiFi and 26\% on cellular, and the learned policy captures 69\% and 32\%. Most of the achievable gain on cellular is not captured by either.
+
+\subsection{Why the gap to the oracle remains}
+Figure~\ref{fig:tl} shows 25 s of the cellular network. Offload latency (orange) has frequent spikes to 300--400 ms, and bursts where it stays high for more than a second (shaded). Local latency (blue) is flat at around 80 ms.
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{../figures/timeline.png}
+\caption{25 s of the cellular profile. Top: offload latency, local latency, and the 150 ms deadline (dashed); shaded regions are latency spikes. Bottom: frames where the rule and learned policies choose to offload.}\label{fig:tl}\end{figure*}
+Both policies see a spike only \emph{after} it has delayed a frame, and then stay cautious for a while. They therefore lose frames at the start of a spike and give up good frames after it ends. On cellular the hybrids offload 31--33\% of frames, while the oracle offloads 46.5\%. Because a spike cannot be anticipated from past RTTs, a better classifier on the same history cannot remove this gap, which explains why the tree improves on the rule by so little.
+
+\subsection{Positioning against related systems}
+Table~\ref{tab:rel} summarises how our setting differs from the systems in Section~2. The comparison is qualitative; the systems solve different problems and are not directly comparable on a single metric.
+\begin{table}[t]\centering\small\caption{Scope of this study relative to related systems.}\label{tab:rel}
+\begin{tabular}{@{}p{0.9in}p{0.9in}p{1.2in}@{}}\toprule System&Focus&Decision\\\midrule
+AccuMO&Several tasks, one server&Multitask MPC allocation\\
+Furion, Coterie&VR rendering&Pre-compute, cache and split work\\
+This study&One detection task&Per-frame local vs.\ offload, rule vs.\ learned\\\bottomrule\end{tabular}\end{table}
+The distinction matters for the conclusions. In a multitask system the server is a shared resource and learning can pay off by balancing tasks. In our setting the server is not contended, so the only uncertainty is the network, and we find that the simplest policy already captures most of the value. We do not claim that this holds when tasks compete; it is the next experiment we would run.
+
+\section{Analysis and Lessons Learned}
+\textbf{Measure it right.} With plain mAP, always-offload looks best everywhere, even on cellular, where it scores 0.593 versus 0.447 for the phone. Once late results count as misses it falls to 0.306 and the conclusion reverses. The metric, not the model, decides the answer. For AR, accuracy measured without time is misleading.
+
+\textbf{The best fixed strategy flips.} No single static choice wins across networks or deadlines: offloading wins on stable WiFi and at long budgets, local wins on cellular at short budgets. A policy that adapts is not a luxury on a variable network; a wrong fixed choice costs up to 20 points (always-local on stable WiFi, 0.447 versus 0.647), and on cellular at 100 ms always-offload loses about 34 points against the phone (0.066 versus 0.406).
+
+\textbf{Keep it simple.} A tuned rule using one signal captures most of the benefit of switching. The tree adds at most 1.3 points, uses the same signal for 78\% of its decisions, and fails on a network it was not trained on. For one task, a rule is also easier to deploy, to debug and to explain, and it needs no training data from the target network.
+
+\textbf{Learning is only as good as its training distribution.} The WiFi-to-cellular failure (0.432) shows a general hazard: a learned policy encodes the network it saw. Any deployment of learning must either train across many conditions or detect distribution shift and fall back to a rule.
+
+\textbf{Predicting spikes is the real bottleneck.} Reactive policies cannot beat the spike process. The oracle gap persists because the information needed (when the next spike hits) is not in the history. The productive way forward is a system change that removes the cost of being wrong, not a smarter classifier.
+
+\textbf{Engineering lessons.} Moving the edge model to YOLOv8x changed the problem: with the same small model on both sides, offloading buys no accuracy and the question is uninteresting. Calibrating the network model also took more effort than building the detectors; correlated jitter and bandwidth drops produce qualitatively different results from a fixed delay. Separating tuning traces from evaluation traces was necessary to make the learned versus rule comparison fair.
+
+\textbf{Threats to validity.} The numbers depend on the simulator calibration, and the ranking of policies could change if real networks have spike structure that our profiles do not capture; this is why we report the deadline sweep and ten seeds rather than a single operating point. The oracle assumes perfect knowledge of the outcome of each frame, so the gap to it is an upper bound on what any realistic policy could gain. Finally, because the rule and the tree are tuned on separate traces from the evaluation, differences between them are not an artefact of tuning on the test data; the WiFi-to-cellular test goes one step further and measures behaviour under a shift in the network itself.
+
+\textbf{Practical guidance.} Our results suggest the following guidance for an AR developer with a single detection task: (1) always evaluate offloading with a deadline-aware metric; (2) start with a one-signal latency rule tuned on traces from the target network; (3) add learning only when it can be trained across several networks and monitored for shift; and (4) invest in system-level protection against spikes, such as a parallel local fallback, before investing in a better predictor.
+
+\subsection{A worked example}
+Consider the cellular trace in Figure~\ref{fig:tl} around $t=11$ to $12$ s. Offload latency sits near 400 ms for more than a second, about 12 consecutive frames at 10 Hz. Always-offload misses every one of them, and each miss counts as no detection. A reactive policy loses the first frame or two of the burst, since its last RTT was still good, then sees a large RTT and switches to the phone, which returns an 80 ms result for each remaining frame. When the burst ends, the policy needs one successful offload to confirm recovery, and during that wait it keeps running the weaker phone model. The oracle avoids both costs: it never pays for the first late frame and returns to the edge the moment the network recovers. The two costs are small per episode but occur at every spike, which is why the oracle offloads 46.5\% of frames and the hybrids only 31--33\%. This example also shows why a more complex classifier on the same history helps so little: neither cost can be removed by modelling the past more accurately.
+
+\subsection{Implications for AR system design}
+Three design consequences follow. First, an AR application should choose the deadline budget from the user experience, not the network, and then choose the policy for that budget: the same network may call for offloading at 250 ms and for local detection at 100 ms. Second, because the downside of a hybrid is bounded (never more than 0.7 points below the better fixed strategy in our sweep), a hybrid is a low-risk default even when the network is unknown. Third, the system should make local results a free by-product: a parallel local run turns a missed offload into a usable, if less accurate, result, and converts the expensive spike-reaction cost into a modest compute cost on the phone.
+
+\subsection{Answering the research question}
+Our question was how a phone should choose between local and edge detection, and how much a smart choice helps. The results answer it in four parts. \emph{When to offload:} whenever the recent RTT says the frame will return before the deadline; on stable WiFi that is always, on jittery WiFi it is most of the time, and on cellular it is roughly a third of the time at 150 ms. \emph{How much it helps:} 3.4 to 4.7 points on jittery WiFi and 2.6 to 3.2 points on cellular over the best fixed strategy, and 0 points on stable WiFi. \emph{What the ceiling is:} the oracle gains 6.8 and 10.1 points on the same two networks, so a reactive policy captures a quarter to two thirds of what is possible. \emph{What it takes:} one signal and one tuned threshold already capture most of the realisable gain, and additional modelling gives at most 1.3 further points. These four statements directly meet the success criterion from our proposal, that switching must beat both fixed strategies on degraded networks.
+
+\subsection{Statistical considerations}
+Each setting is the mean of ten seeds. The 10 degraded settings referred to in Section~4.3 are the two degraded networks crossed with the five budgets. The learned policy's advantage over the rule is significant in 8 of them, so it is a real but small effect, and in the other two the difference is not significant. By contrast, the differences between the hybrids and the better fixed strategy are large relative to these gaps in most settings: for example 10 points at 250 ms on cellular, and 4.7 points at 150 ms on jittery WiFi. We therefore treat the ordering \emph{hybrid above best fixed} as robust, and the ordering \emph{learned above rule} as suggestive but modest.
+
+\subsection{Reproducibility}
+All results are produced by a single harness that replays seeded network traces through the five policies. Because the same trace is used for every policy within a seed, the evaluation is a paired comparison, and re-running with the same seeds reproduces the tables in this report exactly. The configuration needed to regenerate the results consists of the network profile parameters (Section~3.3), the deadline budgets, the seed list, and the policy parameters (Section~3.6).
+
+\section{Limitations and Future Work}
+\textbf{Limitations.} Our results come from a simulator, not real LTE/5G traces on a phone, and the edge GPU time is modelled rather than measured end to end. We study one task; AR systems run several. The learned policy is a single depth-5 tree, and we did not explore other learners. Energy use is not measured.
+
+\textbf{Future work.} In the order we would pursue them: (1) Replay real LTE/5G traces on a phone. (2) Add a \emph{parallel local fallback}: run the phone model alongside the offload and use whichever finishes first, so a spike no longer costs a frame; this attacks the bottleneck identified in Section~4.4. (3) Add a second task, to learn when a learned policy begins to pay off because tasks compete for the server, which is where multitask systems such as AccuMO operate.
+
+\section{Conclusion}
+For a single mobile AR detection task, we found that the best place to run detection depends on the network and the deadline, and no fixed choice is always right. A switching policy that watches one signal, the last round-trip time, beats both fixed strategies on jittery WiFi (0.584--0.597 versus 0.550 offload) and cellular (0.473--0.479 versus 0.447 local), and a learned tree adds at most 1.3 points while failing under distribution shift. The remaining gap to an oracle is caused by spikes that cannot be predicted. For now, a well-tuned latency rule is a strong default.
+
+\section*{Acknowledgments}
+We thank Prof.\ Bo Han for feedback on the proposal that shaped the scope of this work.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{accumo} ``AccuMO: Accuracy-centric multitask offloading in edge-assisted mobile augmented reality,'' in \emph{Proc.\ ACM MobiCom}, 2023.
+\bibitem{marvel} K.~Chen, T.~Li, H.-S.~Kim, D.~E.~Culler, and R.~H.~Katz, ``MARVEL: Enabling mobile augmented reality with low energy and low latency,'' in \emph{Proc.\ ACM SenSys}, 2018.
+\bibitem{frugal} K.~Apicharttrisorn \emph{et al.}, ``Frugal Following: Power thrifty object detection and tracking for mobile augmented reality,'' in \emph{Proc.\ ACM SenSys}, 2019.
+\bibitem{overlay} P.~Jain, J.~Manweiler, and R.~Roy~Choudhury, ``OverLay: Practical mobile augmented reality,'' in \emph{Proc.\ ACM MobiSys}, 2015.
+\bibitem{furion} Z.~Lai, Y.~C.~Hu, Y.~Cui, L.~Sun, and N.~Dai, ``Furion: Engineering high-quality immersive virtual reality on today's mobile devices,'' in \emph{Proc.\ ACM MobiCom}, 2017.
+\bibitem{coterie} J.~Meng, S.~Paul, and Y.~C.~Hu, ``Coterie: Exploiting frame similarity to enable high-quality multiplayer VR on commodity mobile devices,'' in \emph{Proc.\ ACM ASPLOS}, 2020.
+\bibitem{neuro} Y.~Kang, J.~Hauswald, C.~Gao, A.~Rovinski, T.~Mudge, J.~Mars, and L.~Tang, ``Neurosurgeon: Collaborative intelligence between the cloud and mobile edge,'' in \emph{Proc.\ ACM ASPLOS}, 2017.
+\bibitem{yolo} G.~Jocher, A.~Chaurasia, and J.~Qiu, ``Ultralytics YOLOv8,'' 2023. \url{https://github.com/ultralytics/ultralytics}
+\end{thebibliography}
+\end{document}
