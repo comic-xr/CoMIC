@@ -1,0 +1,560 @@
+{
+  "version": "1.0",
+  "description": "ContextLens local indexed troubleshooting knowledge used by the backend retrieval endpoint. Entries may come from curated project knowledge, reviewed manuals, or FAQs. The initial corpus below is project-curated and is separate from the controller policy.",
+  "entries": [
+    {
+      "id": "kb_ht_audio_format_check",
+      "deviceFamily": "home theater av receiver",
+      "deviceKeywords": [
+        "home theater",
+        "av receiver",
+        "receiver",
+        "arcam",
+        "sony sxrd",
+        "surround sound"
+      ],
+      "problemKeywords": [
+        "surround not working",
+        "no surround",
+        "stereo",
+        "audio",
+        "multichannel",
+        "dolby"
+      ],
+      "evidenceKeywords": [
+        "digital stereo",
+        "stereo",
+        "dolby digital",
+        "dolby digital+",
+        "pcm",
+        "dts"
+      ],
+      "conditionId": "source_not_multichannel",
+      "conditionDisplayName": "Source is not supplying multichannel audio",
+      "checkId": "ht_check_incoming_audio_format",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check the incoming audio format",
+      "purpose": "Determine whether the source is supplying multichannel audio before changing speaker or listening-mode settings.",
+      "instruction": "Read the receiver front display and record the incoming audio format without guessing.",
+      "expectedEvidence": "Receiver display showing Dolby Digital, Dolby Digital+, DTS, PCM, stereo, or another visible audio-format indicator.",
+      "estimatedEffortSeconds": 1.6,
+      "utility": 13,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens Curated Home Theater Benchmark",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Incoming audio format check",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_ht_source_restore",
+      "deviceFamily": "home theater av receiver",
+      "deviceKeywords": [
+        "home theater",
+        "av receiver",
+        "receiver",
+        "arcam",
+        "surround sound"
+      ],
+      "problemKeywords": [
+        "surround not working",
+        "wrong source",
+        "stereo source",
+        "multichannel",
+        "audio source"
+      ],
+      "evidenceKeywords": [
+        "stereo",
+        "2.0",
+        "not multichannel"
+      ],
+      "conditionId": "source_not_multichannel",
+      "conditionDisplayName": "Source is not supplying multichannel audio",
+      "checkId": "ht_action_restore_multichannel_source",
+      "stepType": "CorrectiveAction",
+      "displayName": "Restore a multichannel source",
+      "purpose": "Correct the source path after evidence shows that the incoming signal is not multichannel.",
+      "instruction": "Select or restore the intended source so the receiver receives a supported multichannel signal, then observe the display again.",
+      "expectedEvidence": "Receiver display changes to a supported multichannel audio format.",
+      "estimatedEffortSeconds": 4.0,
+      "utility": 20,
+      "prerequisites": [
+        "source_not_multichannel_present"
+      ],
+      "sourceTitle": "ContextLens Curated Home Theater Benchmark",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Restore multichannel source",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_ht_picture_check",
+      "deviceFamily": "home theater projector",
+      "deviceKeywords": [
+        "home theater",
+        "projector",
+        "sony sxrd",
+        "screen",
+        "projected image"
+      ],
+      "problemKeywords": [
+        "picture too small",
+        "small picture",
+        "image size",
+        "projector",
+        "screen size",
+        "geometry"
+      ],
+      "evidenceKeywords": [
+        "small image",
+        "black border",
+        "undersized picture",
+        "screen"
+      ],
+      "conditionId": "picture_sizing_mismatch",
+      "conditionDisplayName": "Projected picture size does not match the intended display area",
+      "checkId": "ht_check_projected_image_geometry",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check the projected image size",
+      "purpose": "Determine whether the projected image is undersized before changing picture settings.",
+      "instruction": "Observe the projected image and confirm whether it fills the intended display area.",
+      "expectedEvidence": "Visible comparison between the projected picture and the intended screen area.",
+      "estimatedEffortSeconds": 1.8,
+      "utility": 13,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens Curated Home Theater Benchmark",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Projected image geometry check",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_ht_listening_mode_check",
+      "deviceFamily": "home theater av receiver",
+      "deviceKeywords": [
+        "home theater",
+        "av receiver",
+        "receiver",
+        "arcam",
+        "surround sound"
+      ],
+      "problemKeywords": [
+        "surround not working",
+        "listening mode",
+        "digital stereo",
+        "stereo",
+        "dolby surround"
+      ],
+      "evidenceKeywords": [
+        "digital stereo",
+        "stereo",
+        "dolby surround",
+        "surround",
+        "listening mode"
+      ],
+      "conditionId": "listening_mode_mismatch",
+      "conditionDisplayName": "Receiver listening mode does not match the desired surround mode",
+      "checkId": "ht_check_listening_mode",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check the receiver listening mode",
+      "purpose": "Separate the receiver decoding/listening mode from the incoming audio format.",
+      "instruction": "Read the receiver display and record the visible listening or decoding mode.",
+      "expectedEvidence": "Visible receiver mode such as Stereo, Digital Stereo, Dolby Surround, Atmos, DTS Neural:X, or Surround.",
+      "estimatedEffortSeconds": 1.7,
+      "utility": 13,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens Curated Home Theater Benchmark",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Listening mode check",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_ht_final_verify",
+      "deviceFamily": "home theater",
+      "deviceKeywords": [
+        "home theater",
+        "av receiver",
+        "projector",
+        "surround sound"
+      ],
+      "problemKeywords": [
+        "verify",
+        "fixed",
+        "working",
+        "picture",
+        "surround"
+      ],
+      "evidenceKeywords": [
+        "full size picture",
+        "multichannel",
+        "surround working"
+      ],
+      "conditionId": "",
+      "conditionDisplayName": "",
+      "checkId": "ht_verify_original_goal",
+      "stepType": "FunctionalVerification",
+      "displayName": "Verify the original home-theater goal",
+      "purpose": "Confirm that the original picture and surround-sound problem is actually solved after tracked conditions are resolved.",
+      "instruction": "Verify the full-size picture and multichannel surround behavior before completing the session.",
+      "expectedEvidence": "Current-trial evidence confirming the requested picture and audio behavior.",
+      "estimatedEffortSeconds": 5.0,
+      "utility": 30,
+      "prerequisites": [
+        "all_supported_conditions_absent"
+      ],
+      "sourceTitle": "ContextLens Functional Verification Protocol",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Final verification",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_epson_paper_check",
+      "deviceFamily": "epson printer",
+      "deviceKeywords": [
+        "epson",
+        "et-3850",
+        "printer",
+        "inkjet"
+      ],
+      "problemKeywords": [
+        "not printing",
+        "paper",
+        "paper missing",
+        "no paper",
+        "print failed"
+      ],
+      "evidenceKeywords": [
+        "paper tray",
+        "cassette",
+        "paper available",
+        "paper missing"
+      ],
+      "conditionId": "paper_missing",
+      "conditionDisplayName": "Paper is not available to the printer",
+      "checkId": "epson_check_paper_available",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check whether paper is available",
+      "purpose": "Rule out an empty or incorrectly loaded paper source before changing software settings.",
+      "instruction": "Check the printer paper source and report whether usable paper is loaded.",
+      "expectedEvidence": "User or camera observation showing paper present or absent.",
+      "estimatedEffortSeconds": 2.0,
+      "utility": 13,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens Epson Troubleshooting Catalogue",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Paper availability",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_epson_load_paper",
+      "deviceFamily": "epson printer",
+      "deviceKeywords": [
+        "epson",
+        "et-3850",
+        "printer",
+        "inkjet"
+      ],
+      "problemKeywords": [
+        "not printing",
+        "paper missing",
+        "load paper",
+        "empty tray"
+      ],
+      "evidenceKeywords": [
+        "paper missing",
+        "empty cassette",
+        "no paper"
+      ],
+      "conditionId": "paper_missing",
+      "conditionDisplayName": "Paper is not available to the printer",
+      "checkId": "epson_action_load_paper",
+      "stepType": "CorrectiveAction",
+      "displayName": "Load paper into the printer",
+      "purpose": "Correct the confirmed missing-paper condition.",
+      "instruction": "Load supported paper into the printer paper source, then confirm that paper is available.",
+      "expectedEvidence": "Fresh observation confirming that paper is now available.",
+      "estimatedEffortSeconds": 4.0,
+      "utility": 20,
+      "prerequisites": [
+        "paper_missing_present"
+      ],
+      "sourceTitle": "ContextLens Epson Troubleshooting Catalogue",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Load paper",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_epson_destination_check",
+      "deviceFamily": "epson printer",
+      "deviceKeywords": [
+        "epson",
+        "et-3850",
+        "printer",
+        "print queue"
+      ],
+      "problemKeywords": [
+        "not printing",
+        "wrong printer",
+        "destination",
+        "print queue",
+        "printer selection"
+      ],
+      "evidenceKeywords": [
+        "selected printer",
+        "destination",
+        "queue"
+      ],
+      "conditionId": "wrong_destination",
+      "conditionDisplayName": "The print job is targeting the wrong destination",
+      "checkId": "epson_check_print_destination",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check the selected print destination",
+      "purpose": "Confirm that the print job is being sent to the intended Epson printer.",
+      "instruction": "Check the currently selected printer or destination for the print job.",
+      "expectedEvidence": "Selected destination identifying the intended Epson printer or a different target.",
+      "estimatedEffortSeconds": 2.5,
+      "utility": 13,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens Epson Troubleshooting Catalogue",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Print destination",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_router_lights_check",
+      "deviceFamily": "home router networking equipment",
+      "deviceKeywords": [
+        "router",
+        "wifi router",
+        "wireless router",
+        "modem",
+        "networking"
+      ],
+      "problemKeywords": [
+        "no internet",
+        "wifi not working",
+        "offline",
+        "network down",
+        "cannot connect"
+      ],
+      "evidenceKeywords": [
+        "internet light",
+        "wan light",
+        "status light",
+        "red light",
+        "amber light",
+        "off"
+      ],
+      "conditionId": "router_upstream_status_unknown",
+      "conditionDisplayName": "Router upstream connection status is unknown",
+      "checkId": "router_check_status_lights",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check the router status lights",
+      "purpose": "Use visible status indicators to distinguish a local Wi-Fi issue from an upstream connectivity problem.",
+      "instruction": "Observe the router Internet/WAN and power indicators and record only what is visibly shown.",
+      "expectedEvidence": "Visible power, Internet/WAN, or status indicator state.",
+      "estimatedEffortSeconds": 2.0,
+      "utility": 12,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens General Consumer-Tech Knowledge",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Router status indicators",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_router_wan_check",
+      "deviceFamily": "home router networking equipment",
+      "deviceKeywords": [
+        "router",
+        "wifi router",
+        "wireless router",
+        "modem",
+        "wan",
+        "ethernet"
+      ],
+      "problemKeywords": [
+        "no internet",
+        "wan",
+        "ethernet",
+        "cable",
+        "offline",
+        "internet not working"
+      ],
+      "evidenceKeywords": [
+        "wan cable",
+        "ethernet cable",
+        "loose cable",
+        "disconnected"
+      ],
+      "conditionId": "router_wan_path_issue",
+      "conditionDisplayName": "Router WAN path may be disconnected",
+      "checkId": "router_check_wan_connection",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check the WAN cable connection",
+      "purpose": "Confirm whether the physical upstream cable path is connected before performing more invasive actions.",
+      "instruction": "Inspect the WAN/Internet cable connection and report whether it is securely connected.",
+      "expectedEvidence": "Visible or user-confirmed WAN/Internet cable connection state.",
+      "estimatedEffortSeconds": 3.0,
+      "utility": 12,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens General Consumer-Tech Knowledge",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Router WAN path",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_router_verify",
+      "deviceFamily": "home router networking equipment",
+      "deviceKeywords": [
+        "router",
+        "wifi router",
+        "wireless router",
+        "networking"
+      ],
+      "problemKeywords": [
+        "verify internet",
+        "internet working",
+        "connectivity restored",
+        "fixed"
+      ],
+      "evidenceKeywords": [
+        "internet works",
+        "online",
+        "connected"
+      ],
+      "conditionId": "",
+      "conditionDisplayName": "",
+      "checkId": "router_verify_connectivity",
+      "stepType": "FunctionalVerification",
+      "displayName": "Verify Internet connectivity",
+      "purpose": "Confirm that the user's original connectivity problem is actually resolved.",
+      "instruction": "Verify that a client can connect through the router and reach the intended network service.",
+      "expectedEvidence": "Current connectivity test or user confirmation tied to the active session.",
+      "estimatedEffortSeconds": 4.0,
+      "utility": 30,
+      "prerequisites": [
+        "all_supported_conditions_absent"
+      ],
+      "sourceTitle": "ContextLens Functional Verification Protocol",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Router verification",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_monitor_input_check",
+      "deviceFamily": "monitor display",
+      "deviceKeywords": [
+        "monitor",
+        "display",
+        "screen",
+        "external monitor",
+        "hdmi",
+        "displayport"
+      ],
+      "problemKeywords": [
+        "no signal",
+        "black screen",
+        "wrong input",
+        "display not working",
+        "monitor not showing"
+      ],
+      "evidenceKeywords": [
+        "no signal",
+        "hdmi",
+        "displayport",
+        "input",
+        "source"
+      ],
+      "conditionId": "monitor_input_mismatch",
+      "conditionDisplayName": "Monitor input source may not match the connected cable",
+      "checkId": "monitor_check_input_source",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check the monitor input source",
+      "purpose": "Determine whether the monitor is listening to the same input used by the connected device.",
+      "instruction": "Read the monitor input/source setting and compare it with the connected cable type.",
+      "expectedEvidence": "Visible HDMI, DisplayPort, USB-C, or other input selection.",
+      "estimatedEffortSeconds": 2.0,
+      "utility": 13,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens General Consumer-Tech Knowledge",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Monitor input source",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_monitor_cable_check",
+      "deviceFamily": "monitor display",
+      "deviceKeywords": [
+        "monitor",
+        "display",
+        "screen",
+        "hdmi",
+        "displayport",
+        "usb-c"
+      ],
+      "problemKeywords": [
+        "no signal",
+        "black screen",
+        "cable",
+        "display not working",
+        "monitor not showing"
+      ],
+      "evidenceKeywords": [
+        "cable connected",
+        "loose cable",
+        "hdmi cable",
+        "displayport cable"
+      ],
+      "conditionId": "monitor_signal_path_issue",
+      "conditionDisplayName": "Monitor signal path may be disconnected",
+      "checkId": "monitor_check_signal_cable",
+      "stepType": "DiagnosticCheck",
+      "displayName": "Check the monitor signal cable",
+      "purpose": "Rule out a loose or missing physical display connection.",
+      "instruction": "Inspect both ends of the display cable and report whether they are securely connected.",
+      "expectedEvidence": "Visible or user-confirmed cable connection at both endpoints.",
+      "estimatedEffortSeconds": 3.0,
+      "utility": 12,
+      "prerequisites": [],
+      "sourceTitle": "ContextLens General Consumer-Tech Knowledge",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Monitor signal path",
+      "sourceUrl": ""
+    },
+    {
+      "id": "kb_monitor_verify",
+      "deviceFamily": "monitor display",
+      "deviceKeywords": [
+        "monitor",
+        "display",
+        "screen"
+      ],
+      "problemKeywords": [
+        "verify display",
+        "picture restored",
+        "working",
+        "fixed",
+        "no signal"
+      ],
+      "evidenceKeywords": [
+        "image visible",
+        "desktop visible",
+        "signal restored"
+      ],
+      "conditionId": "",
+      "conditionDisplayName": "",
+      "checkId": "monitor_verify_display",
+      "stepType": "FunctionalVerification",
+      "displayName": "Verify the display is working",
+      "purpose": "Confirm that the original display problem is solved rather than assuming success after an action.",
+      "instruction": "Verify that the intended image is visible and stable on the monitor.",
+      "expectedEvidence": "Current-trial evidence showing the intended display output.",
+      "estimatedEffortSeconds": 3.0,
+      "utility": 30,
+      "prerequisites": [
+        "all_supported_conditions_absent"
+      ],
+      "sourceTitle": "ContextLens Functional Verification Protocol",
+      "sourceType": "curated_project_knowledge",
+      "sourceSection": "Monitor verification",
+      "sourceUrl": ""
+    }
+  ]
+}
